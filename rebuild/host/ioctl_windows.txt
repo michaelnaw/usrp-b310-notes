@@ -1,0 +1,16 @@
+DeviceType = 0x8000+1 = 0x8001 (vendor-defined range); METHOD_BUFFERED; FILE_ANY_ACCESS
+B310_WIN_IOC_READ32              0x80012198  devtype=0x8001 func=0x866 (2150)
+B310_WIN_IOC_READ64              0x8001219C  devtype=0x8001 func=0x867 (2151)
+B310_WIN_IOC_WRITE32             0x800121A0  devtype=0x8001 func=0x868 (2152)
+B310_WIN_IOC_WRITE64             0x800121A4  devtype=0x8001 func=0x869 (2153)
+B310_WIN_IOC_FIFO_STOP           0x800121B8  devtype=0x8001 func=0x86E (2158)
+B310_WIN_IOC_FIFO_START          0x800121BC  devtype=0x8001 func=0x86F (2159)
+B310_WIN_IOC_FIFO_SET_BUF        0x800121C0  devtype=0x8001 func=0x870 (2160)
+B310_WIN_IOC_FIFO_ACQUIRE        0x800121C4  devtype=0x8001 func=0x871 (2161)
+B310_WIN_IOC_FIFO_RELEASE        0x800121C8  devtype=0x8001 func=0x872 (2162)
+B310_WIN_IOC_FIFO_GET_AVAIL      0x800121CC  devtype=0x8001 func=0x873 (2163)
+B310_WIN_IOC_GET_SESSION_COUNT   0x800121E0  devtype=0x8001 func=0x878 (2168)
+
+literal test IOCTLs from tInterfaceIoctl_B310.h:37-38
+B310_WIN_IOC_TEST_INTERRUPTS     0x80012070  devtype=0x8001 func=0x81C (2076) method=0 access=0   # winIOCtlCode(1,4,0)
+B310_WIN_IOC_TEST_ATTRIBUTES     0x80012074  devtype=0x8001 func=0x81D (2077) method=0 access=0   # winIOCtlCode(1,5,0)

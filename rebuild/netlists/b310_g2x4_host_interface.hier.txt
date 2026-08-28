@@ -1,0 +1,14 @@
+b310_host_interfacex  <b310_host_interface>
+b310_host_interfacex/BaReportToCpldIntRegport  <BaRegPortToLvFpgaRegPort__parameterized1>
+b310_host_interfacex/BusClkRSD  <ResetSyncDeassert>
+b310_host_interfacex/Clk40RSD  <ResetSyncDeassert_0>
+b310_host_interfacex/CoreRegPortToCtrlPort  <RegPortToCtrlPortClockCrossing>
+b310_host_interfacex/CoreRegWindow  <RegPortWindow__parameterized0>
+b310_host_interfacex/CpldIntRegPortClockCrossing  <BaRegPortClockCrossing>
+b310_host_interfacex/CpldIntWindow  <RegPortWindow__parameterized1>
+b310_host_interfacex/DmaClkRSD  <ResetSyncDeassert_1>
+b310_host_interfacex/DmaFifoGen.B310DmaFifosx  <B310DmaFifos>
+b310_host_interfacex/DmaPortFixedDmaCommunicationInterfacex  <DmaPortFixedDmaCommunicationInterface>
+b310_host_interfacex/PcieUsrRegPortToCtrlPort  <RegPortToCtrlPortClockCrossing_2>
+b310_host_interfacex/PcieUsrRegWindow  <RegPortWindow>
+b310_host_interfacex/TargetHostInterfacex  <TargetHostInterface>

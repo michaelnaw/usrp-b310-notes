@@ -1,0 +1,77 @@
+schema: rfnoc_imagebuilder_args
+copyright: >-
+  Copyright 2026 (B310 Vivado 2026.1 port test matrix)
+license: >-
+  SPDX-License-Identifier: LGPL-3.0-or-later
+version: '1.0'
+chdr_width: 128
+device: 'b310'
+default_target: 'B310'
+image_core_name: 'usrp_b310_fpga_stress'
+inherit:
+  - 'yaml_include/b310_radio_base.yml'
+parameters:
+  ENABLE_DRAM: True
+  NUM_DRAM_CHANS: 2
+  PCIE_LINK_WIDTH: 4
+stream_endpoints:
+  ep0: { buff_size_bytes: 262144 }
+  ep1: { buff_size_bytes: 262144 }
+  ep2: { ctrl: False, data: True, buff_size_bytes: 65536 }
+  ep3: { ctrl: False, data: True, buff_size_bytes: 65536 }
+  ep4: { ctrl: False, data: True, buff_size_bytes: 32768 }
+  ep5: { ctrl: False, data: True, buff_size_bytes: 32768 }
+noc_blocks:
+  replay0:
+    block_desc: 'replay.yml'
+    parameters: { NUM_PORTS: 2, MEM_DATA_W: 64, MEM_ADDR_W: 30 }
+    priority: 99
+  fft0:
+    block_desc: 'fft.yml'
+    parameters: { NUM_PORTS: 1, MAX_FFT_SIZE_LOG2: 12 }
+    priority: 99
+  siggen0:
+    block_desc: 'siggen.yml'
+    parameters: { NUM_PORTS: 1 }
+    priority: 99
+  mavg0:
+    block_desc: 'moving_avg.yml'
+    parameters: { NUM_PORTS: 1 }
+    priority: 99
+  gain0:
+    block_desc: 'gain16.yml'
+    parameters: { NUM_PORTS: 2 }
+    priority: 99
+  gain1:
+    block_desc: 'gain16.yml'
+    parameters: { NUM_PORTS: 1 }
+    priority: 99
+connections:
+  - { srcblk: ep0,    srcport: out0,  dstblk: gain0,  dstport: in_0 }
+  - { srcblk: gain0,  srcport: out_0, dstblk: duc0,   dstport: in_0 }
+  - { srcblk: duc0,   srcport: out_0, dstblk: radio0, dstport: in_0 }
+  - { srcblk: radio0, srcport: out_0, dstblk: ddc0,   dstport: in_0 }
+  - { srcblk: ddc0,   srcport: out_0, dstblk: ep0,    dstport: in0 }
+  - { srcblk: ep1,    srcport: out0,  dstblk: gain0,  dstport: in_1 }
+  - { srcblk: gain0,  srcport: out_1, dstblk: duc0,   dstport: in_1 }
+  - { srcblk: duc0,   srcport: out_1, dstblk: radio0, dstport: in_1 }
+  - { srcblk: radio0, srcport: out_1, dstblk: ddc0,   dstport: in_1 }
+  - { srcblk: ddc0,   srcport: out_1, dstblk: ep1,    dstport: in0 }
+  - { srcblk: ep2, srcport: out0, dstblk: replay0, dstport: in_0 }
+  - { srcblk: replay0, srcport: out_0, dstblk: ep2, dstport: in0 }
+  - { srcblk: ep3, srcport: out0, dstblk: replay0, dstport: in_1 }
+  - { srcblk: replay0, srcport: out_1, dstblk: ep3, dstport: in0 }
+  - { srcblk: replay0, srcport: axi_ram, dstblk: _device_, dstport: dram }
+  - { srcblk: ep4,    srcport: out0,  dstblk: fft0,   dstport: in_0 }
+  - { srcblk: fft0,   srcport: out_0, dstblk: gain1,  dstport: in_0 }
+  - { srcblk: gain1,  srcport: out_0, dstblk: ep4,    dstport: in0 }
+  - { srcblk: ep5,    srcport: out0,  dstblk: siggen0, dstport: unused }
+  - { srcblk: siggen0, srcport: out_0, dstblk: mavg0, dstport: in_0 }
+  - { srcblk: mavg0,  srcport: out_0, dstblk: ep5,    dstport: in0 }
+clk_domains:
+  - { srcblk: _device_, srcport: dram, dstblk: replay0, dstport: mem }
+  - { srcblk: _device_, srcport: ce, dstblk: fft0,    dstport: ce }
+  - { srcblk: _device_, srcport: ce, dstblk: siggen0, dstport: ce }
+  - { srcblk: _device_, srcport: ce, dstblk: mavg0,   dstport: ce }
+  - { srcblk: _device_, srcport: ce, dstblk: gain0,   dstport: ce }
+  - { srcblk: _device_, srcport: ce, dstblk: gain1,   dstport: ce }

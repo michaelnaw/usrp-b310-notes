@@ -1,0 +1,149 @@
+diff --git a/fpga/usrp3/tools/make/viv_preamble.mak b/fpga/usrp3/tools/make/viv_preamble.mak
+index 28c0e18fe..bdb11ead8 100644
+--- a/fpga/usrp3/tools/make/viv_preamble.mak
++++ b/fpga/usrp3/tools/make/viv_preamble.mak
+@@ -81,7 +81,7 @@ endif
+ 	@echo "BUILDER: Checking tools..."
+ 	@echo -n "* "; bash --version | grep bash || (echo "ERROR: Bash not found in environment. Please install it"; exit 1;)
+ 	@echo -n "* "; python3 --version || (echo "ERROR: Python not found in environment. Please install it"; exit 1;)
+-	@echo -n "* "; vivado -version 2>&1 | grep Vivado || (echo "ERROR: Vivado not found in environment. Please run setupenv.sh"; exit 1;)
++	@echo -n "* "; vivado -version 2>&1 | grep -i vivado || (echo "ERROR: Vivado not found in environment. Please run setupenv.sh"; exit 1;)
+ 
+ # -------------------------------------------------------------------
+ # Intermediate build dirs
+diff --git a/fpga/usrp3/tools/scripts/viv_generate_ip.tcl b/fpga/usrp3/tools/scripts/viv_generate_ip.tcl
+index 8fe769336..5000a5df9 100644
+--- a/fpga/usrp3/tools/scripts/viv_generate_ip.tcl
++++ b/fpga/usrp3/tools/scripts/viv_generate_ip.tcl
+@@ -20,6 +20,11 @@ file delete -force "$xci_file.out"
+ create_project -part $part_name -in_memory -ip
+ set_property target_simulator XSim [current_project]
+ add_files -norecurse -force $xci_file
++# Upgrade the IP to the revision shipped with the running Vivado. The in-tree .xci
++# files were written by 2021.1 and are locked in any newer tool; without this step
++# generate_target fails on every core. A no-op when the IP is already current.
++puts "BUILDER: Upgrading IP to the installed Vivado revision..."
++upgrade_ip [get_ips $ip_name]
+ reset_target all [get_files $xci_file]
+ puts "BUILDER: Generating IP Target..."
+ generate_target all [get_files $xci_file]
+diff --git a/fpga/usrp3/top/b300/b310.sv b/fpga/usrp3/top/b300/b310.sv
+index f79851016..df5517906 100644
+--- a/fpga/usrp3/top/b300/b310.sv
++++ b/fpga/usrp3/top/b300/b310.sv
+@@ -244,6 +244,19 @@ module b310
+   logic radio_clk_shifted;
+   logic radio_clk_gen_rst;
+ 
++  // Vivado 2026.1 port: the Clocking Wizard (v6.0 rev 19) now inserts a BUFG between
++  // the IBUFDS and the PLL for "Differential clock capable pin" sources (rev 8 in
++  // 2021.1 drove the PLL straight from the IBUFDS). With ZHOLD compensation that
++  // BUFG adds ~5 ns of uncompensated insertion delay on radio_clk relative to the
++  // DEVCLK pin and breaks the SYSREF/LMK_SYNC I/O timing. Restore the original
++  // structure: explicit IBUFDS here, core configured with PRIM_SOURCE=No_buffer.
++  wire devclk_ibuf;
++  IBUFDS devclk_ibufds (
++    .I  (DEVCLK_P),
++    .IB (DEVCLK_N),
++    .O  (devclk_ibuf)
++  );
++
+   radio_clk_gen radio_clk_gen_i (
+     .clk_out1 (radio_clk),             //output wire
+     .clk_out2 (radio_clk_2x),          //output wire
+@@ -251,8 +264,7 @@ module b310
+     .clk_out4 (radio_clk_shifted),     //output wire
+     .reset    (radio_clk_gen_rst),     //input wire
+     .locked   (radio_clk_gen_locked),  //output wire
+-    .clk_in1_p(DEVCLK_P),              //input wire
+-    .clk_in1_n(DEVCLK_N)               //input wire
++    .clk_in1  (devclk_ibuf)            //input wire
+   );
+ 
+ 
+diff --git a/fpga/usrp3/top/b300/dev_config.json b/fpga/usrp3/top/b300/dev_config.json
+index a2eccf760..0ab7de51c 100644
+--- a/fpga/usrp3/top/b300/dev_config.json
++++ b/fpga/usrp3/top/b300/dev_config.json
+@@ -1,5 +1,5 @@
+ {
+-    "warning": { "ignore": ["."]},
++    "warning": { "ignore": []},
+     "critical warning": {
+         "ignore": [
+             "tempmon.v' already exists"
+diff --git a/fpga/usrp3/top/b300/ip/axi_intercon_2x64_256_bd/axi_intercon_2x64_256_bd.tcl b/fpga/usrp3/top/b300/ip/axi_intercon_2x64_256_bd/axi_intercon_2x64_256_bd.tcl
+index 0e46f66f6..96c0c9ded 100644
+--- a/fpga/usrp3/top/b300/ip/axi_intercon_2x64_256_bd/axi_intercon_2x64_256_bd.tcl
++++ b/fpga/usrp3/top/b300/ip/axi_intercon_2x64_256_bd/axi_intercon_2x64_256_bd.tcl
+@@ -20,7 +20,7 @@ set script_folder [_tcl::get_script_folder]
+ ################################################################
+ # Check if script is running in correct Vivado version.
+ ################################################################
+-set scripts_vivado_version 2021.1
++set scripts_vivado_version 2026.1
+ set current_vivado_version [version -short]
+ 
+ if { [string first $scripts_vivado_version $current_vivado_version] == -1 } {
+diff --git a/fpga/usrp3/top/b300/ip/axi_intercon_4x64_256_bd/axi_intercon_4x64_256_bd.tcl b/fpga/usrp3/top/b300/ip/axi_intercon_4x64_256_bd/axi_intercon_4x64_256_bd.tcl
+index e1775aa46..fe4662ab2 100644
+--- a/fpga/usrp3/top/b300/ip/axi_intercon_4x64_256_bd/axi_intercon_4x64_256_bd.tcl
++++ b/fpga/usrp3/top/b300/ip/axi_intercon_4x64_256_bd/axi_intercon_4x64_256_bd.tcl
+@@ -20,7 +20,7 @@ set script_folder [_tcl::get_script_folder]
+ ################################################################
+ # Check if script is running in correct Vivado version.
+ ################################################################
+-set scripts_vivado_version 2021.1
++set scripts_vivado_version 2026.1
+ set current_vivado_version [version -short]
+ 
+ if { [string first $scripts_vivado_version $current_vivado_version] == -1 } {
+diff --git a/fpga/usrp3/top/b300/ip/radio_clk_gen/radio_clk_gen.xci b/fpga/usrp3/top/b300/ip/radio_clk_gen/radio_clk_gen.xci
+index a2999afe2..59f07c185 100644
+--- a/fpga/usrp3/top/b300/ip/radio_clk_gen/radio_clk_gen.xci
++++ b/fpga/usrp3/top/b300/ip/radio_clk_gen/radio_clk_gen.xci
+@@ -359,7 +359,7 @@
+         <spirit:configurableElementValue spirit:referenceId="MODELPARAM_VALUE.C_PRIM_IN_FREQ">125</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="MODELPARAM_VALUE.C_PRIM_IN_JITTER">0.010</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="MODELPARAM_VALUE.C_PRIM_IN_TIMEPERIOD">10.000</spirit:configurableElementValue>
+-        <spirit:configurableElementValue spirit:referenceId="MODELPARAM_VALUE.C_PRIM_SOURCE">Differential_clock_capable_pin</spirit:configurableElementValue>
++        <spirit:configurableElementValue spirit:referenceId="MODELPARAM_VALUE.C_PRIM_SOURCE">No_buffer</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="MODELPARAM_VALUE.C_PSCLK_PORT">psclk</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="MODELPARAM_VALUE.C_PSDONE_PORT">psdone</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="MODELPARAM_VALUE.C_PSEN_PORT">psen</spirit:configurableElementValue>
+@@ -621,7 +621,7 @@
+         <spirit:configurableElementValue spirit:referenceId="PARAM_VALUE.PRIM_IN_FREQ">125</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="PARAM_VALUE.PRIM_IN_JITTER">0.010</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="PARAM_VALUE.PRIM_IN_TIMEPERIOD">10.000</spirit:configurableElementValue>
+-        <spirit:configurableElementValue spirit:referenceId="PARAM_VALUE.PRIM_SOURCE">Differential_clock_capable_pin</spirit:configurableElementValue>
++        <spirit:configurableElementValue spirit:referenceId="PARAM_VALUE.PRIM_SOURCE">No_buffer</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="PARAM_VALUE.PSCLK_PORT">psclk</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="PARAM_VALUE.PSDONE_PORT">psdone</spirit:configurableElementValue>
+         <spirit:configurableElementValue spirit:referenceId="PARAM_VALUE.PSEN_PORT">psen</spirit:configurableElementValue>
+diff --git a/fpga/usrp3/top/b300/setupenv.sh b/fpga/usrp3/top/b300/setupenv.sh
+index f0cb55c48..9e2ed927a 100644
+--- a/fpga/usrp3/top/b300/setupenv.sh
++++ b/fpga/usrp3/top/b300/setupenv.sh
+@@ -1,7 +1,7 @@
+ #!/bin/bash
+ 
+-VIVADO_VER=2021.1
+-VIVADO_VER_FULL=2021.1_AR76780
++VIVADO_VER=2026.1
++# VIVADO_VER_FULL: not set — the AR76780 fir_compiler patch is superseded in 2026.1 (fir_compiler 7.2 rev 27)
+ DISPLAY_NAME="USRP-B310"
+ REPO_BASE_PATH=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+ 
+diff --git a/fpga/usrp3/tools/make/viv_design_builder.mak b/fpga/usrp3/tools/make/viv_design_builder.mak
+index 40814a707..bd52f3cf0 100644
+--- a/fpga/usrp3/tools/make/viv_design_builder.mak
++++ b/fpga/usrp3/tools/make/viv_design_builder.mak
+@@ -57,6 +57,8 @@ CHECK_VIVADO_DESIGN = \
+ 	export VIV_TOP_MODULE=$(2); \
+ 	export VIV_PART_NAME=`python3 $(TOOLS_DIR)/scripts/viv_gen_part_id.py $(3)/$(4)`; \
+ 	export VIV_MODE=$(VIVADO_MODE); \
++	export VIV_PROJECT=$(VIVADO_PROJECT); \
++	export VIV_SECURE_KEY=$(call RESOLVE_PATH,$(abspath $(SECURE_KEY))); \
+ 	export VIV_DESIGN_SRCS=$(call RESOLVE_PATHS,$(call uniq,$(DESIGN_SRCS))); \
+ 	export VIV_OOT_SRCS_FILE=$(OOT_SRCS_FILE); \
+ 	export VIV_VERILOG_DEFS="$(VERILOG_DEFS) UHD_FPGA_DIR=$(BASE_DIR)../../"; \

@@ -1,0 +1,22 @@
+magic = 93 (0x5D)
+sizeof(struct ioctl_nib310rio_array)          = 8 (+count*4 payload)
+sizeof(struct ioctl_nib310rio_fifo_set_buf)   = 4
+sizeof(struct ioctl_nib310rio_fifo_acquire)   = 24
+sizeof(struct ioctl_nib310rio_irq_wait)       = 20
+sizeof(struct ioctl_nib310rio_reg32)          = 8
+sizeof(struct ioctl_nib310rio_reg64)          = 16
+
+NIB310RIO_IOC_FIFO_STOP      0x00005D02  dir=0 nr=  2 type= 93 size=   0  none
+NIB310RIO_IOC_FIFO_START     0x00005D03  dir=0 nr=  3 type= 93 size=   0  none
+NIB310RIO_IOC_FIFO_SET_BUF   0x40045D04  dir=1 nr=  4 type= 93 size=   4  struct ioctl_nib310rio_fifo_set_buf
+NIB310RIO_IOC_FIFO_ACQUIRE   0xC0185D05  dir=3 nr=  5 type= 93 size=  24  struct ioctl_nib310rio_fifo_acquire
+NIB310RIO_IOC_FIFO_RELEASE   0x40085D06  dir=1 nr=  6 type= 93 size=   8  __u64
+NIB310RIO_IOC_FIFO_GET_AVAIL 0x80085D07  dir=2 nr=  7 type= 93 size=   8  __u64
+NIB310RIO_IOC_IRQ_CTX_ALLOC  0x80045D0A  dir=2 nr= 10 type= 93 size=   4  __u32
+NIB310RIO_IOC_IRQ_CTX_FREE   0x40045D0B  dir=1 nr= 11 type= 93 size=   4  __u32
+NIB310RIO_IOC_IRQ_WAIT       0xC0145D0C  dir=3 nr= 12 type= 93 size=  20  struct ioctl_nib310rio_irq_wait
+NIB310RIO_IOC_IRQ_ACK        0x40045D0D  dir=1 nr= 13 type= 93 size=   4  __u32
+NIB310RIO_IOC_PEEK32         0xC0085D14  dir=3 nr= 20 type= 93 size=   8  struct ioctl_nib310rio_reg32
+NIB310RIO_IOC_POKE32         0x40085D15  dir=1 nr= 21 type= 93 size=   8  struct ioctl_nib310rio_reg32
+NIB310RIO_IOC_PEEK64         0xC0105D16  dir=3 nr= 22 type= 93 size=  16  struct ioctl_nib310rio_reg64
+NIB310RIO_IOC_POKE64         0x40105D17  dir=1 nr= 23 type= 93 size=  16  struct ioctl_nib310rio_reg64

@@ -1,0 +1,8 @@
+# Byte-exact storage. MANIFEST.md lists the SHA-256 of every evidence file and eight upstream files
+# under uhd/ are CRLF, so nothing may be normalised on commit or checkout.
+* -text
+# GitHub language statistics: the upstream snapshot and its rc1 counterpart are vendored, the two
+# stock image cores under rebuild/generated/ are tool output.
+uhd/** linguist-vendored
+pre-pin/** linguist-vendored
+rebuild/generated/** linguist-generated

@@ -1,0 +1,298 @@
+# git -C uhd log --format='%h %ad %cd %an %s' --date=short 1c0dfa23d..874c196fe   (54 commits, generated 2026-08-27)
+# columns: shorthash  author-date  commit-date  author  subject
+874c196fe 2026-08-25 2026-08-25 Marian Koop images: Update manifest for v4.11.0.0-rc2
+dffdfef5f 2026-08-20 2026-08-25 Jörg Hofrichter mpm: make discovery response dependent on mpm_device
+d53996086 2026-08-20 2026-08-25 Jörg Hofrichter mpm: use flag locked_fpga=True for L variant devices
+f0b4bf59f 2026-08-19 2026-08-25 Max Becker examples: rfnoc-gain: Update OOT example - Fix target link libraries (UHD::uhd instead of uhd) - Updated README   - Better describe the different ways to build the FPGA bitfiles   - Mention pybind11 requirement - Add x410 image core to CMakeList to enable using make for this image
+0dda23bb5 2026-08-10 2026-08-25 Abhishek Verma rpc_server: remove reference leakage warning
+1da439c02 2026-08-11 2026-08-25 Abhishek Verma host/mpm: change MPM_RPC_PORT to avoid UHD<4.10 discovery crash
+ec7e94bd4 2026-07-31 2026-08-24 Martin Anderseck doc: Add Discoverable Feature Python doc
+167c17981 2026-07-29 2026-08-24 Martin Anderseck test: Add DiscoverableFeature Python API test
+44791931c 2026-07-27 2026-08-24 Martin Anderseck host: examples: Add Python SPI example for X4xx
+538a2e3fb 2026-07-24 2026-08-24 Martin Anderseck python: Make discoverable features available
+05443d301 2026-08-19 2026-08-23 Abhishek Verma host/mpm: make gRPC robust to idle teardowns
+a076ee6dd 2026-08-19 2026-08-23 Abhishek Verma rpc_server: disable BDP pings on server
+dfc1ad17c 2026-08-20 2026-08-23 Jörg Hofrichter mpm: e320: fix reading of FAN speed
+29c459f1b 2026-08-19 2026-08-23 Lars Amsel fpga: enable clock watch circuit on X440 images
+f9e8c5896 2026-08-18 2026-08-23 Marian Koop python: Fix error in python import warning on Windows
+e23454654 2026-08-13 2026-08-23 Jörg Hofrichter mpm: xportmgr_udp: create nft tables only if missing
+c4cf03925 2026-08-10 2026-08-23 Abhishek Verma mpm: replace mprpc with grpc pkg requirements
+f0b5d454c 2026-08-11 2026-08-23 Max Köhler doc: add phase coherency information
+344c6793a 2026-08-05 2026-08-23 Niels Garibaldi doc: fpga: host: Updated Wideband DDC DUC related documentation
+8d9c53c83 2026-08-21 2026-08-23 Marian Koop ci: fpga: Added pipeline switch to optionally build alternate X420 designs
+6ab55e0cf 2026-07-31 2026-08-23 Niels Garibaldi fpga: add wideband ddc and duc blocks to default fpga images(Part2)
+c0be7431c 2026-08-20 2026-08-23 Virendra Kakade fixup! docs: add b310 kernel driver docs
+cc29eb449 2026-08-11 2026-08-23 Virendra Kakade docs: add b310 transport notes
+add2d9efa 2026-08-10 2026-08-23 Virendra Kakade docs: add b310 kernel driver docs
+0e9a62834 2026-07-28 2026-08-23 Grant Meyerhoff docs: Add B310 documentation
+e98e86670 2026-08-21 2026-08-23 Grant Meyerhoff b300: fix external ref assignment
+bc64ff0ad 2026-08-21 2026-08-23 Grant Meyerhoff b300: disallow changing clock source mid-session
+9291d7e18 2026-08-14 2026-08-23 Grant Meyerhoff adrv9032: store nco as per channel
+e8079eca4 2026-08-14 2026-08-23 Grant Meyerhoff adrv9032: fix nco source check
+b8d34e36b 2026-08-14 2026-08-23 Grant Meyerhoff adrv9032: correct channel assignment for agc
+3716dd088 2026-08-07 2026-08-23 Virendra Kakade b300: depend on installed nib310rio.h for Linux PCIe support
+a9ddd67fb 2026-08-18 2026-08-20 Max Köhler fpga: lib: rfnoc: Merge payload and async FIFO
+2ff1a639e 2026-08-18 2026-08-20 Max Köhler fpga: lib: Make axis_width_conv FIFO size configurable
+2f0fb8a1f 2026-07-21 2026-08-20 Niels Garibaldi ci: add ddc/duc ats template tests for x410_x4_400
+879ed08bb 2026-08-20 2026-08-20 Frank Dietze ci: usrp4 sim: only run this stage if source is not master
+27e876843 2026-08-20 2026-08-20 Max Köhler ci: remove unused hwtools references
+5cb4e4f57 2026-08-20 2026-08-20 Max Köhler fpga: ci: use latest version of hwtools
+f88231c7c 2026-08-11 2026-08-20 Marian Koop ci: Add Python 3.13 support
+6efbd7986 2026-08-11 2026-08-20 Marian Koop ci: docker: Re-add python 3.13 targets
+414e99f50 2026-08-12 2026-08-20 Marian Koop ci: docker: Re-add support for using vcpkg pipeline cache
+b9f346664 2026-08-10 2026-08-20 Marian Koop ci: docker: Improve build success rate for windows containers
+9015e01d3 2026-08-12 2026-08-20 Grant Meyerhoff b300: bump expected minor compat number for FPGA
+e7ea67c2c 2026-08-11 2026-08-20 Grant Meyerhoff ci: add FPGA image loading before testing
+27cd1c5a6 2026-08-04 2026-08-20 Grant Meyerhoff ci: update B310 ATS to a new host machine
+b035928f1 2026-08-10 2026-08-20 Grant Meyerhoff b300: reset Thunderbolt PD after image load
+cbcf8a46c 2026-08-11 2026-08-20 Virendra Kakade ci: add nib310rio-dev install step to UHD builds
+af4058bd6 2026-08-19 2026-08-20 Jörg Hofrichter fpga: n3xx: fix UART initialization for WX image
+fc6e355f2 2026-08-14 2026-08-20 Max Köhler fpga: refactor modules still using 2clk IP cores
+7537a2a90 2026-08-14 2026-08-20 Max Köhler fpga: removing deprecated FIFO IP cores
+04bb66663 2026-08-12 2026-08-20 Max Köhler fpga: lib: enable XPM fifo for all Xilinx FPGAs
+0b80e7f01 2026-08-06 2026-08-20 Markus Schill fpga: x410: Add rfdc_clk_1_4 to MMCM output
+9c3959cdb 2026-08-19 2026-08-19 Javier Valenzuela fpga: b310: add synchronizers on async inputs
+87ee25d15 2026-08-18 2026-08-19 Max Köhler fpga: tools: exclude xsim kernel panic testbenches
+e503aaff8 2026-08-18 2026-08-19 Max Köhler fpga: tools: capture xsim fatal error in testbench execution
+
+# --- files per commit ---
+### 874c196fe images: Update manifest for v4.11.0.0-rc2
+    images/manifest.txt
+### dffdfef5f mpm: make discovery response dependent on mpm_device
+    mpm/python/usrp_hwd.py
+    mpm/python/usrp_mpm/discovery.py
+### d53996086 mpm: use flag locked_fpga=True for L variant devices
+    mpm/python/usrp_mpm/components.py
+    mpm/python/usrp_mpm/discovery.py
+    mpm/python/usrp_mpm/mpmtypes.py
+    mpm/python/usrp_mpm/periph_manager/x4xx.py
+    mpm/python/usrp_mpm/periph_manager/x4xx_update_cpld.py
+    mpm/python/usrp_mpm/rpc_server.py
+    mpm/tools/tlv_eeprom/eeprom-pids.c
+### f0b4bf59f examples: rfnoc-gain: Update OOT example - Fix target link libraries (UHD::uhd instead of uhd) - Updated README   - Better describe the different ways to build the FPGA bitfiles   - Mention pybind11 requirement - Add x410 image core to CMakeList to enable using make for this image
+    host/examples/rfnoc-gain/CMakeLists.txt
+    host/examples/rfnoc-gain/README.md
+    host/examples/rfnoc-gain/icores/CMakeLists.txt
+    host/examples/rfnoc-gain/tests/CMakeLists.txt
+### 0dda23bb5 rpc_server: remove reference leakage warning
+    mpm/python/usrp_mpm/rpc_server.py
+### 1da439c02 host/mpm: change MPM_RPC_PORT to avoid UHD<4.10 discovery crash
+    host/lib/usrp/mpmd/mpmd_impl.cpp
+    host/python/uhd/utils/mpmtools.py
+    mpm/python/usrp_mpm/mpmtypes.py
+    mpm/python/x4xx_bist
+    mpm/tools/mpm_shell.py
+### ec7e94bd4 doc: Add Discoverable Feature Python doc
+    host/docs/driver_api/pythonapi.dox
+### 167c17981 test: Add DiscoverableFeature Python API test
+    host/tests/devtest/python_discoverable_feature_test.py
+### 44791931c host: examples: Add Python SPI example for X4xx
+    host/examples/python/spi.py
+### 538a2e3fb python: Make discoverable features available
+    host/lib/features/features_python.hpp
+    host/lib/rfnoc/radio_control_python.hpp
+    host/lib/rfnoc/rfnoc_python.hpp
+    host/lib/types/serial_python.hpp
+    host/python/pyuhd.cpp
+    host/python/uhd/rfnoc.py
+    host/python/uhd/types.py
+### 05443d301 host/mpm: make gRPC robust to idle teardowns
+    host/lib/usrp/common/mpm_client.cpp.mako
+    mpm/python/usrp_mpm/rpc_server.py
+### a076ee6dd rpc_server: disable BDP pings on server
+    mpm/python/usrp_mpm/rpc_server.py
+### dfc1ad17c mpm: e320: fix reading of FAN speed
+    mpm/python/usrp_mpm/periph_manager/e320.py
+### 29c459f1b fpga: enable clock watch circuit on X440 images
+    fpga/usrp3/top/x400/x440_CG_400_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x440_X4_200_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x440_X4_400_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x4xx.sv
+### f9e8c5896 python: Fix error in python import warning on Windows
+    host/python/uhd/__init__.py.in
+### e23454654 mpm: xportmgr_udp: create nft tables only if missing
+    mpm/python/usrp_mpm/xports/xportmgr_udp.py
+### c4cf03925 mpm: replace mprpc with grpc pkg requirements
+    mpm/python/setup.py.in
+### f0b5d454c doc: add phase coherency information
+    host/docs/devices/usrp_x4xx.dox
+### 344c6793a doc: fpga: host: Updated Wideband DDC DUC related documentation
+    CHANGELOG
+    fpga/usrp3/lib/rfnoc/axi_tag_time_ms.sv
+    host/docs/devices/usrp_x4xx.dox
+    host/docs/res/ddc_signal_path.svg
+    host/docs/res/duc_signal_path.svg
+    host/docs/rfnoc/rfnoc_fpga.md
+    host/docs/rfnoc/rfnoc_sw.md
+    host/include/uhd/rfnoc/blocks/ddc.yml
+    host/include/uhd/rfnoc/blocks/duc.yml
+    host/include/uhd/rfnoc/ddc_block_control.hpp
+    host/include/uhd/rfnoc/duc_block_control.hpp
+### 8d9c53c83 ci: fpga: Added pipeline switch to optionally build alternate X420 designs
+    .ci/templates/stages-uhd-pipeline.yml
+    .ci/uhd-pipeline-pr.yml
+    .ci/uhd-pipeline.yml
+### 6ab55e0cf fpga: add wideband ddc and duc blocks to default fpga images(Part2)
+    fpga/usrp3/top/x400/x420_CG_1000_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_CG_1000_woDDC_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_CG_400_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_CG_400_woDDC_rfnoc_image_core.yml
+### c0be7431c fixup! docs: add b310 kernel driver docs
+    host/docs/devices/b3xx_kernel.dox
+### cc29eb449 docs: add b310 transport notes
+    host/docs/driver_usage/transport.dox
+### add2d9efa docs: add b310 kernel driver docs
+    host/docs/devices/b3xx_kernel.dox
+### 0e9a62834 docs: Add B310 documentation
+    host/docs/02_devices.dox
+    host/docs/devices/b3xx_kernel.dox
+    host/docs/devices/usrp_b3xx.dox
+    host/docs/getting_started/gsg_devices.dox
+    host/docs/res/b310_back.png
+    host/docs/res/b310_front.png
+    host/docs/res/b310_oem.png
+    host/docs/res/b310_pcie.png
+    host/docs/res/b310_thunderbolt.png
+### e98e86670 b300: fix external ref assignment
+    host/lib/usrp/b300/b300_clock_ctrl.cpp
+### bc64ff0ad b300: disallow changing clock source mid-session
+    host/lib/usrp/b300/b300_mb_controller.cpp
+    host/lib/usrp/b300/b300_mb_controller.hpp
+    host/lib/usrp/b300/b300_radio_control.cpp
+### 9291d7e18 adrv9032: store nco as per channel
+    host/lib/usrp/common/adrv9032_manager.cpp
+### e8079eca4 adrv9032: fix nco source check
+    host/lib/usrp/common/adrv9032_manager.cpp
+### b8d34e36b adrv9032: correct channel assignment for agc
+    host/lib/usrp/common/adrv9032_ctrl.cpp
+### 3716dd088 b300: depend on installed nib310rio.h for Linux PCIe support
+    host/lib/CMakeLists.txt
+    host/lib/usrp/b300/b300_pcie_session_linux.cpp
+    host/lib/usrp/b300/inchworm/user/libnifpga-usrp/src/Fifo.cpp
+    host/lib/usrp/b300/inchworm/user/libnifpga-usrp/src/nib310rio.h
+### a9ddd67fb fpga: lib: rfnoc: Merge payload and async FIFO
+    fpga/usrp3/lib/rfnoc/core/axis_data_to_chdr.v
+    fpga/usrp3/lib/rfnoc/core/chdr_to_axis_data.v
+### 2ff1a639e fpga: lib: Make axis_width_conv FIFO size configurable
+    fpga/usrp3/lib/axi/axis_width_conv.v
+### 2f0fb8a1f ci: add ddc/duc ats template tests for x410_x4_400
+    .ci/templates/stages-uhd-pipeline.yml
+    .ci/templates/tests/job-uhd-x410-hardware-tests-pebbles.yml
+    .ci/templates/tests/templates/job-uhd-x4xx-hardware-tests.yml
+    .ci/templates/tests/templates/step-uhd-run-pytest-on-host.yml
+    .ci/uhd-hardware-test-dev.yml
+    .ci/uhd-hardware-test-weekly-pipeline.yml
+### 879ed08bb ci: usrp4 sim: only run this stage if source is not master
+    .ci/templates/stages-uhd-pipeline.yml
+### 27e876843 ci: remove unused hwtools references
+    .ci/uhd-hardware-test-dev.yml
+    .ci/uhd-hardware-test-weekly-pipeline.yml
+### 5cb4e4f57 fpga: ci: use latest version of hwtools
+    .ci/fpga/scripts/run_setup.sh
+    .ci/templates/stages-uhd-pipeline.yml
+### f88231c7c ci: Add Python 3.13 support
+    .ci/docker/uhd-builder-vs2022-v143-x64.Dockerfile
+    .ci/docker/uhd-builder-vs2026-v145-x64.Dockerfile
+    .ci/templates/job-get-latest-uhd-docker.yml
+    .ci/templates/steps-build-uhd-installer-msbuild-nsis.yml
+    host/python/pyproject.toml.in
+    host/python/requirements_np2.txt
+### 6efbd7986 ci: docker: Re-add python 3.13 targets
+    .ci/templates/job-get-latest-uhd-docker.yml
+    .ci/uhd-build-docker-container.yml
+### 414e99f50 ci: docker: Re-add support for using vcpkg pipeline cache
+    .ci/docker/uhd-builder-vs2022-v143-x64.Dockerfile
+    .ci/docker/uhd-builder-vs2026-v145-x64.Dockerfile
+    .ci/uhd-build-docker-container.yml
+### b9f346664 ci: docker: Improve build success rate for windows containers
+    .ci/docker/scripts/install-choco-package.ps1
+    .ci/docker/scripts/install-vcpkg-triplet.ps1
+    .ci/docker/scripts/install-vs-buildtools.ps1
+    .ci/docker/uhd-builder-vs2022-v143-x64.Dockerfile
+    .ci/docker/uhd-builder-vs2026-v145-x64.Dockerfile
+    .ci/uhd-build-docker-container.yml
+### 9015e01d3 b300: bump expected minor compat number for FPGA
+    host/lib/usrp/b300/b300_impl.hpp
+### e7ea67c2c ci: add FPGA image loading before testing
+    .ci/templates/job-uhd-devtest.yml
+    .ci/templates/job-uhd-rf-tests.yml
+### 27cd1c5a6 ci: update B310 ATS to a new host machine
+    .ci/templates/job-uhd-devtest-b310.yml
+    .ci/templates/job-uhd-rf-tests-b310.yml
+### b035928f1 b300: reset Thunderbolt PD after image load
+    host/lib/usrp/b300/b300_image_loader.cpp
+    host/lib/usrp/b300/b300_image_loader.hpp
+    host/lib/usrp/b300/b300_regs.hpp
+### cbcf8a46c ci: add nib310rio-dev install step to UHD builds
+    .ci/templates/job-uhd-build-src.yml
+    .ci/templates/stages-uhd-pipeline.yml
+    .ci/templates/steps-install-nib310rio-dev.yml
+### af4058bd6 fpga: n3xx: fix UART initialization for WX image
+    fpga/usrp3/top/n3xx/dts/N300_WX.dts
+    fpga/usrp3/top/n3xx/dts/N310_WX.dts
+    fpga/usrp3/top/n3xx/dts/N320_WX.dts
+    fpga/usrp3/top/n3xx/dts/N320_XQ.dts
+### fc6e355f2 fpga: refactor modules still using 2clk IP cores
+    fpga/usrp3/lib/axi/axi_dma_fifo.v
+    fpga/usrp3/lib/io_cap_gen/cat_io_lvds_dual_mode.v
+    fpga/usrp3/top/e320/ip/aurora_64b66b_pcs_pma/aurora_axis_mac.v
+    fpga/usrp3/top/n3xx/ip/aurora_64b66b_pcs_pma/aurora_axis_mac.v
+    fpga/usrp3/top/x300/ip/aurora_64b66b_pcs_pma/aurora_axis_mac.v
+### 7537a2a90 fpga: removing deprecated FIFO IP cores
+    fpga/usrp3/export/x300/radio/Makefile
+    fpga/usrp3/lib/rfnoc/xport_sv/eth_interface_tb/Makefile
+    fpga/usrp3/lib/sim/io_cap_gen/cat_io_lvds_dual_mode_tb/Makefile
+    fpga/usrp3/top/b300/ip/Makefile.inc
+    fpga/usrp3/top/b300/ip/fifo_4k_2clk/Makefile.inc
+    fpga/usrp3/top/b300/ip/fifo_4k_2clk/fifo_4k_2clk.xci
+    fpga/usrp3/top/b300/ip/fifo_short_2clk/Makefile.inc
+    fpga/usrp3/top/b300/ip/fifo_short_2clk/fifo_short_2clk.xci
+    fpga/usrp3/top/e31x/ip/Makefile.inc
+    fpga/usrp3/top/e31x/ip/fifo_4k_2clk/Makefile.inc
+    fpga/usrp3/top/e31x/ip/fifo_4k_2clk/fifo_4k_2clk.xci
+    fpga/usrp3/top/e31x/ip/fifo_short_2clk/Makefile.inc
+    fpga/usrp3/top/e31x/ip/fifo_short_2clk/fifo_short_2clk.xci
+    fpga/usrp3/top/e320/ip/Makefile.inc
+    fpga/usrp3/top/e320/ip/fifo_4k_2clk/Makefile.inc
+    fpga/usrp3/top/e320/ip/fifo_4k_2clk/fifo_4k_2clk.xci
+    fpga/usrp3/top/e320/ip/fifo_short_2clk/Makefile.inc
+    fpga/usrp3/top/e320/ip/fifo_short_2clk/fifo_short_2clk.xci
+    fpga/usrp3/top/n3xx/ip/Makefile.inc
+    fpga/usrp3/top/n3xx/ip/fifo_4k_2clk/Makefile.inc
+    fpga/usrp3/top/n3xx/ip/fifo_4k_2clk/fifo_4k_2clk.xci
+    fpga/usrp3/top/n3xx/ip/fifo_short_2clk/Makefile.inc
+    fpga/usrp3/top/n3xx/ip/fifo_short_2clk/fifo_short_2clk.xci
+    fpga/usrp3/top/n3xx/sim/arm_to_sfp_loopback/Makefile
+    fpga/usrp3/top/n3xx/sim/aurora_loopback/Makefile
+    fpga/usrp3/top/n3xx/sim/dram_fifo/Makefile
+    fpga/usrp3/top/n3xx/sim/dram_fifo_bist/Makefile
+    fpga/usrp3/top/n3xx/sim/one_gig_eth_loopback/Makefile
+    fpga/usrp3/top/n3xx/sim/ten_gig_eth_loopback/Makefile
+    fpga/usrp3/top/x300/ip/Makefile.inc
+    fpga/usrp3/top/x300/ip/fifo_4k_2clk/Makefile.inc
+    fpga/usrp3/top/x300/ip/fifo_4k_2clk/fifo_4k_2clk.xci
+    fpga/usrp3/top/x300/ip/fifo_short_2clk/Makefile.inc
+    fpga/usrp3/top/x300/ip/fifo_short_2clk/fifo_short_2clk.xci
+    fpga/usrp3/top/x300/sim/aurora_loopback/Makefile
+    fpga/usrp3/top/x300/sim/dram_fifo/Makefile
+    fpga/usrp3/top/x300/sim/dram_fifo_bist/Makefile
+    fpga/usrp3/top/x300/sim/x300_pcie_int/Makefile
+    fpga/usrp3/top/x300/x300.v
+    fpga/usrp3/top/x400/ip/Makefile.inc
+    fpga/usrp3/top/x400/ip/fifo_4k_2clk/Makefile.inc
+    fpga/usrp3/top/x400/ip/fifo_4k_2clk/fifo_4k_2clk.xci
+    fpga/usrp3/top/x400/ip/fifo_short_2clk/Makefile.inc
+    fpga/usrp3/top/x400/ip/fifo_short_2clk/fifo_short_2clk.xci
+### 04bb66663 fpga: lib: enable XPM fifo for all Xilinx FPGAs
+    fpga/usrp3/lib/fifo/axi_fifo_2clk.v
+    fpga/usrp3/lib/fifo/fifo_xpm_2clk.sv
+    fpga/usrp3/tools/scripts/viv_utils.tcl
+### 0b80e7f01 fpga: x410: Add rfdc_clk_1_4 to MMCM output
+    fpga/usrp3/top/x400/ip/x4xx_ps_rfdc_bd/x410_ps_rfdc_bd/x410_ps_rfdc_bd.tcl
+### 9c3959cdb fpga: b310: add synchronizers on async inputs
+    fpga/usrp3/top/b300/b310.sv
+    fpga/usrp3/top/b300/b310_pcie_int.sv
+### 87ee25d15 fpga: tools: exclude xsim kernel panic testbenches
+    fpga/usrp3/tools/utils/testbenches.excludes
+### e503aaff8 fpga: tools: capture xsim fatal error in testbench execution
+    fpga/usrp3/tools/utils/run_testbenches.py

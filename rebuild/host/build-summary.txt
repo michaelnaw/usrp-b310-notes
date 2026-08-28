@@ -1,0 +1,161 @@
+B310 host-driver build check -- UHD 4.11.0.0-0-g874c196f (commit 874c196fe), build B of two
+Run 2026-08-28 on a stock Ubuntu 24.04 host with no NI or Ettus package installed.
+
+Toolchain / environment
+  OS                Ubuntu 24.04, Linux 7.0.0-30-generic, x86-64, 16 threads, 16 GB
+  cmake             3.28.3
+  gcc / g++         13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+  Boost             1.83   (BOOST_LIB_VERSION "1_83")   -- present
+  libusb-1.0        1.0.27                              -- present
+  absent: Doxygen, DPDK, libgps, any NI/Ettus package, any nib310rio kernel
+          module or firmware, and the nib310rio-dev package rc2 now asks for
+
+Configure (out of tree, from the repo's host/ directory)
+  cmake -S host -B <build> -DENABLE_B300=ON -DENABLE_TESTS=ON \
+        -DENABLE_PYTHON_API=OFF -DENABLE_EXAMPLES=OFF -DENABLE_UTILS=OFF \
+        -DENABLE_B200=OFF -DENABLE_B100=OFF -DENABLE_USRP1=OFF -DENABLE_USRP2=OFF \
+        -DENABLE_X300=OFF -DENABLE_MPMD=OFF -DENABLE_N300=OFF -DENABLE_N320=OFF \
+        -DENABLE_E320=OFF -DENABLE_E300=OFF -DENABLE_X400=OFF \
+        -DENABLE_OCTOCLOCK=OFF -DENABLE_DPDK=OFF -DENABLE_SIM=OFF -DCMAKE_INCLUDE_PATH=<inc> -DCMAKE_C_FLAGS=-I<inc> -DCMAKE_CXX_FLAGS=-I<inc>
+  result: rc=0.  Enabled components: LibUHD, LibUHD-C API, Tests,
+          Python Module (Utils only), USB, B300, Man Pages.
+  (The last three flags are new at rc2 and are what makes this build B: <inc> is a
+   directory holding nib310rio/nib310rio.h -- here the rc1 copy the pin deleted.)
+
+Build
+  cmake --build <build> -j 4      result: rc=0
+  CXX_FLAGS  -I<inc> -fvisibility=hidden -fvisibility-inlines-hidden -O3 -DNDEBUG -std=gnu++20 -fPIC -Wall -Wextra -Wsign-compare
+  C_FLAGS    -I<inc> -O3 -DNDEBUG -fPIC -Wall -Wextra -Wsign-compare
+  libuhd.so.4.11.0   12032656 bytes
+
+Objects compiled into libuhd
+  total                                                        263
+  lib/usrp/b300/*.cpp                                           15
+  lib/usrp/b300/inchworm/user/libnifpga-usrp/src/*.cpp           8
+  lib/usrp/common/adrv9032_{ctrl,device,manager}.cpp             3
+  lib/usrp/common/adrv903x_driver/**/*.c                        48
+
+Diagnostics
+  errors                                                         0
+  warnings                                                        1
+  warnings originating in lib/usrp/b300/ (incl. inchworm)         0
+  warnings originating in adrv903x_driver/ or adrv9032_*          1
+
+  The single warning, in full:
+  lib/usrp/common/adrv903x_driver/platforms/adi_library_types.h:65:57: warning:
+    ignoring return value of 'fread' declared with attribute 'warn_unused_result'
+    [-Wunused-result]
+     65 | #define ADI_LIBRARY_FREAD   fread
+  lib/usrp/common/adrv903x_driver/devices/adrv903x/public/src/adi_adrv903x_utilities.c:4535:5:
+    note: in expansion of macro 'ADI_LIBRARY_FREAD'
+   4535 |     ADI_LIBRARY_FREAD(&fileBuf, 1U, expectedFileSize, repairHistoryFile);
+    (function adi_adrv903x_JrxRepairFileLoad)
+
+Runtime linkage of the built libuhd.so.4.11.0  (objdump -p, DT_NEEDED)
+  libboost_filesystem.so.1.83.0
+  libusb-1.0.so.0
+  libstdc++.so.6
+  libm.so.6
+  libgcc_s.so.1
+  libc.so.6
+  ld-linux-x86-64.so.2
+  No NI-related entry of any kind: no libnifpga*, libNiFpga*, libniriodevenum*.
+  libusb is present because the USB component is enabled, not because of the B310.
+  grep over lib/usrp/b300/** and lib/usrp/common/adrv9032_*.cpp finds no
+  dlopen, dlsym, LoadLibrary or GetProcAddress.
+
+Syscall surface imported by the 8 compiled inchworm objects (nm -C -u)
+  open (as __open_2), close, read, write, lseek, ioctl, mmap, munmap,
+  stat, sched_yield, sysconf, __errno_location.
+  That is the whole of the driver interface: no symbol is imported from,
+  or exported to, any NI component.
+
+Host kernel support for the DMA-BUF path used by nirio::DmaBuf
+  /boot/config-7.0.0-30-generic:  CONFIG_DMABUF_HEAPS=y
+                                  CONFIG_DMABUF_HEAPS_SYSTEM=y
+  ls -l /dev/dma_heap/system   ->  crw------- 1 root root 248, 0 ...
+  i.e. the heap exists on a stock Ubuntu 24.04 kernel, but only root can
+  open it unless a udev rule grants access.
+
+Tests
+  ctest -N              100 tests registered; exactly one names b310:
+                        #87 b310_blackout_avoidance_test.
+                        No test names b300, adrv9032 or inchworm.
+  ctest -R b310         1/1 Passed (0.02 s)      -- detail in ctest-b310-verbose.txt
+  ctest (full suite)    100/100 Passed (3.73 s)
+
+========================================================================
+Build A -- the same rc2 tree with no nib310rio header anywhere
+========================================================================
+Everything above is build B, which had to be given a header rc2 no longer
+ships.  Build A is the stock case: identical machine, identical flags, no
+nib310rio/nib310rio.h on any search path.
+
+The gate (new at rc2, commit 3716dd088):
+  find_file(NIB310RIO_HEADER NAMES nib310rio/nib310rio.h ...)
+                                          host/lib/CMakeLists.txt:71-73
+  NIB310RIO_FOUND set from the result; TRUE on Windows unconditionally,
+  FALSE on every non-Linux non-Windows platform
+                                          host/lib/CMakeLists.txt:74-86
+  LIBUHD_REGISTER_COMPONENT("B300" ENABLE_B300 ON
+      "ENABLE_LIBUHD;NIB310RIO_FOUND" OFF OFF)
+                                          host/lib/CMakeLists.txt:87
+  At rc1 there was no gate: the header was in the tree and the component
+  depended only on ENABLE_LIBUHD (1c0dfa23d:host/lib/CMakeLists.txt:68).
+
+A1  the recipe of 00-reproduce.md section 8 verbatim (with -DENABLE_B300=ON,
+    without the three <inc> flags):
+      result: rc=1 -- CONFIGURE FAILS.  Verbatim tail:
+        -- nib310rio/nib310rio.h not found — B300 support requires the nib310rio-dev package.
+        --
+        -- Configuring B300 support...
+        --   Dependency ENABLE_LIBUHD = ON
+        --   Dependency NIB310RIO_FOUND = FALSE
+        CMake Error at cmake/Modules/UHDComponent.cmake:56 (message):
+          Dependencies for required component B300 not met.
+        Call Stack (most recent call first):
+          lib/CMakeLists.txt:87 (LIBUHD_REGISTER_COMPONENT)
+        -- Configuring incomplete, errors occurred!
+    An explicit -DENABLE_B300=ON with the header absent is a hard error,
+    not a silent drop (cmake/Modules/UHDComponent.cmake:55-57).
+
+A2  the same command with -DENABLE_B300=ON removed (the component then
+    self-disables through CMAKE_DEPENDENT_OPTION):
+      configure rc=0, "Disabling B300 support.", B300 listed under
+                      "UHD disabled components"
+      build     rc=0
+      libuhd.so.4.11.0   8549440 bytes           (build B: 12032656)
+      objects compiled into libuhd          188  (build B: 263)
+      the 75 objects that disappear:
+        15  lib/usrp/b300/*.cpp
+         8  lib/usrp/b300/inchworm/user/libnifpga-usrp/src/*.cpp
+         3  lib/usrp/common/adrv9032_{ctrl,device,manager}.cpp
+        48  lib/usrp/common/adrv903x_driver/**/*.c
+         1  lib/usrp/cores/spi_core_adrv.cpp -- also gated on ENABLE_B300
+            (host/lib/usrp/cores/CMakeLists.txt:23-27); it is inside the
+            263 above but was never named in the breakdown
+      errors 0, warnings 0 -- the single ADI fread warning leaves with the
+        ADI driver, so a B300-less tree compiles warning-free
+      DT_NEEDED: libusb-1.0.so.0, libstdc++.so.6, libm.so.6, libgcc_s.so.1,
+        libc.so.6, ld-linux-x86-64.so.2.  libboost_filesystem.so.1.83.0 is
+        NOT among them: it enters libuhd only with the B300 sources.
+      Tests: 100 registered, still #87 b310_blackout_avoidance_test;
+        ctest -R b310 1/1 Passed (0.01 s); full suite 100/100 Passed (4.35 s).
+        host/tests/CMakeLists.txt:456-466 registers it with no ENABLE_B300
+        guard and the code under test is header-only (b300_experts.hpp), so
+        the one B310 test builds and passes in a tree with no B300 support
+        and no nib310rio header at all.
+
+How the rc1 header satisfies the rc2 gate (what made build B possible)
+  The file 3716dd088 deleted -- 1c0dfa23d:host/lib/usrp/b300/inchworm/user/
+  libnifpga-usrp/src/nib310rio.h, sha256 267df31f45d7779e94cc627810315510
+  edb2c19aec792ab95ce5151a54fd0d77 -- copied verbatim to
+  <inc>/nib310rio/nib310rio.h.  find_file locates it through
+  CMAKE_INCLUDE_PATH; -I<inc> in C_FLAGS/CXX_FLAGS lets the two include
+  sites resolve it (host/lib/usrp/b300/b300_pcie_session_linux.cpp:17 and
+  host/lib/usrp/b300/inchworm/user/libnifpga-usrp/src/Fifo.cpp:18, both
+  now #include <nib310rio/nib310rio.h>).  Nothing else was changed and
+  nothing failed to compile: the deleted in-tree header is byte-for-byte
+  sufficient for rc2's B300 build.  A real nib310rio-dev package installs
+  the same file at /usr/include/nib310rio/nib310rio.h
+  (host/docs/devices/b3xx_kernel.dox:36-38).

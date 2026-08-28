@@ -1,0 +1,6 @@
+mcr=125.0 MHz  LBADC sr=600.0 MHz  grids sr/16=37.5 sr/20=30.0 sr/24=25.0 MHz
+  blocked 1-kHz grid points in [450 MHz, 7.125 GHz]: 1067467 / 6675001 = 15.99 %
+  longest contiguous blocked run: 1999 steps = 1.999 MHz
+mcr=122.88 MHz  LBADC sr=589.824 MHz  grids sr/16=36.864 sr/20=29.4912 sr/24=24.576 MHz
+  blocked 1-kHz grid points in [450 MHz, 7.125 GHz]: 1085638 / 6675001 = 16.26 %
+  longest contiguous blocked run: 2000 steps = 2.000 MHz

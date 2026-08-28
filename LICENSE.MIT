@@ -1,0 +1,28 @@
+MIT License
+
+This licence covers the author-written CODE files in this bundle only:
+shipped/b3xx_b310_fw_default-gc20e60a/decode_profile.py, rebuild/host/blackout_check.py,
+rebuild/host/ioctl_calc.c, rebuild/host/dmaheap_calc.c, rebuild/custom/tb/gen_expect.py,
+rebuild/custom/tb/Makefile, rebuild/custom/tb/b310_image_core_tb.sv and rebuild/custom/gain16.yml
+(NOTICE.md section 4). The prose is under CC BY 4.0 (LICENSE); everything under uhd/ keeps its
+upstream licence.
+
+Copyright (c) 2026 Michael
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

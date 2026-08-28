@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Thu Aug 27 22:20:23 2026
+| Host         : <HOST> running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_high_fanout_nets -file <WS>/vivado-port/port/uhd-port/fpga/usrp3/top/b300/build-usrp_b310_fpga_replay/high_fanout_nets.rpt
+| Design       : b310
+| Device       : xc7k325t
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+-------------+
+| Net Name                                                                                                                                                                        | Fanout | Driver Type |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+-------------+
+| b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |  42216 | BUFG        |
+| b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/ResetSyncDeassertx/adBusReset                            |  14154 | FDPE        |
+| b310_host_interface_i/b310_host_interfacex/DmaClkRSD/adBusReset                                                                                                                 |  13087 | FDPE        |
+| b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset                                  |   3539 | BUFG        |
+| b310_core_i/rfnoc_image_core_i/b_ddc0_1/gen_single_spc.rfnoc_block_ddc_ss_i/gen_ddc_chains[0].axi_rate_change/set_config/state_reg_0                                            |   2304 | LUT2        |
+| b310_core_i/rfnoc_image_core_i/b_ddc0_1/gen_single_spc.rfnoc_block_ddc_ss_i/gen_ddc_chains[1].axi_rate_change/set_config/state_reg_0                                            |   2304 | LUT2        |
+| b310_core_i/rfnoc_image_core_i/b_radio0_2/noc_shell_radio_i/pulse_stretch_min_radio/state_reg_0                                                                                 |   1534 | FDRE        |
+| bus_rst_sync/SR[0]                                                                                                                                                              |   1450 | FDRE        |
+| b310_core_i/rfnoc_image_core_i/b_replay0_3/mem_rst                                                                                                                              |   1237 | FDRE        |
+| b310_core_i/rfnoc_image_core_i/b_duc0_0/gen_ss.rfnoc_block_duc_ss_i/gen_duc_chains[0].duc/cic_interpolate_i/SR[0]                                                               |   1114 | LUT5        |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+-------------+
+
+

@@ -1,0 +1,331 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date             : Thu Aug 27 23:01:03 2026
+| Host             : <HOST> running 64-bit Ubuntu 24.04.4 LTS
+| Command          : report_power -file <WS>/vivado-port/port/uhd-port/fpga/usrp3/top/b300/build-usrp_b310_fpga_fifo/post_route_power.rpt
+| Design           : b310
+| Device           : xc7k325tfbg676-1
+| Design State     : routed
+| Grade            : commercial
+| Process          : typical
+| Characterization : Production
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (W)  | 6.395        |
+| Design Power Budget (W)  | Unspecified* |
+| Power Budget Margin (W)  | NA           |
+| Dynamic (W)              | 6.140        |
+| Device Static (W)        | 0.255        |
+| Effective TJA (C/W)      | 1.9          |
+| Max Ambient (C)          | 73.1         |
+| Junction Temperature (C) | 36.9         |
+| Confidence Level         | Low          |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++--------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
++--------------------------+-----------+----------+-----------+-----------------+
+| Clocks                   |     0.802 |       64 |       --- |             --- |
+| Slice Logic              |     0.334 |   314926 |       --- |             --- |
+|   LUT as Logic           |     0.242 |    86851 |    203800 |           42.62 |
+|   Register               |     0.035 |   162363 |    407600 |           39.83 |
+|   LUT as Distributed RAM |     0.025 |     8058 |     64000 |           12.59 |
+|   CARRY4                 |     0.025 |     5659 |     50950 |           11.11 |
+|   LUT as Shift Register  |     0.006 |     9155 |     64000 |           14.30 |
+|   F7/F8 Muxes            |    <0.001 |      980 |    203800 |            0.48 |
+|   BUFG                   |    <0.001 |        1 |        32 |            3.13 |
+|   Others                 |    <0.001 |     8827 |       --- |             --- |
+| Signals                  |     0.680 |   233649 |       --- |             --- |
+| Block RAM                |     0.735 |    392.5 |       445 |           88.20 |
+| MMCM                     |     0.290 |        3 |        10 |           30.00 |
+| PLL                      |     0.294 |        3 |        10 |           30.00 |
+| DSPs                     |     0.252 |      192 |       840 |           22.86 |
+| I/O                      |     0.626 |      218 |       400 |           54.50 |
+| GTX                      |     1.796 |        6 |         8 |           75.00 |
+| PHASER                   |     0.269 |       28 |       --- |             --- |
+| XADC                     |     0.003 |        1 |       --- |             --- |
+| Hard IPs                 |     0.058 |        1 |       --- |             --- |
+|   PCIE                   |     0.058 |        1 |         1 |          100.00 |
+| Static Power             |     0.255 |          |           |                 |
+| Total                    |     6.395 |          |           |                 |
++--------------------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint    |       1.000 |     3.212 |       3.086 |      0.126 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.572 |       0.541 |      0.030 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.006 |       0.005 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18    |       1.800 |     0.045 |       0.044 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco15    |       1.500 |     0.210 |       0.209 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.075 |       0.055 |      0.020 |       NA    | Unspecified | NA         |
+| MGTAVcc   |       1.000 |     0.899 |       0.892 |      0.007 |       NA    | Unspecified | NA         |
+| MGTAVtt   |       1.200 |     0.593 |       0.588 |      0.005 |       NA    | Unspecified | NA         |
+| MGTVccaux |       1.800 |     0.009 |       0.009 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc    |       1.800 |     0.021 |       0.001 |      0.020 |       NA    | Unspecified | NA         |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+--------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                                | Action                                                                                                     |
++-----------------------------+------------+--------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                                       |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks                 |                                                                                                            |
+| I/O nodes activity          | Low        | More than 75% of inputs are missing user specification | Provide missing input activity with simulation results or by editing the "By Resource Type -> I/Os" view   |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes         | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                           |                                                                                                            |
+|                             |            |                                                        |                                                                                                            |
+| Overall confidence level    | Low        |                                                        |                                                                                                            |
++-----------------------------+------------+--------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 1.9                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 3.4                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------+
+| Clock                                                                                                                                                     | Domain                                                                                                                                                                                                                    | Constraint (ns) |
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------+
+| CLKFBIN                                                                                                                                                   | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLKFBIN                                                      |            10.0 |
+| DmaClockSource                                                                                                                                            | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/UserClk2                                                     |             8.0 |
+| UserClk1                                                                                                                                                  | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/UserClk1                                                     |             4.0 |
+| bus_clk                                                                                                                                                   | bus_clk_gen_i/inst/clk_out1_bus_clk_gen                                                                                                                                                                                   |             6.7 |
+| ce_clk                                                                                                                                                    | bus_clk_gen_i/inst/clk_out3_bus_clk_gen                                                                                                                                                                                   |             5.0 |
+| clk_125mhz_mux_x0y0                                                                                                                                       | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk                                                         |             4.0 |
+| clk_125mhz_x0y0                                                                                                                                           | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/Clk125Mhz                                                    |             8.0 |
+| clk_250mhz_mux_x0y0                                                                                                                                       | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk                                                         |             4.0 |
+| clk_250mhz_x0y0                                                                                                                                           | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/Clk250Mhz                                                    |             4.0 |
+| clk_40mhz                                                                                                                                                 | bus_clk_gen_i/inst/clk_out2_bus_clk_gen                                                                                                                                                                                   |            25.0 |
+| clk_out1_ref_clk_pll                                                                                                                                      | ref_clk_pll_inst/inst/clk_out1_ref_clk_pll                                                                                                                                                                                |             8.0 |
+| clkfbout_bus_clk_gen                                                                                                                                      | bus_clk_gen_i/inst/clkfbout_bus_clk_gen                                                                                                                                                                                   |            40.0 |
+| clkfbout_radio_clk_gen                                                                                                                                    | radio_clk_gen_i/inst/clkfbout_radio_clk_gen                                                                                                                                                                               |             8.0 |
+| clkfbout_ref_clk_pll                                                                                                                                      | ref_clk_pll_inst/inst/clkfbout_ref_clk_pll                                                                                                                                                                                |             8.0 |
+| cpld_to_fpga_clk                                                                                                                                          | CPLD_TX_CLK                                                                                                                                                                                                               |            12.5 |
+| ddr3_axi_clk                                                                                                                                              | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/clk_pll_i                                                                                                                                                             |            10.0 |
+| ddr3_axi_clk_x2                                                                                                                                           | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/mmcm_clkout0                                                                                                                                                          |             5.0 |
+| dev_clk                                                                                                                                                   | DEVCLK_P                                                                                                                                                                                                                  |             8.0 |
+| ext_ref_clk                                                                                                                                               | EXT_REFCLK_P                                                                                                                                                                                                              |             8.0 |
+| freq_refclk                                                                                                                                               | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/freq_refclk                                                                                                                                                           |             1.3 |
+| iserdes_clkdiv                                                                                                                                            | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/iserdes_clkdiv                                |            10.0 |
+| iserdes_clkdiv_1                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/iserdes_clkdiv                                |            10.0 |
+| iserdes_clkdiv_2                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_C.ddr_byte_lane_C/iserdes_clkdiv                                |            10.0 |
+| iserdes_clkdiv_3                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_D.ddr_byte_lane_D/iserdes_clkdiv                                |            10.0 |
+| jesd_ref_clk                                                                                                                                              | JESD_CLK_P                                                                                                                                                                                                                |             8.0 |
+| local_ref_clk                                                                                                                                             | FPGA_REFCLK_P                                                                                                                                                                                                             |             8.0 |
+| mem_refclk                                                                                                                                                | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/mem_refclk                                                                                                                                                            |             2.5 |
+| mmcm_clkout1                                                                                                                                              | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/mmcm_clkout1                                                                                                                                                          |             5.0 |
+| oserdes_clk                                                                                                                                               | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/oserdes_clk                                   |             2.5 |
+| oserdes_clk_1                                                                                                                                             | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/oserdes_clk                                   |             2.5 |
+| oserdes_clk_2                                                                                                                                             | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_C.ddr_byte_lane_C/oserdes_clk                                   |             2.5 |
+| oserdes_clk_3                                                                                                                                             | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_D.ddr_byte_lane_D/oserdes_clk                                   |             2.5 |
+| oserdes_clk_4                                                                                                                                             | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/oserdes_clk                                   |             2.5 |
+| oserdes_clk_5                                                                                                                                             | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/oserdes_clk                                   |             2.5 |
+| oserdes_clk_6                                                                                                                                             | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_C.ddr_byte_lane_C/oserdes_clk                                   |             2.5 |
+| oserdes_clk_7                                                                                                                                             | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_D.ddr_byte_lane_D/oserdes_clk                                   |             2.5 |
+| oserdes_clkdiv                                                                                                                                            | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/oserdes_clkdiv                                |             5.0 |
+| oserdes_clkdiv_1                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/oserdes_clkdiv                                |             5.0 |
+| oserdes_clkdiv_2                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_C.ddr_byte_lane_C/oserdes_clkdiv                                |             5.0 |
+| oserdes_clkdiv_3                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_D.ddr_byte_lane_D/oserdes_clkdiv                                |             5.0 |
+| oserdes_clkdiv_4                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/oserdes_clkdiv                                |            10.0 |
+| oserdes_clkdiv_5                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/oserdes_clkdiv                                |            10.0 |
+| oserdes_clkdiv_6                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_C.ddr_byte_lane_C/oserdes_clkdiv                                |            10.0 |
+| oserdes_clkdiv_7                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_1.u_ddr_phy_4lanes/ddr_byte_lane_D.ddr_byte_lane_D/oserdes_clkdiv                                |            10.0 |
+| pcie_clk                                                                                                                                                  | PCIE_REF_CLK_P                                                                                                                                                                                                            |            10.0 |
+| pll_clk3_out                                                                                                                                              | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/pll_clk3_out                                                                                                                                                          |            10.0 |
+| pll_clkfbout                                                                                                                                              | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/pll_clkfbout                                                                                                                                                          |            10.0 |
+| radio_clk                                                                                                                                                 | radio_clk_gen_i/inst/clk_out1_radio_clk_gen                                                                                                                                                                               |             8.0 |
+| radio_clk_shifted                                                                                                                                         | radio_clk_gen_i/inst/clk_out4_radio_clk_gen                                                                                                                                                                               |             8.0 |
+| sync_pulse                                                                                                                                                | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/sync_pulse                                                                                                                                                            |            40.0 |
+| sys_clk_i                                                                                                                                                 | sys_clk_i                                                                                                                                                                                                                 |            10.0 |
+| txoutclk                                                                                                                                                  | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/pipe_lane[0].gt_wrapper_i/PIPE_TXOUTCLK_OUT |            10.0 |
+| u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/iserdes_clk | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/phaser_in_gen.phaser_in_0                     |             2.5 |
+| u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/iserdes_clk | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/phaser_in_gen.phaser_in_0                     |             2.5 |
+| u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_C.ddr_byte_lane_C/iserdes_clk | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_C.ddr_byte_lane_C/phaser_in_gen.phaser_in_0                     |             2.5 |
+| u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_D.ddr_byte_lane_D/iserdes_clk | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_D.ddr_byte_lane_D/phaser_in_gen.phaser_in_0                     |             2.5 |
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++--------------------------------------------------------+-----------+
+| Name                                                   | Power (W) |
++--------------------------------------------------------+-----------+
+| b310                                                   |     6.140 |
+|   b310_core_i                                          |     1.956 |
+|     b3xx_pps_sync_i                                    |     0.005 |
+|       synchronizer_sync_delay                          |     0.001 |
+|     clocking_spi_engine                                |     0.001 |
+|     core_regsx                                         |     0.001 |
+|     cpld_jtag_ctrl                                     |     0.002 |
+|       jtag_master                                      |     0.001 |
+|     ctrlport_spi_adrv_i                                |     0.005 |
+|       axi_fifo_i                                       |     0.001 |
+|     gen_2_port_interconnect.axi_intercon_2x64_256_bd_i |     0.102 |
+|       m00_rs                                           |     0.006 |
+|       s00_rs_0                                         |     0.005 |
+|       s00_rs_1                                         |     0.005 |
+|       s00_width_conv                                   |     0.039 |
+|       s01_rs_0                                         |     0.004 |
+|       s01_rs_1                                         |     0.005 |
+|       s01_width_conv                                   |     0.034 |
+|       xbar                                             |     0.005 |
+|     gps_uart_ctrl                                      |     0.003 |
+|       simple_uart_i                                    |     0.003 |
+|     int_pps_gen                                        |     0.002 |
+|     nirio_chdr_adapter_i                               |     0.023 |
+|       xport_adapter_gen_i                              |     0.023 |
+|     pps_div_hs                                         |     0.003 |
+|       handshake_i                                      |     0.002 |
+|     radio_control_regs_i                               |     0.002 |
+|     radio_time_hs                                      |     0.002 |
+|       handshake_i                                      |     0.001 |
+|     rfnoc_image_core_i                                 |     1.795 |
+|       b_ddc0_1                                         |     0.260 |
+|       b_duc0_0                                         |     0.606 |
+|       b_fifo0_3                                        |     0.132 |
+|       b_radio0_2                                       |     0.120 |
+|       chdr_crossbar_nxn_i                              |     0.040 |
+|       core_kernel_i                                    |     0.003 |
+|       ctrl_xb_i                                        |     0.009 |
+|       ep0_i                                            |     0.292 |
+|       ep1_i                                            |     0.334 |
+|     tb_i2c_ctrl                                        |     0.001 |
+|     timekeeper_i                                       |     0.003 |
+|       ctrlport_clk_cross_tb_i                          |     0.001 |
+|   b310_host_interface_i                                |     2.032 |
+|     b310_host_interfacex                               |     2.032 |
+|       CoreRegPortToCtrlPort                            |     0.003 |
+|       CpldIntRegPortClockCrossing                      |     0.002 |
+|       DmaFifoGen.B310DmaFifosx                         |     0.207 |
+|       DmaPortFixedDmaCommunicationInterfacex           |     0.002 |
+|       PcieUsrRegPortToCtrlPort                         |     0.003 |
+|       TargetHostInterfacex                             |     1.812 |
+|   b310_jesd204b_i                                      |     0.582 |
+|     CtrlPortToRegPortx                                 |     0.001 |
+|     JesdInterfacesx                                    |     0.581 |
+|       AdcRxBlock.Jesd204bReceiverTopx                  |     0.010 |
+|       DacTxBlock.Jesd204bTransmitterx                  |     0.005 |
+|       JesdConfigurationWrapperx                        |     0.002 |
+|       SysRefDistributionx                              |     0.006 |
+|       TransceiverPhyBlock.GTHGen.JesdTransceiversx     |     0.557 |
+|   b310_pcie_int_i                                      |     0.121 |
+|     basic_regs                                         |     0.002 |
+|     gen_rx_dma_path[0].rx_dma_chunker                  |     0.001 |
+|     gen_rx_dma_path[0].rx_dma_clock_crossing_fifo      |     0.006 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.006 |
+|     gen_rx_dma_path[1].rx_dma_chunker                  |     0.001 |
+|     gen_rx_dma_path[1].rx_dma_clock_crossing_fifo      |     0.007 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.007 |
+|     gen_rx_dma_path[2].rx_dma_chunker                  |     0.001 |
+|     gen_rx_dma_path[2].rx_dma_clock_crossing_fifo      |     0.006 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.006 |
+|     gen_rx_dma_path[3].rx_dma_chunker                  |     0.001 |
+|     gen_rx_dma_path[3].rx_dma_clock_crossing_fifo      |     0.006 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.006 |
+|     gen_rx_dma_path[4].rx_dma_chunker                  |     0.001 |
+|     gen_rx_dma_path[4].rx_dma_clock_crossing_fifo      |     0.006 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.006 |
+|     gen_tx_dma_path[0].tx_dma_clock_crossing_fifo      |     0.009 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.009 |
+|     gen_tx_dma_path[0].vita_chdr_gate                  |     0.005 |
+|       ram_i                                            |     0.004 |
+|     gen_tx_dma_path[1].tx_dma_clock_crossing_fifo      |     0.010 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.010 |
+|     gen_tx_dma_path[1].vita_chdr_gate                  |     0.002 |
+|       ram_i                                            |     0.001 |
+|     gen_tx_dma_path[2].tx_dma_clock_crossing_fifo      |     0.010 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.009 |
+|     gen_tx_dma_path[2].vita_chdr_gate                  |     0.003 |
+|       ram_i                                            |     0.002 |
+|     gen_tx_dma_path[3].tx_dma_clock_crossing_fifo      |     0.009 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.009 |
+|     gen_tx_dma_path[3].vita_chdr_gate                  |     0.002 |
+|       ram_i                                            |     0.001 |
+|     gen_tx_dma_path[4].tx_dma_clock_crossing_fifo      |     0.010 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.010 |
+|     gen_tx_dma_path[4].vita_chdr_gate                  |     0.004 |
+|       ram_i                                            |     0.003 |
+|     output_dma_mux                                     |     0.002 |
+|     reg_to_bus_clk_cross                               |     0.001 |
+|     rx_dma_ctrl_regs                                   |     0.002 |
+|     rx_pipeline_reg                                    |     0.002 |
+|     tx_dma_ctrl_regs                                   |     0.002 |
+|     tx_pipeline_reg                                    |     0.003 |
+|   bus_clk_gen_i                                        |     0.086 |
+|     inst                                               |     0.086 |
+|   cpld_interface_i                                     |     0.002 |
+|     CpldInterface                                      |     0.002 |
+|       CpldRegistersx                                   |     0.001 |
+|   radio_clk_gen_i                                      |     0.103 |
+|     inst                                               |     0.103 |
+|   ref_clk_pll_inst                                     |     0.103 |
+|     inst                                               |     0.103 |
+|   u_ddr3_32bit                                         |     1.040 |
+|     u_ddr3_32bit_mig                                   |     1.039 |
+|       u_ddr3_clk_ibuf                                  |     0.007 |
+|       u_ddr3_infrastructure                            |     0.189 |
+|       u_iodelay_ctrl                                   |     0.003 |
+|       u_memc_ui_top_axi                                |     0.840 |
+|   xadc_wrapper_i                                       |     0.003 |
++--------------------------------------------------------+-----------+
+
+

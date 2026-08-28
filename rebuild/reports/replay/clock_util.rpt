@@ -1,0 +1,1223 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Thu Aug 27 22:36:55 2026
+| Host         : <HOST> running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_clock_utilization -file <WS>/vivado-port/port/uhd-port/fpga/usrp3/top/b300/build-usrp_b310_fpga_replay/clock_util.rpt
+| Design       : b310
+| Device       : 7k325t-fbg676
+| Speed File   : -1  PRODUCTION 1.12 2017-02-17
+| Design State : Physopt postRoute
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Utilization Report
+
+Table of Contents
+-----------------
+1. Clock Primitive Utilization
+2. Global Clock Resources
+3. Global Clock Source Details
+4. Local Clock Details
+5. Clock Regions: Key Resource Utilization
+6. Clock Regions : Global Clock Summary
+7. Device Cell Placement Summary for Global Clock g0
+8. Device Cell Placement Summary for Global Clock g1
+9. Device Cell Placement Summary for Global Clock g2
+10. Device Cell Placement Summary for Global Clock g3
+11. Device Cell Placement Summary for Global Clock g4
+12. Device Cell Placement Summary for Global Clock g5
+13. Device Cell Placement Summary for Global Clock g6
+14. Device Cell Placement Summary for Global Clock g7
+15. Device Cell Placement Summary for Global Clock g8
+16. Device Cell Placement Summary for Global Clock g9
+17. Device Cell Placement Summary for Global Clock g10
+18. Device Cell Placement Summary for Global Clock g11
+19. Device Cell Placement Summary for Global Clock g12
+20. Device Cell Placement Summary for Global Clock g13
+21. Device Cell Placement Summary for Global Clock g14
+22. Device Cell Placement Summary for Global Clock g15
+23. Device Cell Placement Summary for Global Clock g16
+24. Device Cell Placement Summary for Global Clock g17
+25. Device Cell Placement Summary for Global Clock g18
+26. Device Cell Placement Summary for Global Clock g19
+27. Device Cell Placement Summary for Global Clock g20
+28. Device Cell Placement Summary for Global Clock g21
+29. Clock Region Cell Placement per Global Clock: Region X0Y0
+30. Clock Region Cell Placement per Global Clock: Region X1Y0
+31. Clock Region Cell Placement per Global Clock: Region X0Y1
+32. Clock Region Cell Placement per Global Clock: Region X1Y1
+33. Clock Region Cell Placement per Global Clock: Region X0Y2
+34. Clock Region Cell Placement per Global Clock: Region X1Y2
+35. Clock Region Cell Placement per Global Clock: Region X0Y3
+36. Clock Region Cell Placement per Global Clock: Region X1Y3
+37. Clock Region Cell Placement per Global Clock: Region X0Y4
+38. Clock Region Cell Placement per Global Clock: Region X1Y4
+39. Clock Region Cell Placement per Global Clock: Region X0Y5
+40. Clock Region Cell Placement per Global Clock: Region X1Y5
+41. Clock Region Cell Placement per Global Clock: Region X0Y6
+42. Clock Region Cell Placement per Global Clock: Region X1Y6
+
+1. Clock Primitive Utilization
+------------------------------
+
++----------+------+-----------+-----+--------------+--------+
+| Type     | Used | Available | LOC | Clock Region | Pblock |
++----------+------+-----------+-----+--------------+--------+
+| BUFGCTRL |   21 |        32 |   0 |            0 |      0 |
+| BUFH     |    1 |       168 |   0 |            0 |      0 |
+| BUFIO    |    0 |        40 |   0 |            0 |      0 |
+| BUFMR    |    0 |        20 |   0 |            0 |      0 |
+| BUFR     |    0 |        40 |   0 |            0 |      0 |
+| MMCM     |    3 |        10 |   1 |            0 |      0 |
+| PLL      |    3 |        10 |   1 |            0 |      1 |
++----------+------+-----------+-----+--------------+--------+
+
+
+2. Global Clock Resources
+-------------------------
+
++-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Source Id | Driver Type/Pin | Constraint | Site           | Clock Region | Load Clock Region | Clock Loads | Non-Clock Loads | Clock Period | Clock                  | Driver Pin                                                                                                                                                                                         | Net                                                                                                                                                                                           |
++-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y7  | n/a          |                14 |       54635 |               0 |        5.000 | ce_clk                 | bus_clk_gen_i/inst/clkout3_buf/O                                                                                                                                                                   | bus_clk_gen_i/inst/clk_out3                                                                                                                                                                   |
+| g1        | src1      | BUFG/O          | None       | BUFGCTRL_X0Y8  | n/a          |                14 |       48322 |               0 |        6.667 | bus_clk                | bus_clk_gen_i/inst/clkout1_buf/O                                                                                                                                                                   | bus_clk_gen_i/inst/clk_out1                                                                                                                                                                   |
+| g2        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y19 | n/a          |                 9 |       37407 |               0 |        8.000 | DmaClockSource         | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg/O                    | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0               |
+| g3        | src3      | BUFG/O          | None       | BUFGCTRL_X0Y0  | n/a          |                 6 |       13822 |               0 |       10.000 | ddr3_axi_clk           | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/u_bufg_clkdiv0/O                                                                                                                               | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK                                                                                                                                       |
+| g4        | src4      | BUFG/O          | None       | BUFGCTRL_X0Y1  | n/a          |                 9 |       13724 |               0 |        8.000 | radio_clk              | radio_clk_gen_i/inst/clkout1_buf/O                                                                                                                                                                 | radio_clk_gen_i/inst/clk_out1                                                                                                                                                                 |
+| g5        | src5      | BUFG/O          | None       | BUFGCTRL_X0Y2  | n/a          |                12 |       12779 |               0 |       25.000 | clk_40mhz              | bus_clk_gen_i/inst/clkout2_buf/O                                                                                                                                                                   | bus_clk_gen_i/inst/clk_out2                                                                                                                                                                   |
+| g6        | src6      | BUFG/O          | None       | BUFGCTRL_X0Y9  | n/a          |                 7 |        8013 |               0 |        5.000 | ddr3_axi_clk_x2        | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.u_bufg_ui_addn_clk_0/O                                                                                                     | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0                                                                                                                             |
+| g7        | src7      | BUFGCTRL/O      | None       | BUFGCTRL_X0Y17 | n/a          |                 2 |        1471 |               0 |        8.000 | clk_125mhz_x0y0        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieBufgctrl/O                        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk                             |
+| g7        | src8      | BUFGCTRL/O      | None       | BUFGCTRL_X0Y17 | n/a          |                 2 |        1471 |               0 |        8.000 | clk_250mhz_x0y0        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieBufgctrl/O                        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk                             |
+| g8        | src7      | BUFG/O          | None       | BUFGCTRL_X0Y18 | n/a          |                 2 |         397 |               0 |        8.000 | clk_125mhz_x0y0        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieDclkBufg/O                        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLK                              |
+| g9        | src9      | BUFG/O          | None       | BUFGCTRL_X0Y3  | n/a          |                 2 |         159 |               0 |        8.000 | ext_ref_clk            | ext_ref_clk_BUFG_inst/O                                                                                                                                                                            | ext_ref_clk_BUFG                                                                                                                                                                              |
+| g10       | src10     | BUFG/O          | None       | BUFGCTRL_X0Y4  | n/a          |                 1 |         146 |               0 |        8.000 | clk_out1_ref_clk_pll   | ref_clk_pll_inst/inst/clkout1_buf/O                                                                                                                                                                | ref_clk_pll_inst/inst/clk_out1                                                                                                                                                                |
+| g11       | src11     | BUFG/O          | None       | BUFGCTRL_X0Y20 | n/a          |                 1 |          36 |               0 |       10.000 | pcie_clk               | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/cpllpd_refclk_inst/O | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/gt_cpllpdrefclk |
+| g12       | src12     | BUFG/O          | None       | BUFGCTRL_X0Y5  | n/a          |                 2 |          16 |               0 |        5.000 | mmcm_clkout1           | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.u_bufg_ui_addn_clk_1/O                                                                                                     | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_1                                                                                                                             |
+| g13       | src13     | BUFG/O          | None       | BUFGCTRL_X0Y21 | n/a          |                 1 |           9 |               0 |        4.000 | UserClk1               | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk1Bufg/O                    | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/user_clk                         |
+| g14       | src14     | BUFG/O          | None       | BUFGCTRL_X0Y10 | n/a          |                 1 |           3 |               0 |        8.000 | radio_clk_shifted      | radio_clk_gen_i/inst/clkout4_buf/O                                                                                                                                                                 | radio_clk_gen_i/inst/clk_out4                                                                                                                                                                 |
+| g15       | src15     | BUFG/O          | None       | BUFGCTRL_X0Y11 | n/a          |                 1 |           2 |               0 |        8.000 | jesd_ref_clk           | b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/JesdRefClkBufg/O                                                                                                                      | b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/GtRefclkBufgLcl                                                                                                                  |
+| g16       | src16     | BUFG/O          | None       | BUFGCTRL_X0Y22 | n/a          |                 1 |           1 |               0 |       10.000 | txoutclk               | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/TxOutClkBufg/O                                                | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/TxOutClkIn                                               |
+| g17       | src17     | BUFG/O          | None       | BUFGCTRL_X0Y12 | n/a          |                 1 |           1 |               0 |       40.000 | clkfbout_bus_clk_gen   | bus_clk_gen_i/inst/clkf_buf/O                                                                                                                                                                      | bus_clk_gen_i/inst/clkfbout_buf_bus_clk_gen                                                                                                                                                   |
+| g18       | src18     | BUFG/O          | None       | BUFGCTRL_X0Y6  | n/a          |                 1 |           1 |               0 |        8.000 | clkfbout_radio_clk_gen | radio_clk_gen_i/inst/clkf_buf/O                                                                                                                                                                    | radio_clk_gen_i/inst/clkfbout_buf_radio_clk_gen                                                                                                                                               |
+| g19       | src19     | BUFG/O          | None       | BUFGCTRL_X0Y13 | n/a          |                 1 |           1 |               0 |        8.000 | clkfbout_ref_clk_pll   | ref_clk_pll_inst/inst/clkf_buf/O                                                                                                                                                                   | ref_clk_pll_inst/inst/clkfbout_buf_ref_clk_pll                                                                                                                                                |
+| g20       | src20     | BUFH/O          | None       | BUFHCE_X1Y12   | X1Y1         |                 1 |           1 |               0 |       10.000 | pll_clk3_out           | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/u_bufh_pll_clk3/O                                                                                                                              | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/pll_clk3                                                                                                                                  |
+| g21       | src21     | BUFG/O          | None       | BUFGCTRL_X0Y16 | n/a          |                 8 |           0 |            3538 |          n/a | n/a                    | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/BUFGx/O                                                       | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset                                                |
++-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+
+
+3. Global Clock Source Details
+------------------------------
+
++-----------+-----------+------------------------+--------------------+--------------------+--------------+-------------+-----------------+---------------------+------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Source Id | Global Id | Driver Type/Pin        | Constraint         | Site               | Clock Region | Clock Loads | Non-Clock Loads | Source Clock Period | Source Clock           | Driver Pin                                                                                                                                                                                                                                   | Net                                                                                                                                                                                                                       |
++-----------+-----------+------------------------+--------------------+--------------------+--------------+-------------+-----------------+---------------------+------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| src0      | g0        | MMCME2_ADV/CLKOUT2     | None               | MMCME2_ADV_X1Y0    | X1Y0         |           1 |               0 |               5.000 | ce_clk                 | bus_clk_gen_i/inst/mmcm_adv_inst/CLKOUT2                                                                                                                                                                                                     | bus_clk_gen_i/inst/clk_out3_bus_clk_gen                                                                                                                                                                                   |
+| src1      | g1        | MMCME2_ADV/CLKOUT0     | None               | MMCME2_ADV_X1Y0    | X1Y0         |           1 |               0 |               6.667 | bus_clk                | bus_clk_gen_i/inst/mmcm_adv_inst/CLKOUT0                                                                                                                                                                                                     | bus_clk_gen_i/inst/clk_out1_bus_clk_gen                                                                                                                                                                                   |
+| src2      | g2        | MMCME2_ADV/CLKOUT3     | None               | MMCME2_ADV_X0Y5    | X0Y5         |           1 |               0 |               8.000 | DmaClockSource         | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieMmcm/CLKOUT3                                                                | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/UserClk2                                                     |
+| src3      | g3        | MMCME2_ADV/CLKFBOUT    | MMCME2_ADV_X1Y1    | MMCME2_ADV_X1Y1    | X1Y1         |           1 |               0 |              10.000 | ddr3_axi_clk           | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.mmcm_i/CLKFBOUT                                                                                                                                                      | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/clk_pll_i                                                                                                                                                             |
+| src4      | g4        | PLLE2_ADV/CLKOUT0      | PBlock             | PLLE2_ADV_X1Y0     | X1Y0         |           1 |               0 |               8.000 | radio_clk              | radio_clk_gen_i/inst/plle2_adv_inst/CLKOUT0                                                                                                                                                                                                  | radio_clk_gen_i/inst/clk_out1_radio_clk_gen                                                                                                                                                                               |
+| src5      | g5        | MMCME2_ADV/CLKOUT1     | None               | MMCME2_ADV_X1Y0    | X1Y0         |           1 |               0 |              25.000 | clk_40mhz              | bus_clk_gen_i/inst/mmcm_adv_inst/CLKOUT1                                                                                                                                                                                                     | bus_clk_gen_i/inst/clk_out2_bus_clk_gen                                                                                                                                                                                   |
+| src6      | g6        | MMCME2_ADV/CLKOUT0     | MMCME2_ADV_X1Y1    | MMCME2_ADV_X1Y1    | X1Y1         |           1 |               0 |               5.000 | ddr3_axi_clk_x2        | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.mmcm_i/CLKOUT0                                                                                                                                                       | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/mmcm_clkout0                                                                                                                                                          |
+| src7      | g7        | MMCME2_ADV/CLKOUT0     | None               | MMCME2_ADV_X0Y5    | X0Y5         |           2 |               0 |               8.000 | clk_125mhz_x0y0        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieMmcm/CLKOUT0                                                                | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/Clk125Mhz                                                    |
+| src7      | g8        | MMCME2_ADV/CLKOUT0     | None               | MMCME2_ADV_X0Y5    | X0Y5         |           2 |               0 |               8.000 | clk_125mhz_x0y0        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieMmcm/CLKOUT0                                                                | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/Clk125Mhz                                                    |
+| src8      | g7        | MMCME2_ADV/CLKOUT1     | None               | MMCME2_ADV_X0Y5    | X0Y5         |           0 |               0 |               4.000 | clk_250mhz_x0y0        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieMmcm/CLKOUT1                                                                | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/Clk250Mhz                                                    |
+| src9      | g9        | IBUFDS/O               | IOB_X1Y26          | IOB_X1Y26          | X1Y0         |           1 |               0 |               8.000 | ext_ref_clk            | ext_refclk_buf/O                                                                                                                                                                                                                             | ext_ref_clk                                                                                                                                                                                                               |
+| src10     | g10       | PLLE2_ADV/CLKOUT0      | None               | PLLE2_ADV_X1Y2     | X1Y2         |           1 |               0 |               8.000 | clk_out1_ref_clk_pll   | ref_clk_pll_inst/inst/plle2_adv_inst/CLKOUT0                                                                                                                                                                                                 | ref_clk_pll_inst/inst/clk_out1_ref_clk_pll                                                                                                                                                                                |
+| src11     | g11       | IBUFDS_GTE2/O          | IBUFDS_GTE2_X0Y3   | IBUFDS_GTE2_X0Y3   | X1Y4         |           6 |               0 |              10.000 | pcie_clk               | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieRefClkIBufds/O                                                                                      | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieRefClkIn                                                                         |
+| src12     | g12       | MMCME2_ADV/CLKOUT1     | MMCME2_ADV_X1Y1    | MMCME2_ADV_X1Y1    | X1Y1         |           1 |               0 |               5.000 | mmcm_clkout1           | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.mmcm_i/CLKOUT1                                                                                                                                                       | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/mmcm_clkout1                                                                                                                                                          |
+| src13     | g13       | MMCME2_ADV/CLKOUT2     | None               | MMCME2_ADV_X0Y5    | X0Y5         |           1 |               0 |               4.000 | UserClk1               | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieMmcm/CLKOUT2                                                                | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/UserClk1                                                     |
+| src14     | g14       | PLLE2_ADV/CLKOUT3      | PBlock             | PLLE2_ADV_X1Y0     | X1Y0         |           1 |               0 |               8.000 | radio_clk_shifted      | radio_clk_gen_i/inst/plle2_adv_inst/CLKOUT3                                                                                                                                                                                                  | radio_clk_gen_i/inst/clk_out4_radio_clk_gen                                                                                                                                                                               |
+| src15     | g15       | IBUFDS_GTE2/O          | IBUFDS_GTE2_X0Y1   | IBUFDS_GTE2_X0Y1   | X1Y3         |           4 |               0 |               8.000 | jesd_ref_clk           | b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/JesdRefClkBuf/O                                                                                                                                                                 | b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/JesdRefClkBuf_0                                                                                                                                              |
+| src16     | g16       | GTXE2_CHANNEL/TXOUTCLK | GTXE2_CHANNEL_X0Y7 | GTXE2_CHANNEL_X0Y7 | X1Y4         |           1 |               0 |              10.000 | txoutclk               | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/pipe_lane[0].gt_wrapper_i/gtx_channel.gtxe2_channel_i/TXOUTCLK | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/pipe_lane[0].gt_wrapper_i/PIPE_TXOUTCLK_OUT |
+| src17     | g17       | MMCME2_ADV/CLKFBOUT    | None               | MMCME2_ADV_X1Y0    | X1Y0         |           1 |               0 |              40.000 | clkfbout_bus_clk_gen   | bus_clk_gen_i/inst/mmcm_adv_inst/CLKFBOUT                                                                                                                                                                                                    | bus_clk_gen_i/inst/clkfbout_bus_clk_gen                                                                                                                                                                                   |
+| src18     | g18       | PLLE2_ADV/CLKFBOUT     | PBlock             | PLLE2_ADV_X1Y0     | X1Y0         |           1 |               0 |               8.000 | clkfbout_radio_clk_gen | radio_clk_gen_i/inst/plle2_adv_inst/CLKFBOUT                                                                                                                                                                                                 | radio_clk_gen_i/inst/clkfbout_radio_clk_gen                                                                                                                                                                               |
+| src19     | g19       | PLLE2_ADV/CLKFBOUT     | None               | PLLE2_ADV_X1Y2     | X1Y2         |           1 |               0 |               8.000 | clkfbout_ref_clk_pll   | ref_clk_pll_inst/inst/plle2_adv_inst/CLKFBOUT                                                                                                                                                                                                | ref_clk_pll_inst/inst/clkfbout_ref_clk_pll                                                                                                                                                                                |
+| src20     | g20       | PLLE2_ADV/CLKOUT3      | PLLE2_ADV_X1Y1     | PLLE2_ADV_X1Y1     | X1Y1         |           1 |               0 |              10.000 | pll_clk3_out           | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/plle2_i/CLKOUT3                                                                                                                                                                          | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/pll_clk3_out                                                                                                                                                          |
+| src21     | g21       | FDPE/Q                 | None               | SLICE_X135Y166     | X1Y3         |           1 |               1 |                     |                        | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/user_reset_out_reg_lopt_replica/Q                                                      | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/Q_replN                                                             |
++-----------+-----------+------------------------+--------------------+--------------------+--------------+-------------+-----------------+---------------------+------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+
+
+4. Local Clock Details
+----------------------
+
++----------+----------------------------+----------------------+-------------------------------------+--------------+-------------+-----------------+--------------+---------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Local Id | Driver Type/Pin            | Constraint           | Site/BEL                            | Clock Region | Clock Loads | Non-Clock Loads | Clock Period | Clock         | Driver Pin                                                                                                                                                                                         | Net                                                                                                                                                                                             |
++----------+----------------------------+----------------------+-------------------------------------+--------------+-------------+-----------------+--------------+---------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 0        | PLLE2_ADV/CLKOUT0          | PLLE2_ADV_X1Y1       | PLLE2_ADV_X1Y1/PLLE2_ADV            | X1Y1         |          10 |               4 |        1.250 | freq_refclk   | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/plle2_i/CLKOUT0                                                                                                                                | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/freq_refclk                                                                                                                                 |
+| 1        | PLLE2_ADV/CLKOUT1          | PLLE2_ADV_X1Y1       | PLLE2_ADV_X1Y1/PLLE2_ADV            | X1Y1         |           2 |              12 |        2.500 | mem_refclk    | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/plle2_i/CLKOUT1                                                                                                                                | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/mem_refclk                                                                                                                                  |
+| 2        | PHASER_OUT_PHY/OCLKDELAYED | PHASER_OUT_PHY_X1Y8  | PHASER_OUT_PHY_X1Y8/PHASER_OUT_PHY  | X1Y2         |           2 |               0 |        2.500 | oserdes_clk   | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/phaser_out/OCLKDELAYED | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_A.ddr_byte_lane_A/oserdes_clk_delayed |
+| 3        | PHASER_OUT_PHY/OCLKDELAYED | PHASER_OUT_PHY_X1Y9  | PHASER_OUT_PHY_X1Y9/PHASER_OUT_PHY  | X1Y2         |           2 |               0 |        2.500 | oserdes_clk_1 | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/phaser_out/OCLKDELAYED | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_B.ddr_byte_lane_B/oserdes_clk_delayed |
+| 4        | PHASER_OUT_PHY/OCLKDELAYED | PHASER_OUT_PHY_X1Y10 | PHASER_OUT_PHY_X1Y10/PHASER_OUT_PHY | X1Y2         |           2 |               0 |        2.500 | oserdes_clk_2 | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_C.ddr_byte_lane_C/phaser_out/OCLKDELAYED | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_C.ddr_byte_lane_C/oserdes_clk_delayed |
+| 5        | PHASER_OUT_PHY/OCLKDELAYED | PHASER_OUT_PHY_X1Y11 | PHASER_OUT_PHY_X1Y11/PHASER_OUT_PHY | X1Y2         |           2 |               0 |        2.500 | oserdes_clk_3 | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_D.ddr_byte_lane_D/phaser_out/OCLKDELAYED | u_ddr3_32bit/u_ddr3_32bit_mig/u_memc_ui_top_axi/mem_intfc0/ddr_phy_top0/u_ddr_mc_phy_wrapper/u_ddr_mc_phy/ddr_phy_4lanes_0.u_ddr_phy_4lanes/ddr_byte_lane_D.ddr_byte_lane_D/oserdes_clk_delayed |
++----------+----------------------------+----------------------+-------------------------------------+--------------+-------------+-----------------+--------------+---------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Local Clocks in this context represents only clocks driven by non-global buffers
+** Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+*** Non-Clock Loads column represents cell count of non-clock pin loads
+
+
+5. Clock Regions: Key Resource Utilization
+------------------------------------------
+
++-------------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+---------------+--------------+--------------+--------------+--------------+
+|                   | Global Clock |     BUFRs    |    BUFMRs    |    BUFIOs    |     MMCM     |      PLL     |      GT      |      PCI     |    ILOGIC    |    OLOGIC    |       FF      |     LUTM     |    RAMB18    |    RAMB36    |    DSP48E2   |
++-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+-------+-------+------+-------+------+-------+------+-------+------+-------+
+| Clock Region Name | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used  | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail |
++-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+-------+-------+------+-------+------+-------+------+-------+------+-------+
+| X0Y0              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 13812 |  4000 | 6602 |  1150 |    0 |    60 |   29 |    30 |   47 |    60 |
+| X1Y0              |   10 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    1 |     1 |    0 |     0 |    0 |     0 |    1 |    50 |    0 |    50 | 12859 |  3700 | 4727 |  1200 |    1 |    80 |   32 |    40 |   32 |    60 |
+| X0Y1              |    7 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 14209 |  4000 | 5943 |  1150 |    0 |    60 |   29 |    30 |   31 |    60 |
+| X1Y1              |    7 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    1 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 12987 |  3700 | 4212 |  1200 |    4 |    80 |   36 |    40 |    4 |    60 |
+| X0Y2              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 12520 |  3400 | 4406 |  1150 |    1 |    60 |   29 |    30 |    2 |    60 |
+| X1Y2              |    9 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    1 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    8 |    50 | 13795 |  3700 | 4613 |  1200 |    2 |    80 |   30 |    40 |    0 |    60 |
+| X0Y3              |    5 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    1 |    50 | 12693 |  3400 | 4635 |  1150 |    0 |    60 |   16 |    30 |   19 |    60 |
+| X1Y3              |   11 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    2 |     4 |    1 |     1 |    0 |     0 |    0 |     0 | 11384 |  3150 | 4098 |  1050 |    0 |    50 |   19 |    25 |    9 |    60 |
+| X0Y4              |    9 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |   11 |    50 |   14 |    50 | 14979 |  4000 | 4833 |  1150 |    0 |    60 |   20 |    30 |   15 |    60 |
+| X1Y4              |    8 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    4 |     4 |    0 |     0 |    0 |     0 |    0 |     0 | 11628 |  3300 | 4287 |  1100 |    0 |    60 |    9 |    30 |    5 |    60 |
+| X0Y5              |    6 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 14329 |  4000 | 4145 |  1150 |    1 |    60 |   26 |    30 |   13 |    60 |
+| X1Y5              |    6 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     4 |    0 |     0 |    0 |     0 |    0 |     0 | 11838 |  3300 | 4440 |  1100 |    0 |    60 |   22 |    30 |    5 |    60 |
+| X0Y6              |    5 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 10102 |  4000 | 2754 |  1150 |    2 |    60 |   25 |    30 |    0 |    60 |
+| X1Y6              |    6 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     4 |    0 |     0 |    0 |     0 |    0 |     0 |  8614 |  3300 | 2969 |  1100 |    3 |    60 |   25 |    30 |   10 |    60 |
++-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+-------+-------+------+-------+------+-------+------+-------+------+-------+
+* Global Clock column represents track count; while other columns represents cell counts
+
+
+6. Clock Regions : Global Clock Summary
+---------------------------------------
+
+All Modules
++----+----+----+
+|    | X0 | X1 |
++----+----+----+
+| Y6 |  0 |  0 |
+| Y5 |  0 |  0 |
+| Y4 |  0 |  0 |
+| Y3 |  0 |  0 |
+| Y2 |  0 |  0 |
+| Y1 |  0 |  0 |
+| Y0 |  0 |  0 |
++----+----+----+
+
+
+7. Device Cell Placement Summary for Global Clock g0
+----------------------------------------------------
+
++-----------+-----------------+-------------------+--------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock  | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                         |
++-----------+-----------------+-------------------+--------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------+
+| g0        | BUFG/O          | n/a               | ce_clk |       5.000 | {0.000 2.500} |       53775 |        0 |              0 |        0 | bus_clk_gen_i/inst/clk_out3 |
++-----------+-----------------+-------------------+--------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+--------+-------+-----------------------+
+|    | X0     | X1    | HORIZONTAL PROG DELAY |
++----+--------+-------+-----------------------+
+| Y6 |      2 |   741 |                     0 |
+| Y5 |   2258 |   614 |                     0 |
+| Y4 |   5890 |   893 |                     0 |
+| Y3 |   9431 |  2837 |                     0 |
+| Y2 |   3672 |  1259 |                     0 |
+| Y1 |   6644 |   951 |                     0 |
+| Y0 |  12069 |  6514 |                     0 |
++----+--------+-------+-----------------------+
+
+
+8. Device Cell Placement Summary for Global Clock g1
+----------------------------------------------------
+
++-----------+-----------------+-------------------+---------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock   | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                         |
++-----------+-----------------+-------------------+---------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------+
+| g1        | BUFG/O          | n/a               | bus_clk |       6.667 | {0.000 3.333} |       47913 |        0 |              0 |        0 | bus_clk_gen_i/inst/clk_out1 |
++-----------+-----------------+-------------------+---------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+-------+--------+-----------------------+
+|    | X0    | X1     | HORIZONTAL PROG DELAY |
++----+-------+--------+-----------------------+
+| Y6 |  2816 |    237 |                     0 |
+| Y5 |  1970 |    448 |                     0 |
+| Y4 |  5559 |    749 |                     0 |
+| Y3 |  1957 |    757 |                     0 |
+| Y2 |  9606 |  10342 |                     0 |
+| Y1 |  7767 |   4060 |                     0 |
+| Y0 |  1031 |    614 |                     0 |
++----+-------+--------+-----------------------+
+
+
+9. Device Cell Placement Summary for Global Clock g2
+----------------------------------------------------
+
++-----------+-----------------+-------------------+----------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock          | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                                                                                                                                             |
++-----------+-----------------+-------------------+----------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g2        | BUFG/O          | n/a               | DmaClockSource |       8.000 | {0.000 4.000} |       35411 |        0 |              1 |        0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |
++-----------+-----------------+-------------------+----------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+-------+-------+-----------------------+
+|    | X0    | X1    | HORIZONTAL PROG DELAY |
++----+-------+-------+-----------------------+
+| Y6 |  7310 |  7557 |                     0 |
+| Y5 |  6902 |  9999 |                     0 |
+| Y4 |  1242 |  2186 |                     0 |
+| Y3 |     0 |   214 |                     0 |
+| Y2 |     0 |     1 |                     0 |
+| Y1 |     0 |     0 |                     - |
+| Y0 |     0 |     1 |                     0 |
++----+-------+-------+-----------------------+
+
+
+10. Device Cell Placement Summary for Global Clock g3
+-----------------------------------------------------
+
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock        | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                     |
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------------+
+| g3        | BUFG/O          | n/a               | ddr3_axi_clk |      10.000 | {0.000 5.000} |       13598 |        0 |              1 |        0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK |
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+-------+-------+-----------------------+
+|    | X0    | X1    | HORIZONTAL PROG DELAY |
++----+-------+-------+-----------------------+
+| Y6 |     0 |     0 |                     - |
+| Y5 |     0 |     0 |                     - |
+| Y4 |     0 |     0 |                     - |
+| Y3 |     0 |   305 |                     0 |
+| Y2 |     0 |   611 |                     0 |
+| Y1 |   570 |  6391 |                     0 |
+| Y0 |  1435 |  4287 |                     0 |
++----+-------+-------+-----------------------+
+
+
+11. Device Cell Placement Summary for Global Clock g4
+-----------------------------------------------------
+
++-----------+-----------------+-------------------+-----------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock     | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                           |
++-----------+-----------------+-------------------+-----------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------+
+| g4        | BUFG/O          | n/a               | radio_clk |       8.000 | {0.000 4.000} |       13687 |        0 |              0 |        3 | radio_clk_gen_i/inst/clk_out1 |
++-----------+-----------------+-------------------+-----------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+-------+-------+-----------------------+
+|    | X0    | X1    | HORIZONTAL PROG DELAY |
++----+-------+-------+-----------------------+
+| Y6 |     0 |    70 |                     0 |
+| Y5 |     0 |    20 |                     0 |
+| Y4 |  2723 |  7096 |                     0 |
+| Y3 |    51 |  3722 |                     0 |
+| Y2 |     0 |     2 |                     0 |
+| Y1 |     4 |     0 |                     0 |
+| Y0 |     0 |     2 |                     0 |
++----+-------+-------+-----------------------+
+
+
+12. Device Cell Placement Summary for Global Clock g5
+-----------------------------------------------------
+
++-----------+-----------------+-------------------+-----------+-------------+----------------+-------------+----------+----------------+----------+-----------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock     | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                         |
++-----------+-----------------+-------------------+-----------+-------------+----------------+-------------+----------+----------------+----------+-----------------------------+
+| g5        | BUFG/O          | n/a               | clk_40mhz |      25.000 | {0.000 12.500} |       12690 |        0 |              0 |        0 | bus_clk_gen_i/inst/clk_out2 |
++-----------+-----------------+-------------------+-----------+-------------+----------------+-------------+----------+----------------+----------+-----------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+-------+-------+-----------------------+
+|    | X0    | X1    | HORIZONTAL PROG DELAY |
++----+-------+-------+-----------------------+
+| Y6 |     3 |   138 |                     0 |
+| Y5 |  3352 |   840 |                     0 |
+| Y4 |   154 |    15 |                     0 |
+| Y3 |  1556 |  4501 |                     0 |
+| Y2 |    30 |  1615 |                     0 |
+| Y1 |   129 |   357 |                     0 |
+| Y0 |     0 |     0 |                     - |
++----+-------+-------+-----------------------+
+
+
+13. Device Cell Placement Summary for Global Clock g6
+-----------------------------------------------------
+
++-----------+-----------------+-------------------+-----------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock           | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                               |
++-----------+-----------------+-------------------+-----------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------+
+| g6        | BUFG/O          | n/a               | ddr3_axi_clk_x2 |       5.000 | {0.000 2.500} |        7935 |        0 |              0 |        0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0 |
++-----------+-----------------+-------------------+-----------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+-------+-------+-----------------------+
+|    | X0    | X1    | HORIZONTAL PROG DELAY |
++----+-------+-------+-----------------------+
+| Y6 |     0 |     0 |                     - |
+| Y5 |     0 |     0 |                     - |
+| Y4 |     0 |     0 |                     - |
+| Y3 |   259 |     0 |                     0 |
+| Y2 |    65 |   784 |                     0 |
+| Y1 |  1216 |  1916 |                     0 |
+| Y0 |  1641 |  2054 |                     0 |
++----+-------+-------+-----------------------+
+
+
+14. Device Cell Placement Summary for Global Clock g7
+-----------------------------------------------------
+
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock    | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                                                                                                                               |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g7        | BUFGCTRL/O      | n/a               | Multiple |       8.000 | {0.000 4.000} |        1467 |        0 |              0 |        4 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+-------+-----------------------+
+|    | X0 | X1    | HORIZONTAL PROG DELAY |
++----+----+-------+-----------------------+
+| Y6 |  0 |     0 |                     - |
+| Y5 |  0 |     0 |                     - |
+| Y4 |  0 |  1223 |                     0 |
+| Y3 |  0 |   248 |                     0 |
+| Y2 |  0 |     0 |                     - |
+| Y1 |  0 |     0 |                     - |
+| Y0 |  0 |     0 |                     - |
++----+----+-------+-----------------------+
+
+
+15. Device Cell Placement Summary for Global Clock g8
+-----------------------------------------------------
+
++-----------+-----------------+-------------------+-----------------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock           | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                                                                                                                              |
++-----------+-----------------+-------------------+-----------------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g8        | BUFG/O          | n/a               | clk_125mhz_x0y0 |       8.000 | {0.000 4.000} |         392 |        0 |              0 |        5 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLK |
++-----------+-----------------+-------------------+-----------------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+------+-----------------------+
+|    | X0 | X1   | HORIZONTAL PROG DELAY |
++----+----+------+-----------------------+
+| Y6 |  0 |    0 |                     - |
+| Y5 |  0 |    0 |                     - |
+| Y4 |  0 |  389 |                     0 |
+| Y3 |  0 |    8 |                     0 |
+| Y2 |  0 |    0 |                     - |
+| Y1 |  0 |    0 |                     - |
+| Y0 |  0 |    0 |                     - |
++----+----+------+-----------------------+
+
+
+16. Device Cell Placement Summary for Global Clock g9
+-----------------------------------------------------
+
++-----------+-----------------+-------------------+-------------+-------------+---------------+-------------+----------+----------------+----------+------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock       | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net              |
++-----------+-----------------+-------------------+-------------+-------------+---------------+-------------+----------+----------------+----------+------------------+
+| g9        | BUFG/O          | n/a               | ext_ref_clk |       8.000 | {0.000 4.000} |         159 |        0 |              0 |        0 | ext_ref_clk_BUFG |
++-----------+-----------------+-------------------+-------------+-------------+---------------+-------------+----------+----------------+----------+------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+------+----+-----------------------+
+|    | X0   | X1 | HORIZONTAL PROG DELAY |
++----+------+----+-----------------------+
+| Y6 |    0 |  0 |                     - |
+| Y5 |    0 |  0 |                     - |
+| Y4 |  155 |  0 |                     0 |
+| Y3 |    0 |  0 |                     - |
+| Y2 |    0 |  0 |                     - |
+| Y1 |    4 |  0 |                     0 |
+| Y0 |    0 |  0 |                     - |
++----+------+----+-----------------------+
+
+
+17. Device Cell Placement Summary for Global Clock g10
+------------------------------------------------------
+
++-----------+-----------------+-------------------+----------------------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock                | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                            |
++-----------+-----------------+-------------------+----------------------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------+
+| g10       | BUFG/O          | n/a               | clk_out1_ref_clk_pll |       8.000 | {4.857 8.857} |         146 |        0 |              0 |        0 | ref_clk_pll_inst/inst/clk_out1 |
++-----------+-----------------+-------------------+----------------------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+------+----+-----------------------+
+|    | X0   | X1 | HORIZONTAL PROG DELAY |
++----+------+----+-----------------------+
+| Y6 |    0 |  0 |                     - |
+| Y5 |    0 |  0 |                     - |
+| Y4 |  146 |  0 |                     0 |
+| Y3 |    0 |  0 |                     - |
+| Y2 |    0 |  0 |                     - |
+| Y1 |    0 |  0 |                     - |
+| Y0 |    0 |  0 |                     - |
++----+------+----+-----------------------+
+
+
+18. Device Cell Placement Summary for Global Clock g11
+------------------------------------------------------
+
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock    | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                                                                                                                                                           |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g11       | BUFG/O          | n/a               | pcie_clk |      10.000 | {0.000 5.000} |          36 |        0 |              0 |        0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/gt_cpllpdrefclk |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+-----+-----------------------+
+|    | X0 | X1  | HORIZONTAL PROG DELAY |
++----+----+-----+-----------------------+
+| Y6 |  0 |   0 |                     - |
+| Y5 |  0 |   0 |                     - |
+| Y4 |  0 |  36 |                     0 |
+| Y3 |  0 |   0 |                     - |
+| Y2 |  0 |   0 |                     - |
+| Y1 |  0 |   0 |                     - |
+| Y0 |  0 |   0 |                     - |
++----+----+-----+-----------------------+
+
+
+19. Device Cell Placement Summary for Global Clock g12
+------------------------------------------------------
+
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock        | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                               |
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------+
+| g12       | BUFG/O          | n/a               | mmcm_clkout1 |       5.000 | {0.000 2.500} |          16 |        0 |              0 |        0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_1 |
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+-----+-----------------------+
+|    | X0 | X1  | HORIZONTAL PROG DELAY |
++----+----+-----+-----------------------+
+| Y6 |  0 |   0 |                     - |
+| Y5 |  0 |   0 |                     - |
+| Y4 |  0 |   0 |                     - |
+| Y3 |  0 |   0 |                     - |
+| Y2 |  0 |   1 |                     0 |
+| Y1 |  0 |   0 |                     - |
+| Y0 |  0 |  15 |                     0 |
++----+----+-----+-----------------------+
+
+
+20. Device Cell Placement Summary for Global Clock g13
+------------------------------------------------------
+
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock    | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                                                                                                                                   |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g13       | BUFG/O          | n/a               | UserClk1 |       4.000 | {0.000 2.000} |           9 |        0 |              0 |        0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/user_clk |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+----+-----------------------+
+|    | X0 | X1 | HORIZONTAL PROG DELAY |
++----+----+----+-----------------------+
+| Y6 |  0 |  0 |                     - |
+| Y5 |  0 |  0 |                     - |
+| Y4 |  0 |  0 |                     - |
+| Y3 |  0 |  9 |                     0 |
+| Y2 |  0 |  0 |                     - |
+| Y1 |  0 |  0 |                     - |
+| Y0 |  0 |  0 |                     - |
++----+----+----+-----------------------+
+
+
+21. Device Cell Placement Summary for Global Clock g14
+------------------------------------------------------
+
++-----------+-----------------+-------------------+-------------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock             | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                           |
++-----------+-----------------+-------------------+-------------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------+
+| g14       | BUFG/O          | n/a               | radio_clk_shifted |       8.000 | {0.000 4.000} |           3 |        0 |              0 |        0 | radio_clk_gen_i/inst/clk_out4 |
++-----------+-----------------+-------------------+-------------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+----+-----------------------+
+|    | X0 | X1 | HORIZONTAL PROG DELAY |
++----+----+----+-----------------------+
+| Y6 |  0 |  0 |                     - |
+| Y5 |  0 |  0 |                     - |
+| Y4 |  3 |  0 |                     0 |
+| Y3 |  0 |  0 |                     - |
+| Y2 |  0 |  0 |                     - |
+| Y1 |  0 |  0 |                     - |
+| Y0 |  0 |  0 |                     - |
++----+----+----+-----------------------+
+
+
+22. Device Cell Placement Summary for Global Clock g15
+------------------------------------------------------
+
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock        | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                                          |
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------------------------------+
+| g15       | BUFG/O          | n/a               | jesd_ref_clk |       8.000 | {0.000 4.000} |           2 |        0 |              0 |        0 | b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/GtRefclkBufgLcl |
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+----+-----------------------+
+|    | X0 | X1 | HORIZONTAL PROG DELAY |
++----+----+----+-----------------------+
+| Y6 |  0 |  0 |                     - |
+| Y5 |  0 |  0 |                     - |
+| Y4 |  0 |  0 |                     - |
+| Y3 |  0 |  2 |                     0 |
+| Y2 |  0 |  0 |                     - |
+| Y1 |  0 |  0 |                     - |
+| Y0 |  0 |  0 |                     - |
++----+----+----+-----------------------+
+
+
+23. Device Cell Placement Summary for Global Clock g16
+------------------------------------------------------
+
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock    | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                                                                                                             |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------------------------------------------------------------------------------------+
+| g16       | BUFG/O          | n/a               | txoutclk |      10.000 | {0.000 5.000} |           0 |        0 |              1 |        0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/TxOutClkIn |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------------------------------------------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+----+-----------------------+
+|    | X0 | X1 | HORIZONTAL PROG DELAY |
++----+----+----+-----------------------+
+| Y6 |  0 |  0 |                     - |
+| Y5 |  1 |  0 |                     0 |
+| Y4 |  0 |  0 |                     - |
+| Y3 |  0 |  0 |                     - |
+| Y2 |  0 |  0 |                     - |
+| Y1 |  0 |  0 |                     - |
+| Y0 |  0 |  0 |                     - |
++----+----+----+-----------------------+
+
+
+24. Device Cell Placement Summary for Global Clock g17
+------------------------------------------------------
+
++-----------+-----------------+-------------------+----------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock                | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                         |
++-----------+-----------------+-------------------+----------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------------+
+| g17       | BUFG/O          | n/a               | clkfbout_bus_clk_gen |      40.000 | {0.000 20.000} |           0 |        0 |              1 |        0 | bus_clk_gen_i/inst/clkfbout_buf_bus_clk_gen |
++-----------+-----------------+-------------------+----------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+----+-----------------------+
+|    | X0 | X1 | HORIZONTAL PROG DELAY |
++----+----+----+-----------------------+
+| Y6 |  0 |  0 |                     - |
+| Y5 |  0 |  0 |                     - |
+| Y4 |  0 |  0 |                     - |
+| Y3 |  0 |  0 |                     - |
+| Y2 |  0 |  0 |                     - |
+| Y1 |  0 |  0 |                     - |
+| Y0 |  0 |  1 |                     0 |
++----+----+----+-----------------------+
+
+
+25. Device Cell Placement Summary for Global Clock g18
+------------------------------------------------------
+
++-----------+-----------------+-------------------+------------------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock                  | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                             |
++-----------+-----------------+-------------------+------------------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------+
+| g18       | BUFG/O          | n/a               | clkfbout_radio_clk_gen |       8.000 | {0.000 4.000} |           0 |        0 |              1 |        0 | radio_clk_gen_i/inst/clkfbout_buf_radio_clk_gen |
++-----------+-----------------+-------------------+------------------------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+----+-----------------------+
+|    | X0 | X1 | HORIZONTAL PROG DELAY |
++----+----+----+-----------------------+
+| Y6 |  0 |  0 |                     - |
+| Y5 |  0 |  0 |                     - |
+| Y4 |  0 |  0 |                     - |
+| Y3 |  0 |  0 |                     - |
+| Y2 |  0 |  0 |                     - |
+| Y1 |  0 |  0 |                     - |
+| Y0 |  0 |  1 |                     0 |
++----+----+----+-----------------------+
+
+
+26. Device Cell Placement Summary for Global Clock g19
+------------------------------------------------------
+
++-----------+-----------------+-------------------+----------------------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock                | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                            |
++-----------+-----------------+-------------------+----------------------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------+
+| g19       | BUFG/O          | n/a               | clkfbout_ref_clk_pll |       8.000 | {0.000 4.000} |           0 |        0 |              1 |        0 | ref_clk_pll_inst/inst/clkfbout_buf_ref_clk_pll |
++-----------+-----------------+-------------------+----------------------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+----+-----------------------+
+|    | X0 | X1 | HORIZONTAL PROG DELAY |
++----+----+----+-----------------------+
+| Y6 |  0 |  0 |                     - |
+| Y5 |  0 |  0 |                     - |
+| Y4 |  0 |  0 |                     - |
+| Y3 |  0 |  0 |                     - |
+| Y2 |  0 |  1 |                     0 |
+| Y1 |  0 |  0 |                     - |
+| Y0 |  0 |  0 |                     - |
++----+----+----+-----------------------+
+
+
+27. Device Cell Placement Summary for Global Clock g20
+------------------------------------------------------
+
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock        | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                          |
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------------+
+| g20       | BUFH/O          | X1Y1              | pll_clk3_out |      10.000 | {0.000 5.000} |           0 |        0 |              1 |        0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/pll_clk3 |
++-----------+-----------------+-------------------+--------------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+--------+-----------------------+
+|    | X0 | X1     | HORIZONTAL PROG DELAY |
++----+----+--------+-----------------------+
+| Y6 |  0 |      0 |                     - |
+| Y5 |  0 |      0 |                     - |
+| Y4 |  0 |      0 |                     - |
+| Y3 |  0 |      0 |                     - |
+| Y2 |  0 |      0 |                     - |
+| Y1 |  0 |  (D) 1 |                     0 |
+| Y0 |  0 |      0 |                     - |
++----+----+--------+-----------------------+
+
+
+28. Device Cell Placement Summary for Global Clock g21
+------------------------------------------------------
+
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                                                                                                            |
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| g21       | BUFG/O          | n/a               |       |             |               |        3537 |        0 |              1 |        0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset |
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------------------------------------------------------------------------------------------------+
+* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+-------+------+-----------------------+
+|    | X0    | X1   | HORIZONTAL PROG DELAY |
++----+-------+------+-----------------------+
+| Y6 |     5 |   49 |                     0 |
+| Y5 |  2724 |  672 |                     0 |
+| Y4 |    71 |    0 |                     0 |
+| Y3 |     0 |    1 |                     0 |
+| Y2 |     0 |    0 |                     - |
+| Y1 |     0 |    1 |                     0 |
+| Y0 |     0 |   15 |                     0 |
++----+-------+------+-----------------------+
+
+
+29. Clock Region Cell Placement per Global Clock: Region X0Y0
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                               |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |       12069 |               0 | 9758 |        2264 |    0 |  47 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                       |
+| g1        | n/a   | BUFG/O          | None       |        1031 |               0 | 1003 |           0 |   27 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                       |
+| g3        | n/a   | BUFG/O          | None       |        1435 |               0 | 1433 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK           |
+| g6        | n/a   | BUFG/O          | None       |        1641 |               0 | 1618 |          20 |    3 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0 |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+30. Clock Region Cell Placement per Global Clock: Region X1Y0
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                                             |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        6514 |               0 | 6173 |         308 |    0 |  32 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                                                     |
+| g1        | n/a   | BUFG/O          | None       |         614 |               0 |  583 |           0 |   31 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                                                     |
+| g2        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |
+| g3        | n/a   | BUFG/O          | None       |        4287 |               0 | 4194 |          89 |    1 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK                                                                                                                         |
+| g4        | n/a   | BUFG/O          | None       |           2 |               0 |    2 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out1                                                                                                                                                   |
+| g6        | n/a   | BUFG/O          | None       |        2054 |               0 | 1892 |         153 |    6 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0                                                                                                               |
+| g12       | n/a   | BUFG/O          | None       |          15 |               0 |   15 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_1                                                                                                               |
+| g17       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | bus_clk_gen_i/inst/clkfbout_buf_bus_clk_gen                                                                                                                                     |
+| g18       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   1 |       0 | radio_clk_gen_i/inst/clkfbout_buf_radio_clk_gen                                                                                                                                 |
+| g21       | n/a   | BUFG/O          | None       |           0 |              15 |   15 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset                                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+31. Clock Region Cell Placement per Global Clock: Region X0Y1
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                               |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        6644 |               0 | 4927 |        1685 |    0 |  31 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                       |
+| g1        | n/a   | BUFG/O          | None       |        7767 |               0 | 7589 |         154 |   24 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                       |
+| g3        | n/a   | BUFG/O          | None       |         570 |               0 |  566 |           0 |    4 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK           |
+| g4        | n/a   | BUFG/O          | None       |           4 |               0 |    4 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out1                                     |
+| g5        | n/a   | BUFG/O          | None       |         129 |               0 |  129 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                       |
+| g6        | n/a   | BUFG/O          | None       |        1216 |               0 |  990 |         218 |    8 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0 |
+| g9        | n/a   | BUFG/O          | None       |           4 |               0 |    4 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | ext_ref_clk_BUFG                                                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+32. Clock Region Cell Placement per Global Clock: Region X1Y1
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                            |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |         951 |               0 |  791 |         156 |    0 |   4 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                    |
+| g1        | n/a   | BUFG/O          | None       |        4060 |               0 | 4019 |           8 |   33 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                    |
+| g3        | n/a   | BUFG/O          | None       |        6391 |               0 | 6109 |         262 |    6 |   0 |  0 |    1 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK                                                                                        |
+| g5        | n/a   | BUFG/O          | None       |         357 |               0 |  357 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                                                                                                    |
+| g6        | n/a   | BUFG/O          | None       |        1916 |               0 | 1711 |         194 |    7 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0                                                                              |
+| g20       | n/a   | BUFH/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/pll_clk3                                                                                   |
+| g21       | n/a   | BUFG/O          | None       |           0 |               1 |    0 |           0 |    0 |   0 |  0 |    0 |   1 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+33. Clock Region Cell Placement per Global Clock: Region X0Y2
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                               |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        3672 |               0 | 3509 |         150 |   10 |   2 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                       |
+| g1        | n/a   | BUFG/O          | None       |        9606 |               0 | 8917 |         663 |   26 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                       |
+| g5        | n/a   | BUFG/O          | None       |          30 |               0 |   29 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                       |
+| g6        | n/a   | BUFG/O          | None       |          65 |               0 |   65 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0 |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+34. Clock Region Cell Placement per Global Clock: Region X1Y2
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                                             |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        1259 |               0 | 1259 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                                                     |
+| g1        | n/a   | BUFG/O          | None       |       10342 |               0 | 9857 |         454 |   29 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                                                     |
+| g2        | n/a   | BUFG/O          | None       |           1 |               0 |    1 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |
+| g3        | n/a   | BUFG/O          | None       |         611 |               0 |  556 |           2 |    2 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK                                                                                                                         |
+| g4        | n/a   | BUFG/O          | None       |           2 |               0 |    1 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out1                                                                                                                                                   |
+| g5        | n/a   | BUFG/O          | None       |        1615 |               0 | 1342 |         273 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                                                                                                                                     |
+| g6        | n/a   | BUFG/O          | None       |         784 |               0 |  779 |           0 |    3 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0                                                                                                               |
+| g12       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_1                                                                                                               |
+| g19       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   1 |       0 | ref_clk_pll_inst/inst/clkfbout_buf_ref_clk_pll                                                                                                                                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+35. Clock Region Cell Placement per Global Clock: Region X0Y3
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                               |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        9431 |               0 | 9141 |         261 |    9 |  19 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                       |
+| g1        | n/a   | BUFG/O          | None       |        1957 |               0 | 1817 |         128 |   11 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                       |
+| g4        | n/a   | BUFG/O          | None       |          51 |               0 |   49 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out1                                     |
+| g5        | n/a   | BUFG/O          | None       |        1556 |               0 | 1427 |         128 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                       |
+| g6        | n/a   | BUFG/O          | None       |         259 |               0 |  259 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0 |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+36. Clock Region Cell Placement per Global Clock: Region X1Y3
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                                             |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        2837 |               0 | 2597 |         238 |    0 |   1 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                                                     |
+| g1        | n/a   | BUFG/O          | None       |         757 |               0 |  745 |           0 |   11 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                                                     |
+| g2        | n/a   | BUFG/O          | None       |         214 |               0 |  213 |           0 |    0 |   0 |  0 |    0 |   0 |       1 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |
+| g3        | n/a   | BUFG/O          | None       |         305 |               0 |  305 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK                                                                                                                         |
+| g4        | n/a   | BUFG/O          | None       |        3722 |               0 | 3625 |          85 |    0 |   8 |  2 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out1                                                                                                                                                   |
+| g5        | n/a   | BUFG/O          | None       |        4501 |               0 | 3648 |         853 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                                                                                                                                     |
+| g7        | n/a   | BUFGCTRL/O      | None       |         248 |               0 |  241 |           6 |    0 |   0 |  0 |    0 |   0 |       1 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk               |
+| g8        | n/a   | BUFG/O          | None       |           8 |               0 |    8 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLK                |
+| g13       | n/a   | BUFG/O          | None       |           9 |               0 |    0 |           0 |    8 |   0 |  0 |    0 |   0 |       1 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/user_clk           |
+| g15       | n/a   | BUFG/O          | None       |           2 |               0 |    2 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/GtRefclkBufgLcl                                                                                                    |
+| g21       | n/a   | BUFG/O          | None       |           0 |               1 |    1 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset                                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+37. Clock Region Cell Placement per Global Clock: Region X0Y4
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                                             |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        5890 |               0 | 5564 |         309 |    2 |  15 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                                                     |
+| g1        | n/a   | BUFG/O          | None       |        5559 |               0 | 5209 |         333 |   16 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                                                     |
+| g2        | n/a   | BUFG/O          | None       |        1242 |               0 | 1238 |           0 |    4 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |
+| g4        | n/a   | BUFG/O          | None       |        2723 |               0 | 2542 |         166 |   14 |   0 |  0 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out1                                                                                                                                                   |
+| g5        | n/a   | BUFG/O          | None       |         154 |               0 |  154 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                                                                                                                                     |
+| g9        | n/a   | BUFG/O          | None       |         155 |               0 |  123 |          32 |    0 |   0 |  0 |    0 |   0 |       0 | ext_ref_clk_BUFG                                                                                                                                                                |
+| g10       | n/a   | BUFG/O          | None       |         146 |               0 |  146 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | ref_clk_pll_inst/inst/clk_out1                                                                                                                                                  |
+| g14       | n/a   | BUFG/O          | None       |           3 |               0 |    3 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out4                                                                                                                                                   |
+| g21       | n/a   | BUFG/O          | None       |           0 |              71 |   71 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset                                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+38. Clock Region Cell Placement per Global Clock: Region X1Y4
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                                                           |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |         893 |               0 |  741 |         151 |    0 |   1 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                                                                   |
+| g1        | n/a   | BUFG/O          | None       |         749 |               0 |  741 |           0 |    7 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                                                                   |
+| g2        | n/a   | BUFG/O          | None       |        2186 |               0 | 2184 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0               |
+| g4        | n/a   | BUFG/O          | None       |        7096 |               0 | 6336 |         747 |    6 |   4 |  0 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out1                                                                                                                                                                 |
+| g5        | n/a   | BUFG/O          | None       |          15 |               0 |   15 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                                                                                                                                                   |
+| g7        | n/a   | BUFGCTRL/O      | None       |        1223 |               0 | 1219 |           0 |    0 |   0 |  4 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk                             |
+| g8        | n/a   | BUFG/O          | None       |         389 |               0 |  384 |           0 |    0 |   0 |  4 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLK                              |
+| g11       | n/a   | BUFG/O          | None       |          36 |               0 |    8 |          28 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/gt_cpllpdrefclk |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+39. Clock Region Cell Placement per Global Clock: Region X0Y5
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                                             |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        2258 |               0 | 2197 |          48 |    0 |  13 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                                                     |
+| g1        | n/a   | BUFG/O          | None       |        1970 |               0 | 1959 |           0 |   10 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                                                     |
+| g2        | n/a   | BUFG/O          | None       |        6902 |               0 | 6885 |           0 |   17 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |
+| g5        | n/a   | BUFG/O          | None       |        3352 |               0 | 3288 |          64 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                                                                                                                                     |
+| g16       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/TxOutClkIn                                 |
+| g21       | n/a   | BUFG/O          | None       |           0 |            2724 | 2724 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset                                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+40. Clock Region Cell Placement per Global Clock: Region X1Y5
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                                             |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |         614 |               0 |  582 |          27 |    4 |   1 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                                                     |
+| g1        | n/a   | BUFG/O          | None       |         448 |               0 |  441 |           0 |    7 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                                                     |
+| g2        | n/a   | BUFG/O          | None       |        9999 |               0 | 9959 |          25 |   15 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |
+| g4        | n/a   | BUFG/O          | None       |          20 |               0 |   16 |           0 |    0 |   4 |  0 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out1                                                                                                                                                   |
+| g5        | n/a   | BUFG/O          | None       |         840 |               0 |  840 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                                                                                                                                     |
+| g21       | n/a   | BUFG/O          | None       |           0 |             672 |  672 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset                                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+41. Clock Region Cell Placement per Global Clock: Region X0Y6
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                                             |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |           2 |               0 |    2 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                                                     |
+| g1        | n/a   | BUFG/O          | None       |        2816 |               0 | 2794 |           0 |   20 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                                                     |
+| g2        | n/a   | BUFG/O          | None       |        7310 |               0 | 7303 |           0 |    7 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |
+| g5        | n/a   | BUFG/O          | None       |           3 |               0 |    3 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                                                                                                                                     |
+| g21       | n/a   | BUFG/O          | None       |           0 |               5 |    5 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset                                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+42. Clock Region Cell Placement per Global Clock: Region X1Y6
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                                             |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |         741 |               0 |  646 |          83 |    0 |  10 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out3                                                                                                                                                     |
+| g1        | n/a   | BUFG/O          | None       |         237 |               0 |  233 |           0 |    4 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out1                                                                                                                                                     |
+| g2        | n/a   | BUFG/O          | None       |        7557 |               0 | 7527 |           4 |   24 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0 |
+| g4        | n/a   | BUFG/O          | None       |          70 |               0 |   70 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | radio_clk_gen_i/inst/clk_out1                                                                                                                                                   |
+| g5        | n/a   | BUFG/O          | None       |         138 |               0 |  138 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | bus_clk_gen_i/inst/clk_out2                                                                                                                                                     |
+| g21       | n/a   | BUFG/O          | None       |           0 |              49 |   49 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset                                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+* Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
+** Non-Clock Loads column represents cell count of non-clock pin loads
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+
+# Location of BUFG Primitives 
+set_property LOC BUFGCTRL_X0Y5 [get_cells u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.u_bufg_ui_addn_clk_1]
+set_property LOC BUFGCTRL_X0Y9 [get_cells u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.u_bufg_ui_addn_clk_0]
+set_property LOC BUFGCTRL_X0Y0 [get_cells u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/u_bufg_clkdiv0]
+set_property LOC BUFGCTRL_X0Y13 [get_cells ref_clk_pll_inst/inst/clkf_buf]
+set_property LOC BUFGCTRL_X0Y4 [get_cells ref_clk_pll_inst/inst/clkout1_buf]
+set_property LOC BUFGCTRL_X0Y6 [get_cells radio_clk_gen_i/inst/clkf_buf]
+set_property LOC BUFGCTRL_X0Y10 [get_cells radio_clk_gen_i/inst/clkout4_buf]
+set_property LOC BUFGCTRL_X0Y1 [get_cells radio_clk_gen_i/inst/clkout1_buf]
+set_property LOC BUFGCTRL_X0Y3 [get_cells ext_ref_clk_BUFG_inst]
+set_property LOC BUFGCTRL_X0Y12 [get_cells bus_clk_gen_i/inst/clkf_buf]
+set_property LOC BUFGCTRL_X0Y7 [get_cells bus_clk_gen_i/inst/clkout3_buf]
+set_property LOC BUFGCTRL_X0Y2 [get_cells bus_clk_gen_i/inst/clkout2_buf]
+set_property LOC BUFGCTRL_X0Y8 [get_cells bus_clk_gen_i/inst/clkout1_buf]
+set_property LOC BUFGCTRL_X0Y11 [get_cells b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/JesdRefClkBufg]
+set_property LOC BUFGCTRL_X0Y16 [get_cells b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/BUFGx]
+set_property LOC BUFGCTRL_X0Y22 [get_cells b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/TxOutClkBufg]
+set_property LOC BUFGCTRL_X0Y20 [get_cells b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/cpllpd_refclk_inst]
+set_property LOC BUFGCTRL_X0Y21 [get_cells b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk1Bufg]
+set_property LOC BUFGCTRL_X0Y19 [get_cells b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg]
+set_property LOC BUFGCTRL_X0Y17 [get_cells b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieBufgctrl]
+set_property LOC BUFGCTRL_X0Y18 [get_cells b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieDclkBufg]
+
+# Location of BUFH Primitives 
+set_property LOC BUFHCE_X1Y12 [get_cells u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/u_bufh_pll_clk3]
+
+# Location of IO Primitives which is load of clock spine
+
+# Location of clock ports
+set_property LOC IOB_X1Y21 [get_ports DEVCLK_N]
+set_property LOC IOB_X1Y22 [get_ports DEVCLK_P]
+set_property LOC IOB_X1Y25 [get_ports EXT_REFCLK_N]
+set_property LOC IOB_X1Y26 [get_ports EXT_REFCLK_P]
+set_property LOC IOB_X1Y23 [get_ports FPGA_REFCLK_N]
+set_property LOC IOB_X1Y24 [get_ports FPGA_REFCLK_P]
+set_property LOC IPAD_X1Y11 [get_ports JESD_CLK_N]
+set_property LOC IPAD_X1Y10 [get_ports JESD_CLK_P]
+set_property LOC IPAD_X1Y47 [get_ports PCIE_REF_CLK_N]
+set_property LOC IPAD_X1Y46 [get_ports PCIE_REF_CLK_P]
+set_property LOC IOB_X1Y74 [get_ports sys_clk_i]
+
+# Clock net "u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_1" driven by instance "u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.u_bufg_ui_addn_clk_1" located at site "BUFGCTRL_X0Y5"
+#startgroup
+create_pblock {CLKAG_u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_1}
+add_cells_to_pblock [get_pblocks  {CLKAG_u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_1}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_1"}]]]
+resize_pblock [get_pblocks {CLKAG_u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_1}] -add {CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2}
+#endgroup
+
+# Clock net "u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0" driven by instance "u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.u_bufg_ui_addn_clk_0" located at site "BUFGCTRL_X0Y9"
+#startgroup
+create_pblock {CLKAG_u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0}
+add_cells_to_pblock [get_pblocks  {CLKAG_u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0"}]]]
+resize_pblock [get_pblocks {CLKAG_u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/ui_addn_clk_0}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK" driven by instance "u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/u_bufg_clkdiv0" located at site "BUFGCTRL_X0Y0"
+#startgroup
+create_pblock {CLKAG_u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK}
+add_cells_to_pblock [get_pblocks  {CLKAG_u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL && NAME!=u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/gen_ui_extra_clocks.mmcm_i} -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK"}]]]
+resize_pblock [get_pblocks {CLKAG_u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/CLK}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "ref_clk_pll_inst/inst/clk_out1" driven by instance "ref_clk_pll_inst/inst/clkout1_buf" located at site "BUFGCTRL_X0Y4"
+#startgroup
+create_pblock {CLKAG_ref_clk_pll_inst/inst/clk_out1}
+add_cells_to_pblock [get_pblocks  {CLKAG_ref_clk_pll_inst/inst/clk_out1}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="ref_clk_pll_inst/inst/clk_out1"}]]]
+resize_pblock [get_pblocks {CLKAG_ref_clk_pll_inst/inst/clk_out1}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "radio_clk_gen_i/inst/clk_out4" driven by instance "radio_clk_gen_i/inst/clkout4_buf" located at site "BUFGCTRL_X0Y10"
+#startgroup
+create_pblock {CLKAG_radio_clk_gen_i/inst/clk_out4}
+add_cells_to_pblock [get_pblocks  {CLKAG_radio_clk_gen_i/inst/clk_out4}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="radio_clk_gen_i/inst/clk_out4"}]]]
+resize_pblock [get_pblocks {CLKAG_radio_clk_gen_i/inst/clk_out4}] -add {CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4}
+#endgroup
+
+# Clock net "radio_clk_gen_i/inst/clk_out1" driven by instance "radio_clk_gen_i/inst/clkout1_buf" located at site "BUFGCTRL_X0Y1"
+#startgroup
+create_pblock {CLKAG_radio_clk_gen_i/inst/clk_out1}
+add_cells_to_pblock [get_pblocks  {CLKAG_radio_clk_gen_i/inst/clk_out1}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="radio_clk_gen_i/inst/clk_out1"}]]]
+resize_pblock [get_pblocks {CLKAG_radio_clk_gen_i/inst/clk_out1}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "ext_ref_clk_BUFG" driven by instance "ext_ref_clk_BUFG_inst" located at site "BUFGCTRL_X0Y3"
+#startgroup
+create_pblock {CLKAG_ext_ref_clk_BUFG}
+add_cells_to_pblock [get_pblocks  {CLKAG_ext_ref_clk_BUFG}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="ext_ref_clk_BUFG"}]]]
+resize_pblock [get_pblocks {CLKAG_ext_ref_clk_BUFG}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "bus_clk_gen_i/inst/clk_out3" driven by instance "bus_clk_gen_i/inst/clkout3_buf" located at site "BUFGCTRL_X0Y7"
+#startgroup
+create_pblock {CLKAG_bus_clk_gen_i/inst/clk_out3}
+add_cells_to_pblock [get_pblocks  {CLKAG_bus_clk_gen_i/inst/clk_out3}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="bus_clk_gen_i/inst/clk_out3"}]]]
+resize_pblock [get_pblocks {CLKAG_bus_clk_gen_i/inst/clk_out3}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "bus_clk_gen_i/inst/clk_out2" driven by instance "bus_clk_gen_i/inst/clkout2_buf" located at site "BUFGCTRL_X0Y2"
+#startgroup
+create_pblock {CLKAG_bus_clk_gen_i/inst/clk_out2}
+add_cells_to_pblock [get_pblocks  {CLKAG_bus_clk_gen_i/inst/clk_out2}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="bus_clk_gen_i/inst/clk_out2"}]]]
+resize_pblock [get_pblocks {CLKAG_bus_clk_gen_i/inst/clk_out2}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "bus_clk_gen_i/inst/clk_out1" driven by instance "bus_clk_gen_i/inst/clkout1_buf" located at site "BUFGCTRL_X0Y8"
+#startgroup
+create_pblock {CLKAG_bus_clk_gen_i/inst/clk_out1}
+add_cells_to_pblock [get_pblocks  {CLKAG_bus_clk_gen_i/inst/clk_out1}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="bus_clk_gen_i/inst/clk_out1"}]]]
+resize_pblock [get_pblocks {CLKAG_bus_clk_gen_i/inst/clk_out1}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/GtRefclkBufgLcl" driven by instance "b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/JesdRefClkBufg" located at site "BUFGCTRL_X0Y11"
+#startgroup
+create_pblock {CLKAG_b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/GtRefclkBufgLcl}
+add_cells_to_pblock [get_pblocks  {CLKAG_b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/GtRefclkBufgLcl}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/GtRefclkBufgLcl"}]]]
+resize_pblock [get_pblocks {CLKAG_b310_jesd204b_i/JesdInterfacesx/MgtReferenceClockingWrapperx/GtRefclkBufgLcl}] -add {CLOCKREGION_X1Y3:CLOCKREGION_X1Y3}
+#endgroup
+
+# Clock net "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset" driven by instance "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/BUFGx" located at site "BUFGCTRL_X0Y16"
+#startgroup
+create_pblock {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset}
+add_cells_to_pblock [get_pblocks  {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL && NAME!=u_ddr3_32bit/u_ddr3_32bit_mig/u_ddr3_infrastructure/plle2_i} -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset"}]]]
+resize_pblock [get_pblocks {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/aBusReset}] -add {CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/gt_cpllpdrefclk" driven by instance "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/cpllpd_refclk_inst" located at site "BUFGCTRL_X0Y20"
+#startgroup
+create_pblock {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/gt_cpllpdrefclk}
+add_cells_to_pblock [get_pblocks  {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/gt_cpllpdrefclk}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/gt_cpllpdrefclk"}]]]
+resize_pblock [get_pblocks {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/PcieIp/inst/inst/gt_top_i/pipe_wrapper_i/gt_cpllpdrefclk}] -add {CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/user_clk" driven by instance "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk1Bufg" located at site "BUFGCTRL_X0Y21"
+#startgroup
+create_pblock {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/user_clk}
+add_cells_to_pblock [get_pblocks  {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/user_clk}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/user_clk"}]]]
+resize_pblock [get_pblocks {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/user_clk}] -add {CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0" driven by instance "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg" located at site "BUFGCTRL_X0Y19"
+#startgroup
+create_pblock {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0}
+add_cells_to_pblock [get_pblocks  {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL && NAME!=bus_clk_gen_i/inst/mmcm_adv_inst} -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0"}]]]
+resize_pblock [get_pblocks {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieUserClk2Bufg_0}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk" driven by instance "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieBufgctrl" located at site "BUFGCTRL_X0Y17"
+#startgroup
+create_pblock {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk}
+add_cells_to_pblock [get_pblocks  {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk"}]]]
+resize_pblock [get_pblocks {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PClk}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup
+
+# Clock net "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLK" driven by instance "b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/PcieDclkBufg" located at site "BUFGCTRL_X0Y18"
+#startgroup
+create_pblock {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLK}
+add_cells_to_pblock [get_pblocks  {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLK}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLK"}]]]
+resize_pblock [get_pblocks {CLKAG_b310_host_interface_i/b310_host_interfacex/TargetHostInterfacex/InchwormWrapperGen.PcieInchwormWrapper/InchwormNetlist/PcieIpWrapper/Pcie7SeriesBimClockGenx/CLK}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X0Y5:CLOCKREGION_X0Y5 CLOCKREGION_X0Y6:CLOCKREGION_X0Y6 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4 CLOCKREGION_X1Y5:CLOCKREGION_X1Y5 CLOCKREGION_X1Y6:CLOCKREGION_X1Y6}
+#endgroup

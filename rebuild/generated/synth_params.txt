@@ -1,0 +1,58 @@
+# Synthesis-time evidence for the two stock B310 image cores, Vivado 2026.1 (2026-08-28, re-pin build on 874c196fe).
+# Extracted verbatim from build-usrp_b310_fpga_{replay,fifo}/build.log of the two builds
+# reported in rebuild/README.md.  Absolute paths shortened to <BUILD> / <FPGA>.
+
+## 1. synth_design command line (replay; fifo differs only in the build dir)
+Command: synth_design -top b310 -part xc7k325tfbg676-1 -assert -verilog_define BUILD_SEED=0 -verilog_define B310=1 -verilog_define GIT_HASH=32'h0307d457 -verilog_define RFNOC_IMAGE_CORE_HDR=<BUILD>/rfnoc_image_core.vh -verilog_define ENABLE_DRAM=1 -verilog_define DRAM_CH=2 -verilog_define G2X4=1 -verilog_define UHD_FPGA_DIR=<FPGA>/usrp3/top/../..
+
+## 2. rfnoc_image_core parameter bindings (fifo)
+	Parameter CHDR_W bound to: 128 - type: integer 
+	Parameter PORT_W bound to: 128 - type: integer 
+	Parameter PCIE_W bound to: 128 - type: integer 
+	Parameter MTU bound to: 10 - type: integer 
+	Parameter PROTOVER bound to: 16'b0000001000000000 
+	Parameter RADIO_NIPC bound to: 1 - type: integer 
+
+## 3. rfnoc_block_axi_ram_fifo parameter bindings (fifo)
+	Parameter THIS_PORTID bound to: 5 - type: integer 
+	Parameter CHDR_W bound to: 128 - type: integer 
+	Parameter NUM_PORTS bound to: 2 - type: integer 
+	Parameter MTU bound to: 10 - type: integer 
+	Parameter MEM_DATA_W bound to: 64 - type: integer 
+	Parameter MEM_ADDR_W bound to: 30 - type: integer 
+	Parameter FIFO_ADDR_BASE bound to: 60'b100000000000000000000000000000000000000000000000000000000000 
+	Parameter FIFO_ADDR_MASK bound to: 60'b011111111111111111111111111111011111111111111111111111111111 
+	Parameter OUT_FIFO_SIZE bound to: 14 - type: integer 
+	Parameter MEM_CLK_RATE bound to: 2.000000e+08 - type: double 
+
+## 4. axi_ram_fifo submodule -- IN_FIFO_SIZE takes the RTL default (11) because the
+##    generated override is empty: '.IN_FIFO_SIZE ()'
+INFO: [Synth 8-6155] done synthesizing module 'axis_width_conv__parameterized6' (0#1) [<FPGA>/usrp3/lib/axi/axis_width_conv.v:35]
+INFO: [Synth 8-6157] synthesizing module 'axi_ram_fifo' [<FPGA>/usrp3/lib/rfnoc/blocks/rfnoc_block_axi_ram_fifo/axi_ram_fifo.v:58]
+	Parameter MEM_ADDR_W bound to: 30 - type: integer 
+	Parameter MEM_DATA_W bound to: 64 - type: integer 
+	Parameter KEEP_W bound to: 1 - type: integer 
+	Parameter FIFO_ADDR_BASE bound to: 30'b000000000000000000000000000000 
+	Parameter FIFO_ADDR_MASK bound to: 30'b011111111111111111111111111111 
+	Parameter BURST_TIMEOUT bound to: 256 - type: integer 
+	Parameter BIST bound to: 1 - type: integer 
+	Parameter CLK_RATE bound to: 2.000000e+08 - type: double 
+	Parameter IN_FIFO_SIZE bound to: 11 - type: integer 
+	Parameter OUT_FIFO_SIZE bound to: 14 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'axi_ram_fifo_bist' [<FPGA>/usrp3/lib/rfnoc/blocks/rfnoc_block_axi_ram_fifo/axi_ram_fifo_bist.v:27]
+
+## 5. chdr_stream_endpoint ingress buffer depth (fifo, ep0)
+	Parameter DEVICE_FAMILY bound to: 7SERIES - type: string 
+	Parameter PROTOVER bound to: 16'b0000001000000000 
+	Parameter CHDR_W bound to: 128 - type: integer 
+	Parameter BLOCK_CHDR_W bound to: 128 - type: integer 
+	Parameter INST_NUM bound to: 10'b0000000000 
+	Parameter CTRL_XBAR_PORT bound to: 10'b0000000001 
+	Parameter AXIS_CTRL_EN bound to: 1'b1 
+	Parameter AXIS_DATA_EN bound to: 1'b1 
+	Parameter NUM_DATA_I bound to: 6'b000001 
+	Parameter NUM_DATA_O bound to: 6'b000001 
+	Parameter INGRESS_BUFF_DEPTH bound to: 16384 - type: integer 
+	Parameter MAX_NUM_URAM_BLOCKS bound to: -1 - type: integer 
+	Parameter MTU bound to: 10 - type: integer 
+	Parameter REPORT_STRM_ERRS bound to: 1'b1 

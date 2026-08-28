@@ -1,0 +1,3 @@
+DMA_HEAP_IOC_MAGIC          = 'H' (0x48)
+sizeof(struct dma_heap_allocation_data) = 24
+DMA_HEAP_IOCTL_ALLOC        = 0xC0184800  dir=3 nr=0 type=0x48 size=24

@@ -1,0 +1,33 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2020.1 (lin64) Build 2902540 Wed May 27 19:54:35 MDT 2020
+| Date         : Sat Aug 22 11:05:06 2026
+| Host         : <HOST> running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization -hierarchical -hierarchical_depth 2 -file work/02_netlists/cpld_interface_wrapper.hier_util.rpt
+| Design       : cpld_interface_wrapper
+| Device       : 7z030fbg676-1
+| Design State : Synthesized
+------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+|          Instance          |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+| cpld_interface_wrapper     |           (top) |        349 |        321 |      28 |    0 | 388 |      0 |      0 |          0 |
+|   (cpld_interface_wrapper) |           (top) |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|   CpldInterface            |   CpldInterface |        349 |        321 |      28 |    0 | 388 |      0 |      0 |          0 |
+|     (CpldInterface)        |   CpldInterface |          0 |          0 |       0 |    0 |   0 |      0 |      0 |          0 |
+|     CpldReceiverx          |    CpldReceiver |         10 |         10 |       0 |    0 |  65 |      0 |      0 |          0 |
+|     CpldRegistersx         |   CpldRegisters |        326 |        298 |      28 |    0 | 286 |      0 |      0 |          0 |
+|     CpldTransmitterx       | CpldTransmitter |         13 |         13 |       0 |    0 |  37 |      0 |      0 |          0 |
++----------------------------+-----------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

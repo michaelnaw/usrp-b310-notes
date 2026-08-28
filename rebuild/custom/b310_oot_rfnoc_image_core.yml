@@ -1,0 +1,36 @@
+schema: rfnoc_imagebuilder_args
+copyright: >-
+  Copyright 2026 (B310 Vivado 2026.1 port test matrix)
+license: >-
+  SPDX-License-Identifier: LGPL-3.0-or-later
+version: '1.0'
+chdr_width: 128
+device: 'b310'
+default_target: 'B310'
+image_core_name: 'usrp_b310_fpga_oot'
+inherit:
+  - 'yaml_include/b310_radio_base.yml'
+parameters:
+  ENABLE_DRAM: False
+  PCIE_LINK_WIDTH: 4
+stream_endpoints:
+  ep0: { buff_size_bytes: 262144 }
+  ep1: { buff_size_bytes: 262144 }
+noc_blocks:
+  gain0:
+    block_desc: 'gain16.yml'
+    parameters: { NUM_PORTS: 2 }
+    priority: 99
+connections:
+  - { srcblk: ep0,    srcport: out0,  dstblk: gain0,  dstport: in_0 }
+  - { srcblk: gain0,  srcport: out_0, dstblk: duc0,   dstport: in_0 }
+  - { srcblk: duc0,   srcport: out_0, dstblk: radio0, dstport: in_0 }
+  - { srcblk: radio0, srcport: out_0, dstblk: ddc0,   dstport: in_0 }
+  - { srcblk: ddc0,   srcport: out_0, dstblk: ep0,    dstport: in0 }
+  - { srcblk: ep1,    srcport: out0,  dstblk: gain0,  dstport: in_1 }
+  - { srcblk: gain0,  srcport: out_1, dstblk: duc0,   dstport: in_1 }
+  - { srcblk: duc0,   srcport: out_1, dstblk: radio0, dstport: in_1 }
+  - { srcblk: radio0, srcport: out_1, dstblk: ddc0,   dstport: in_1 }
+  - { srcblk: ddc0,   srcport: out_1, dstblk: ep1,    dstport: in0 }
+clk_domains:
+  - { srcblk: _device_, srcport: ce, dstblk: gain0, dstport: ce }

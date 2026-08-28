@@ -1,0 +1,39 @@
+#
+# Copyright 2021 Ettus Research, a National Instruments Brand
+#
+# SPDX-License-Identifier: LGPL-3.0-or-later
+#
+# Description:
+#
+#   Checks for a clean repository (no untracked or modified files).
+#
+
+parameters:
+  # Directory to execute the commands in
+  - name: directory
+    type: string
+    default: $(Agent.BuildDirectory)/s/uhddev
+
+steps:
+- powershell: |
+    # Using git status as a way to check for a clean repo can produce
+    # misleading results when the line endings have been modified (XmlParse has
+    # a tendency to modify line endings). "git diff" seems to produce more
+    # reliable results, and the --exit-code is useful for detecting a change/no
+    # change summary.
+
+    # Add all untracked files and checked changes in staged area.
+    git add -A .
+    git diff --cached --binary --exit-code > clean_repo.patch
+
+    # Use exit code to determine if there are any changes, and if so, fail the build
+    if ($LASTEXITCODE -ne 0) {
+      throw "Repository is not clean. See clean_repo.patch for details."
+    }
+  displayName: 'Check clean repository'
+  workingDirectory: ${{ parameters.directory }}
+
+- publish: ${{ parameters.directory }}/clean_repo.patch
+  artifact: '$(System.JobDisplayName) clean repo patch'
+  condition: failed()
+  displayName: 'Publish clean repo patch file'
