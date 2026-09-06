@@ -2,15 +2,16 @@
 
 This bundle is a mix of four kinds of material, and each keeps its own licence. Nothing here is
 relicensed. Every count below was measured over this bundle on 2026-08-28 (after the re-pin to
-`874c196fe`) with `grep -rl 'SPDX-License-Identifier: <id>' uhd/` and `find`; every file except
-this bundle's own prose is listed with its SHA-256 in `MANIFEST.md`.
+`874c196fe`) with `grep -rl 'SPDX-License-Identifier: <id>' uhd/` and `find`, and re-measured on
+2026-09-05 after the re-pin to `323d066e6`; every file except this bundle's own prose is listed
+with its SHA-256 in `MANIFEST.md`.
 
 | Where | Files | What it is |
 |---|---:|---|
-| `uhd/` | 480 | Verbatim excerpt of the upstream UHD source tree at `874c196fe` — third-party, several licences |
-| `pre-pin/` | 40 | 38 files of the same excerpt as they were at the previous pin `1c0dfa23d` (same licences, path for path), the rc1→rc2 commit list and a README |
-| `shipped/` | 7 | 5 build reports extracted from public image packages (the rc2 and rc1 B310 packages, the B210 package) + this bundle's decoder and decode report |
-| `rebuild/` | 63 | 13 upstream-derived (upstream headers kept) + 50 this bundle's own build/simulation evidence |
+| `uhd/` | 480 | Verbatim excerpt of the upstream UHD source tree at `323d066e6` — third-party, several licences |
+| `pre-pin/` | 64 | 42 files of the same excerpt as they were at the rc1 pin `1c0dfa23d`, 19 files as they were at the rc2 pin `874c196fe` (same licences, path for path), two commit lists and a README |
+| `shipped/` | 9 | 7 build reports extracted from public image packages (the rc3, rc2 and rc1 B310 packages, the B210 package) + this bundle's decoder and decode report |
+| `rebuild/` | 63 | 13 upstream-derived (upstream headers kept) + 50 this bundle's own build/simulation evidence (as of 2026-09-05 before the rc3 rebuild refresh) |
 | `licenses/` | 2 | The FSF texts of LGPL-2.1 and GPL-2.0, which govern 27 files under `uhd/` and `pre-pin/` (§1) and which upstream does not ship — added 2026-08-28 |
 | `notes/` (9), `README.md`, `MANIFEST.md`, `NOTICE.md`, `CORRECTIONS.md`, `LICENSE`, `LICENSE.MIT`, `CITATION.cff`, `.gitattributes`, and `uhd/fpga/usrp3/top/b300/netlists/EXCLUDED-NETLISTS.md` (this bundle's own file, placed under `uhd/` where the netlists would be) | 18 | This bundle's own writing, its licence texts and its repository metadata |
 
@@ -19,13 +20,17 @@ this bundle's own prose is listed with its SHA-256 in `MANIFEST.md`.
 ## 1. Upstream UHD sources — `uhd/`
 
 Every file under `uhd/` is an unmodified copy of `https://github.com/EttusResearch/uhd` at commit
-`874c196fecd5e8b8c1b0550b5ed4b62f72424b8b` (`874c196fe`, tag `v4.11.0.0-rc2`, tagged 2026-08-26),
+`323d066e648fc6818221c39c854937f372b42fc2` (`323d066e6`, tag `v4.11.0.0-rc3`, tagged 2026-09-03),
 included so that the `path:line` citations in `notes/` can be checked without a network. Paths mirror
-the upstream repository exactly. The 38 files under `pre-pin/uhd-1c0dfa23d/` are the same kind of copy
-of the previous pin, commit `1c0dfa23d82cfab0638d56bd606ec34769203a81` (`1c0dfa23d`, tag `v4.11.0.0-rc1`,
-2026-08-16), kept for the `1c0dfa23d:path:line` citations; the same licences apply to them, path for
-path, with one exception noted in the table below. Re-measured 2026-08-28: 383 of the 480 files under
-`uhd/` carry an SPDX tag; the rest are governed by the licence text of the directory they sit in.
+the upstream repository exactly. The 42 files under `pre-pin/uhd-1c0dfa23d/` are the same kind of copy
+of the first superseded pin, commit `1c0dfa23d82cfab0638d56bd606ec34769203a81` (`1c0dfa23d`, tag
+`v4.11.0.0-rc1`, 2026-08-16), kept for the `1c0dfa23d:path:line` citations, and the 19 files under
+`pre-pin/uhd-874c196fe/` are the same kind of copy of the second superseded pin, commit
+`874c196fecd5e8b8c1b0550b5ed4b62f72424b8b` (`874c196fe`, tag `v4.11.0.0-rc2`, tagged 2026-08-26), kept
+for the `874c196fe:path:line` citations; the same licences apply to both, path for path, with one
+exception noted in the table below. Re-measured 2026-08-28 and reconfirmed unchanged on 2026-09-05
+(the 19 files rc3 touched are in-place content edits, none to a licence header): 383 of the 480 files
+under `uhd/` carry an SPDX tag; the rest are governed by the licence text of the directory they sit in.
 
 | Component | Files | Licence | Licence text, in this bundle |
 |---|---:|---|---|
@@ -46,19 +51,20 @@ A scan of the vendored ADI tree for restrictive notices (`Confidential`, `All ri
 
 ## 2. Build-tool output — `shipped/*.rpt`
 
-`shipped/b3xx_b310_fpga_default-g05443d3/usrp_b310_fpga_{replay,fifo}.rpt` (the rc2 package, the
-images of the pinned tree), `shipped/b3xx_b310_fpga_default-gc20e60a/usrp_b310_fpga_{replay,fifo}.rpt`
-(the rc1 package) — all four AMD/Xilinx Vivado `report_utilization` + `report_timing_summary` — and
+`shipped/b3xx_b310_fpga_default-g881f19d/usrp_b310_fpga_{replay,fifo}.rpt` (the rc3 package, the
+images of the pinned tree), `shipped/b3xx_b310_fpga_default-g05443d3/usrp_b310_fpga_{replay,fifo}.rpt`
+(the rc2 package), `shipped/b3xx_b310_fpga_default-gc20e60a/usrp_b310_fpga_{replay,fifo}.rpt`
+(the rc1 package) — all six AMD/Xilinx Vivado `report_utilization` + `report_timing_summary` — and
 `shipped/b2xx_b210_fpga_default-gc37b318/usrp_b210_fpga.rpt` (Xilinx ISE map summary) were extracted
 verbatim from the FPGA image packages Ettus Research publishes at `files.ettus.com`. Package URLs,
 sizes, dates and SHA-256 sums — of the zips and of every member — are in `MANIFEST.md`.
 
-Those packages contain **no licence, readme or other text file**: `unzip -l` lists 4, 6, 4, 7 (six files
-plus the directory entry) and 2 members — bitstreams, ADI binaries, one CSV, and these reports. The only copyright line inside them is the tool's
-own banner on line 1 of the four Vivado reports ("Copyright 1986-2021 Xilinx, Inc. All Rights
-Reserved."), which covers Vivado, not the utilization and timing numbers Vivado printed about an
-LGPL/GPL-licensed design. The ISE report carries no banner at all. They are included as measurements,
-in full, unedited.
+Those packages contain **no licence, readme or other text file**: `unzip -l` lists 4, 4, 6, 4, 7 (six
+files plus the directory entry) and 2 members — bitstreams, ADI binaries, one CSV, and these reports.
+The only copyright line inside them is the tool's own banner on line 1 of the six Vivado reports
+("Copyright 1986-2021 Xilinx, Inc. All Rights Reserved."), which covers Vivado, not the utilization
+and timing numbers Vivado printed about an LGPL/GPL-licensed design. The ISE report carries no banner
+at all. They are included as measurements, in full, unedited.
 
 The reports under `rebuild/` are the same kind of output, produced locally with AMD Vivado 2026.1
 (banner "Copyright 1986-2022 Xilinx, Inc. … Copyright 2022-2026 Advanced Micro Devices, Inc."). Their

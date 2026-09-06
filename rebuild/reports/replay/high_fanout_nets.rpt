@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Thu Aug 27 22:20:23 2026
+| Date         : Sat Sep  5 22:56:35 2026
 | Host         : <HOST> running 64-bit Ubuntu 24.04.4 LTS
 | Command      : report_high_fanout_nets -file <WS>/vivado-port/port/uhd-port/fpga/usrp3/top/b300/build-usrp_b310_fpga_replay/high_fanout_nets.rpt
 | Design       : b310

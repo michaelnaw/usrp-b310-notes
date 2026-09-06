@@ -13,8 +13,8 @@
 //   Re-running that tool will overwrite this file!
 //
 // Source: <WS>/vivado-port/port/uhd-port/fpga/usrp3/top/b300/b310_replay_rfnoc_image_core.yml
-// File generated on: 2026-08-27T22:14:12.018381
-// Source SHA256: 721449aaa17ddc74a97fbdf8bb5f7efc81e58a8d2bb09efdeb66fa8adb6d6736
+// File generated on: 2026-09-05T22:50:07.458542
+// Source SHA256: 92413a06c709d70244d6524d1c0a8650a2056eec78e1f9e40e979701cfb5a912
 //
 
 `define CHDR_WIDTH     128

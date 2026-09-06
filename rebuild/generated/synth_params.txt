@@ -1,9 +1,9 @@
-# Synthesis-time evidence for the two stock B310 image cores, Vivado 2026.1 (2026-08-28, re-pin build on 874c196fe).
+# Synthesis-time evidence for the two stock B310 image cores, Vivado 2026.1 (2026-09-06, re-pin build on 323d066e6).
 # Extracted verbatim from build-usrp_b310_fpga_{replay,fifo}/build.log of the two builds
 # reported in rebuild/README.md.  Absolute paths shortened to <BUILD> / <FPGA>.
 
 ## 1. synth_design command line (replay; fifo differs only in the build dir)
-Command: synth_design -top b310 -part xc7k325tfbg676-1 -assert -verilog_define BUILD_SEED=0 -verilog_define B310=1 -verilog_define GIT_HASH=32'h0307d457 -verilog_define RFNOC_IMAGE_CORE_HDR=<BUILD>/rfnoc_image_core.vh -verilog_define ENABLE_DRAM=1 -verilog_define DRAM_CH=2 -verilog_define G2X4=1 -verilog_define UHD_FPGA_DIR=<FPGA>/usrp3/top/../..
+Command: synth_design -top b310 -part xc7k325tfbg676-1 -assert -verilog_define BUILD_SEED=0 -verilog_define B310=1 -verilog_define GIT_HASH=32'h0fd2bd2d -verilog_define RFNOC_IMAGE_CORE_HDR=<BUILD>/rfnoc_image_core.vh -verilog_define ENABLE_DRAM=1 -verilog_define DRAM_CH=2 -verilog_define G2X4=1 -verilog_define UHD_FPGA_DIR=<FPGA>/usrp3/top/../..
 
 ## 2. rfnoc_image_core parameter bindings (fifo)
 	Parameter CHDR_W bound to: 128 - type: integer 

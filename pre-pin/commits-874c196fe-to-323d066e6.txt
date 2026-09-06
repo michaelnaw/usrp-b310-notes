@@ -1,0 +1,167 @@
+# git -C uhd log --format='%h %ad %cd %an %s' --date=short 874c196fe..323d066e6   (31 commits, generated 2026-09-05)
+# columns: shorthash  author-date  commit-date  author  subject
+323d066e6 2026-09-02 2026-09-02 Marian Koop images: Update manifest for v4.11.0.0-rc3
+9a3a47bb6 2026-08-20 2026-09-02 Jörg Hofrichter CHANGELOG: Update UHD 4.11 new features descriptions
+7bd5f8047 2026-09-02 2026-09-02 Frank Dietze debian: update upload_debs.sh
+635e73e7e 2026-09-02 2026-09-02 Frank Dietze debian: fix arch strings
+856a3e7dd 2026-08-27 2026-09-02 Marian Koop docs: Update statement in x4xx user manual section.
+7d26845c0 2026-07-24 2026-09-02 Jörg Hofrichter docs: x4xx: Added information on locked FPGA variants
+218975dd2 2026-08-17 2026-09-02 Jörg Hofrichter CHANGELOG: Added information on X4XX Locked FPGA Variants
+b5718dc22 2026-08-31 2026-09-02 Jörg Hofrichter mpm: usrp_update_fs: adopt EEPROM path for E31X
+394768bcf 2026-08-28 2026-09-02 Grant Meyerhoff docs: b300: adjust wording with default change
+31ca7a549 2026-08-27 2026-09-02 Javier Valenzuela host: docs: add b300 resource utilization
+b8114103c 2026-08-27 2026-09-02 Virendra Kakade docs: b300 streaming docs
+081429caa 2026-09-01 2026-09-02 Wade Fife fpga: lib: Disable XPM FIFO for Spartan-6 FPGAs
+85e163a0d 2026-09-01 2026-09-02 Wade Fife fpga: lib: Add DEVICE parameter to gpif2 and radio_legacy
+6a8a56afb 2026-09-01 2026-09-02 Wade Fife fpga: b2xx: Add DEVICE parameter
+d110c060f 2026-09-01 2026-09-02 Wade Fife fpga: Fix check_timing.py break indent
+881f19db7 2026-08-27 2026-08-28 Grant Meyerhoff examples: handle sigint in rx_ascii_art_dft
+4e3912efd 2026-08-28 2026-08-28 Max Köhler fpga: fix typo in yml files
+9da28f06f 2026-08-28 2026-08-28 Max Köhler fpga: x420: Use standard ce clock for DDC and DUC blocks for 400 MHz
+be791eb06 2026-08-28 2026-08-28 Max Köhler ci: apply target name for X420 FPGA compiles
+0e680f9cb 2026-08-28 2026-08-28 Max Köhler image builder: add x420 support
+e866ff81f 2026-08-27 2026-08-28 Grant Meyerhoff adrv9032: make tx qec tracking cals default
+3cfb16334 2026-08-27 2026-08-28 Jörg Hofrichter fpga: e320/n3xx: dts: Fixed PHY mode for 1G connections
+17c011477 2026-08-25 2026-08-28 Niels Garibaldi fpga: dsp: fix race condition in axi_tag_time_ms
+31be5b875 2026-08-25 2026-08-28 Niels Garibaldi fpga: dsp: add rounding to CIC filter barrel shifter
+02f11f970 2026-08-20 2026-08-28 Wade Fife b310: Flush stale RX data before enabling DMA
+53a1ef762 2026-08-25 2026-08-27 Wade Fife rfnoc: fir filter: Use burst op to write coefficients
+000cd8e3c 2026-08-19 2026-08-27 Wade Fife fpga: b310: Fix synthesis-only builds
+0e3b24102 2026-08-27 2026-08-27 mschill fpga: x440: add X1_200 bifile variant
+84d6af328 2026-08-24 2026-08-27 Marian Koop ci: Update fpga packaging configs
+44ecdb1f3 2026-08-24 2026-08-27 Max Köhler uhd: remove rj45 argument from X420 IQ correction
+5a8d5b3a6 2026-08-24 2026-08-27 Max Köhler fpga: x420: adding endpoint 0 for ctrl only
+
+# --- files per commit ---
+### 323d066e6 Koop images: Update manifest for v4.11.0.0-rc3
+    images/manifest.txt
+### 9a3a47bb6 Hofrichter CHANGELOG: Update UHD 4.11 new features descriptions
+    CHANGELOG
+    host/cmake/debian/changelog
+### 7bd5f8047 Dietze debian: update upload_debs.sh
+    host/cmake/debian/control.jammy
+    host/cmake/debian/control.noble
+    tools/debs/upload_debs.sh
+### 635e73e7e Dietze debian: fix arch strings
+    host/cmake/debian/compat
+    host/cmake/debian/control
+    host/cmake/debian/control.jammy
+    host/cmake/debian/control.noble
+### 856a3e7dd Koop docs: Update statement in x4xx user manual section.
+    host/docs/devices/usrp_x4xx.dox
+### 7d26845c0 Hofrichter docs: x4xx: Added information on locked FPGA variants
+    host/docs/devices/usrp_x4xx.dox
+### 218975dd2 Hofrichter CHANGELOG: Added information on X4XX Locked FPGA Variants
+    CHANGELOG
+### b5718dc22 Hofrichter mpm: usrp_update_fs: adopt EEPROM path for E31X
+    mpm/python/usrp_update_fs
+### 394768bcf Meyerhoff docs: b300: adjust wording with default change
+    host/docs/devices/usrp_b3xx.dox
+### 31ca7a549 Valenzuela host: docs: add b300 resource utilization
+    host/docs/devices/usrp_b3xx.dox
+### b8114103c Kakade docs: b300 streaming docs
+    host/docs/devices/usrp_b3xx.dox
+### 081429caa Fife fpga: lib: Disable XPM FIFO for Spartan-6 FPGAs
+    fpga/usrp3/lib/fifo/axi_fifo_2clk.v
+### 85e163a0d Fife fpga: lib: Add DEVICE parameter to gpif2 and radio_legacy
+    fpga/usrp3/lib/gpif2/fifo64_to_gpif2.v
+    fpga/usrp3/lib/gpif2/gpif2_slave_fifo32.v
+    fpga/usrp3/lib/gpif2/gpif2_to_fifo64.v
+    fpga/usrp3/lib/radio_200/radio_legacy.v
+### 6a8a56afb Fife fpga: b2xx: Add DEVICE parameter
+    fpga/usrp3/top/b200/b200.v
+    fpga/usrp3/top/b200/b200_core.v
+    fpga/usrp3/top/b2xxmini/b205.v
+    fpga/usrp3/top/b2xxmini/b205_core.v
+### d110c060f Fife fpga: Fix check_timing.py break indent
+    fpga/usrp2/top/python/check_timing.py
+    fpga/usrp3/top/python/check_timing.py
+### 881f19db7 Meyerhoff examples: handle sigint in rx_ascii_art_dft
+    host/examples/rx_ascii_art_dft.cpp
+### 4e3912efd Köhler fpga: fix typo in yml files
+    fpga/usrp3/top/b300/b310_fifo_rfnoc_image_core.yml
+    fpga/usrp3/top/b300/b310_replay_rfnoc_image_core.yml
+    fpga/usrp3/top/b300/yaml_include/b310_radio_base.yml
+    fpga/usrp3/top/e31x/e310_rfnoc_image_core.yml
+    fpga/usrp3/top/e320/e320_rfnoc_image_core.yml
+    fpga/usrp3/top/n3xx/n300_bist_rfnoc_image_core.yml
+    fpga/usrp3/top/n3xx/n300_rfnoc_image_core.yml
+    fpga/usrp3/top/n3xx/n310_bist_rfnoc_image_core.yml
+    fpga/usrp3/top/n3xx/n310_rfnoc_image_core.yml
+    fpga/usrp3/top/n3xx/n320_bist_rfnoc_image_core.yml
+    fpga/usrp3/top/n3xx/n320_rfnoc_image_core.yml
+    fpga/usrp3/top/x300/x300_HG_rfnoc_image_core.yml
+    fpga/usrp3/top/x300/x300_XG_rfnoc_image_core.yml
+    fpga/usrp3/top/x300/x310_HG_rfnoc_image_core.yml
+    fpga/usrp3/top/x300/x310_XG_rfnoc_image_core.yml
+    fpga/usrp3/top/x300/yaml_include/x3xx_radio_base.yml
+    fpga/usrp3/top/x400/x410_UC_200_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x410_X4_200_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x410_XG_200_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_CG_1000_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_CG_1000_woDDC_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_CG_400_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_X4_1000_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_X4_200_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x440_X1_200_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x440_X4_1600_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x440_X4_200_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x440_X4_400_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/yaml_include/x410_radio_base.yml
+    fpga/usrp3/top/x400/yaml_include/x440_radio_base.yml
+    host/examples/rfnoc-gain/icores/x310_rfnoc_image_core.yml
+    host/examples/rfnoc-gain/icores/x410_XG_200_rfnoc_image_core.yml
+    host/tests/rfnoc_block_tests_on_target/x410_fft_block_test.yml
+### 9da28f06f Köhler fpga: x420: Use standard ce clock for DDC and DUC blocks for 400 MHz
+    fpga/usrp3/top/x400/x420_CG_400_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_X4_400_rfnoc_image_core.yml
+### be791eb06 Köhler ci: apply target name for X420 FPGA compiles
+    .ci/templates/stages-uhd-pipeline.yml
+    fpga/.ci/fpga-pipeline.yml
+### 0e680f9cb Köhler image builder: add x420 support
+    host/utils/rfnoc_image_builder.py
+### e866ff81f Meyerhoff adrv9032: make tx qec tracking cals default
+    host/lib/usrp/common/adrv9032_ctrl.cpp
+### 3cfb16334 Hofrichter fpga: e320/n3xx: dts: Fixed PHY mode for 1G connections
+    fpga/usrp3/top/e320/dts/E320_1G.dts
+    fpga/usrp3/top/n3xx/dts/N300_HA.dts
+    fpga/usrp3/top/n3xx/dts/N300_HG.dts
+    fpga/usrp3/top/n3xx/dts/N310_HA.dts
+    fpga/usrp3/top/n3xx/dts/N310_HG.dts
+    fpga/usrp3/top/n3xx/dts/N320_HG.dts
+### 17c011477 Garibaldi fpga: dsp: fix race condition in axi_tag_time_ms
+    fpga/usrp3/lib/rfnoc/axi_tag_time_ms.sv
+### 31be5b875 Garibaldi fpga: dsp: add rounding to CIC filter barrel shifter
+    fpga/usrp3/lib/dsp/cic_barrel_shift.sv
+    fpga/usrp3/lib/dsp/cic_filter_decim.sv
+    fpga/usrp3/lib/dsp/cic_filter_interp.sv
+    fpga/usrp3/lib/dsp/sim/cic/barrel_shift/Makefile
+    fpga/usrp3/lib/dsp/sim/cic/barrel_shift/cic_barrel_shift_all_tb.sv
+    fpga/usrp3/lib/dsp/sim/cic/barrel_shift/cic_barrel_shift_tb.sv
+    fpga/usrp3/lib/dsp/sim/cic/cic_filter_decim/cic_filter_decim_tb.sv
+    fpga/usrp3/lib/dsp/sim/cic/cic_filter_interp/cic_filter_interp_tb.sv
+    fpga/usrp3/lib/dsp/sim/cic/cic_filter_test_pkg.sv
+### 02f11f970 Fife b310: Flush stale RX data before enabling DMA
+    host/lib/usrp/b300/b300_pcie_link.cpp
+### 53a1ef762 Fife rfnoc: fir filter: Use burst op to write coefficients
+    host/lib/rfnoc/fir_filter_block_control.cpp
+### 000cd8e3c Fife fpga: b310: Fix synthesis-only builds
+    fpga/usrp3/top/b300/Makefile
+    fpga/usrp3/top/b300/Makefile.b310.inc
+    fpga/usrp3/top/b300/build_b310.tcl
+### 0e3b24102 fpga: x440: add X1_200 bifile variant
+    fpga/.ci/fpga-pipeline.yml
+    fpga/usrp3/top/x400/x440_X1_200_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/yaml_include/x4xx_x1_base.yml
+### 84d6af328 Koop ci: Update fpga packaging configs
+    .ci/fpga/devices/job-build-fpga-b310.yml
+    fpga/usrp3/tools/utils/image_package_mapping.py
+### 44ecdb1f3 Köhler uhd: remove rj45 argument from X420 IQ correction
+    host/docs/driver_usage/calibration.dox
+    host/python/uhd/usrp/cal/iq_dc_compensation.py
+    host/python/uhd/utils/uhd_iq_dc_correction.py
+### 5a8d5b3a6 Köhler fpga: x420: adding endpoint 0 for ctrl only
+    fpga/usrp3/top/x400/x420_CG_1000_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_CG_1000_woDDC_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_X4_1000_rfnoc_image_core.yml
+    fpga/usrp3/top/x400/x420_X4_200_rfnoc_image_core.yml

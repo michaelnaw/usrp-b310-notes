@@ -13,8 +13,8 @@
 //   Re-running that tool will overwrite this file!
 //
 // Source: <WS>/vivado-port/port/uhd-port/fpga/usrp3/top/b300/b310_fifo_rfnoc_image_core.yml
-// File generated on: 2026-08-27T22:39:53.589746
-// Source SHA256: 70f8dc8ef5e94fa77ba9acc985043b7760a873d32b34665322880ace886922ed
+// File generated on: 2026-09-05T23:20:42.670654
+// Source SHA256: 91d3108f929618b2ff09ac46a06962518974aae4ca2b8114b96c32f0d877d250
 //
 
 `define CHDR_WIDTH     128

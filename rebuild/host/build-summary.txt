@@ -1,14 +1,14 @@
-B310 host-driver build check -- UHD 4.11.0.0-0-g874c196f (commit 874c196fe), build B of two
-Run 2026-08-28 on a stock Ubuntu 24.04 host with no NI or Ettus package installed.
+B310 host-driver build check -- UHD 4.11.0.0-0-g323d066e (commit 323d066e6), build B of two
+Run 2026-09-05 on a stock Ubuntu 24.04 host with no NI or Ettus package installed.
 
 Toolchain / environment
-  OS                Ubuntu 24.04, Linux 7.0.0-30-generic, x86-64, 16 threads, 16 GB
+  OS                Ubuntu 24.04, Linux 7.0.0-31-generic, x86-64, 16 threads, 16 GB
   cmake             3.28.3
   gcc / g++         13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
   Boost             1.83   (BOOST_LIB_VERSION "1_83")   -- present
   libusb-1.0        1.0.27                              -- present
   absent: Doxygen, DPDK, libgps, any NI/Ettus package, any nib310rio kernel
-          module or firmware, and the nib310rio-dev package rc2 now asks for
+          module or firmware, and the nib310rio-dev package rc2 still asks for
 
 Configure (out of tree, from the repo's host/ directory)
   cmake -S host -B <build> -DENABLE_B300=ON -DENABLE_TESTS=ON \
@@ -19,21 +19,21 @@ Configure (out of tree, from the repo's host/ directory)
         -DENABLE_OCTOCLOCK=OFF -DENABLE_DPDK=OFF -DENABLE_SIM=OFF -DCMAKE_INCLUDE_PATH=<inc> -DCMAKE_C_FLAGS=-I<inc> -DCMAKE_CXX_FLAGS=-I<inc>
   result: rc=0.  Enabled components: LibUHD, LibUHD-C API, Tests,
           Python Module (Utils only), USB, B300, Man Pages.
-  (The last three flags are new at rc2 and are what makes this build B: <inc> is a
+  (The last three flags are unchanged since rc2 and are what makes this build B: <inc> is a
    directory holding nib310rio/nib310rio.h -- here the rc1 copy the pin deleted.)
 
 Build
   cmake --build <build> -j 4      result: rc=0
   CXX_FLAGS  -I<inc> -fvisibility=hidden -fvisibility-inlines-hidden -O3 -DNDEBUG -std=gnu++20 -fPIC -Wall -Wextra -Wsign-compare
   C_FLAGS    -I<inc> -O3 -DNDEBUG -fPIC -Wall -Wextra -Wsign-compare
-  libuhd.so.4.11.0   12032656 bytes
+  libuhd.so.4.11.0   12036576 bytes   (rc2: 12032656)
 
 Objects compiled into libuhd
   total                                                        263
   lib/usrp/b300/*.cpp                                           15
   lib/usrp/b300/inchworm/user/libnifpga-usrp/src/*.cpp           8
   lib/usrp/common/adrv9032_{ctrl,device,manager}.cpp             3
-  lib/usrp/common/adrv903x_driver/**/*.c                        48
+  lib/usrp/common/adrv903x_driver/**/*.c                         48
 
 Diagnostics
   errors                                                         0
@@ -41,7 +41,7 @@ Diagnostics
   warnings originating in lib/usrp/b300/ (incl. inchworm)         0
   warnings originating in adrv903x_driver/ or adrv9032_*          1
 
-  The single warning, in full:
+  The single warning, in full (unchanged rc2->rc3, ADI's driver did not move):
   lib/usrp/common/adrv903x_driver/platforms/adi_library_types.h:65:57: warning:
     ignoring return value of 'fread' declared with attribute 'warn_unused_result'
     [-Wunused-result]
@@ -68,10 +68,10 @@ Syscall surface imported by the 8 compiled inchworm objects (nm -C -u)
   open (as __open_2), close, read, write, lseek, ioctl, mmap, munmap,
   stat, sched_yield, sysconf, __errno_location.
   That is the whole of the driver interface: no symbol is imported from,
-  or exported to, any NI component.
+  or exported to, any NI component. Unchanged since rc2.
 
 Host kernel support for the DMA-BUF path used by nirio::DmaBuf
-  /boot/config-7.0.0-30-generic:  CONFIG_DMABUF_HEAPS=y
+  /boot/config-7.0.0-31-generic:  CONFIG_DMABUF_HEAPS=y
                                   CONFIG_DMABUF_HEAPS_SYSTEM=y
   ls -l /dev/dma_heap/system   ->  crw------- 1 root root 248, 0 ...
   i.e. the heap exists on a stock Ubuntu 24.04 kernel, but only root can
@@ -81,17 +81,17 @@ Tests
   ctest -N              100 tests registered; exactly one names b310:
                         #87 b310_blackout_avoidance_test.
                         No test names b300, adrv9032 or inchworm.
-  ctest -R b310         1/1 Passed (0.02 s)      -- detail in ctest-b310-verbose.txt
-  ctest (full suite)    100/100 Passed (3.73 s)
+  ctest -R b310         1/1 Passed (0.01 s)      -- detail in ctest-b310-verbose.txt
+  ctest (full suite)    100/100 Passed (1.38 s)
 
 ========================================================================
-Build A -- the same rc2 tree with no nib310rio header anywhere
+Build A -- the same rc3 tree with no nib310rio header anywhere
 ========================================================================
 Everything above is build B, which had to be given a header rc2 no longer
 ships.  Build A is the stock case: identical machine, identical flags, no
 nib310rio/nib310rio.h on any search path.
 
-The gate (new at rc2, commit 3716dd088):
+The gate (new at rc2, commit 3716dd088; unchanged at rc3):
   find_file(NIB310RIO_HEADER NAMES nib310rio/nib310rio.h ...)
                                           host/lib/CMakeLists.txt:71-73
   NIB310RIO_FOUND set from the result; TRUE on Windows unconditionally,
@@ -105,7 +105,7 @@ The gate (new at rc2, commit 3716dd088):
 
 A1  the recipe of 00-reproduce.md section 8 verbatim (with -DENABLE_B300=ON,
     without the three <inc> flags):
-      result: rc=1 -- CONFIGURE FAILS.  Verbatim tail:
+      result: rc=1 -- CONFIGURE FAILS.  Verbatim tail (identical to rc2):
         -- nib310rio/nib310rio.h not found — B300 support requires the nib310rio-dev package.
         --
         -- Configuring B300 support...
@@ -124,7 +124,7 @@ A2  the same command with -DENABLE_B300=ON removed (the component then
       configure rc=0, "Disabling B300 support.", B300 listed under
                       "UHD disabled components"
       build     rc=0
-      libuhd.so.4.11.0   8549440 bytes           (build B: 12032656)
+      libuhd.so.4.11.0   8549440 bytes           (build B: 12036576; == rc2's build A)
       objects compiled into libuhd          188  (build B: 263)
       the 75 objects that disappear:
         15  lib/usrp/b300/*.cpp
@@ -140,13 +140,13 @@ A2  the same command with -DENABLE_B300=ON removed (the component then
         libc.so.6, ld-linux-x86-64.so.2.  libboost_filesystem.so.1.83.0 is
         NOT among them: it enters libuhd only with the B300 sources.
       Tests: 100 registered, still #87 b310_blackout_avoidance_test;
-        ctest -R b310 1/1 Passed (0.01 s); full suite 100/100 Passed (4.35 s).
+        ctest -R b310 1/1 Passed (0.01 s); full suite 100/100 Passed (1.73 s).
         host/tests/CMakeLists.txt:456-466 registers it with no ENABLE_B300
         guard and the code under test is header-only (b300_experts.hpp), so
         the one B310 test builds and passes in a tree with no B300 support
         and no nib310rio header at all.
 
-How the rc1 header satisfies the rc2 gate (what made build B possible)
+How the rc1 header satisfies the rc3 gate (what made build B possible)
   The file 3716dd088 deleted -- 1c0dfa23d:host/lib/usrp/b300/inchworm/user/
   libnifpga-usrp/src/nib310rio.h, sha256 267df31f45d7779e94cc627810315510
   edb2c19aec792ab95ce5151a54fd0d77 -- copied verbatim to
@@ -156,6 +156,27 @@ How the rc1 header satisfies the rc2 gate (what made build B possible)
   host/lib/usrp/b300/inchworm/user/libnifpga-usrp/src/Fifo.cpp:18, both
   now #include <nib310rio/nib310rio.h>).  Nothing else was changed and
   nothing failed to compile: the deleted in-tree header is byte-for-byte
-  sufficient for rc2's B300 build.  A real nib310rio-dev package installs
+  sufficient for rc3's B300 build. A real nib310rio-dev package installs
   the same file at /usr/include/nib310rio/nib310rio.h
   (host/docs/devices/b3xx_kernel.dox:36-38).
+
+What rc3 actually changed under lib/usrp/b300/ and lib/usrp/common/
+(neither file's line count changed enough to move any of the citations
+above; both compiled clean, 0 warnings, into the same object count):
+  host/lib/usrp/b300/b300_pcie_link.cpp   -- commit 02f11f970, "b310: Flush
+    stale RX data before enabling DMA": the two-phase DMA bring-up (disable,
+    program routing, THEN configure+enable) is now interleaved with a call
+    to _flush_rx_buff() between disabling the old streams and enabling the
+    new ones; DMA_CTRL_CLEAR_STB is or'd into both disable pokes (was
+    DMA_CTRL_DISABLED alone); _flush_rx_buff() itself is rewritten from a
+    fixed acquire/release drain loop into a deadline-based poll (1 ms poll
+    interval, 20 ms quiet period, 1000 ms overall timeout) that logs a
+    UHD_LOG_WARNING if the RX FIFO never goes quiet.
+  host/lib/usrp/common/adrv9032_ctrl.cpp  -- commit e866ff81f, "adrv9032:
+    make tx qec tracking cals default": the tracking-cals-string parser's
+    "ALL" branch is folded into the same condition as "DEFAULT" (both now
+    return RX_QEC|RX_ADC|RXSPUR|TX_LB_ADC|TX_QEC|RXSPUR -- previously "ALL"
+    omitted TX_QEC and returned a different mask than "DEFAULT").
+  Neither file's inclusion in the 15+3 counts above, nor the syscall/
+  DT_NEEDED/warning figures, is affected -- both changes are internal to
+  functions already compiled either way.

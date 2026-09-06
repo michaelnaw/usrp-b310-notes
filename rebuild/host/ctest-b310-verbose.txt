@@ -1,26 +1,26 @@
 Running 10 test cases...
 Entering test module "Master Test Suite"
 host/tests/b310_blackout_avoidance_test.cpp(26): Entering test case "rflo_frequency_allowed_non_blackout_125MHz"
-host/tests/b310_blackout_avoidance_test.cpp(26): Leaving test case "rflo_frequency_allowed_non_blackout_125MHz"; testing time: 74us
+host/tests/b310_blackout_avoidance_test.cpp(26): Leaving test case "rflo_frequency_allowed_non_blackout_125MHz"; testing time: 108us
 host/tests/b310_blackout_avoidance_test.cpp(34): Entering test case "rflo_frequency_allowed_blackout_125MHz"
-host/tests/b310_blackout_avoidance_test.cpp(34): Leaving test case "rflo_frequency_allowed_blackout_125MHz"; testing time: 68us
+host/tests/b310_blackout_avoidance_test.cpp(34): Leaving test case "rflo_frequency_allowed_blackout_125MHz"; testing time: 101us
 host/tests/b310_blackout_avoidance_test.cpp(45): Entering test case "rflo_frequency_allowed_within_1MHz_of_blackout_125MHz"
-host/tests/b310_blackout_avoidance_test.cpp(45): Leaving test case "rflo_frequency_allowed_within_1MHz_of_blackout_125MHz"; testing time: 67us
+host/tests/b310_blackout_avoidance_test.cpp(45): Leaving test case "rflo_frequency_allowed_within_1MHz_of_blackout_125MHz"; testing time: 99us
 host/tests/b310_blackout_avoidance_test.cpp(55): Entering test case "rflo_frequency_allowed_at_1MHz_boundary_125MHz"
-host/tests/b310_blackout_avoidance_test.cpp(55): Leaving test case "rflo_frequency_allowed_at_1MHz_boundary_125MHz"; testing time: 67us
+host/tests/b310_blackout_avoidance_test.cpp(55): Leaving test case "rflo_frequency_allowed_at_1MHz_boundary_125MHz"; testing time: 100us
 host/tests/b310_blackout_avoidance_test.cpp(66): Entering test case "rflo_frequency_allowed_122p88MHz_mcr"
-host/tests/b310_blackout_avoidance_test.cpp(66): Leaving test case "rflo_frequency_allowed_122p88MHz_mcr"; testing time: 67us
+host/tests/b310_blackout_avoidance_test.cpp(66): Leaving test case "rflo_frequency_allowed_122p88MHz_mcr"; testing time: 100us
 host/tests/b310_blackout_avoidance_test.cpp(79): Entering test case "avoid_blackout_frequencies_already_allowed"
-host/tests/b310_blackout_avoidance_test.cpp(79): Leaving test case "avoid_blackout_frequencies_already_allowed"; testing time: 67us
+host/tests/b310_blackout_avoidance_test.cpp(79): Leaving test case "avoid_blackout_frequencies_already_allowed"; testing time: 102us
 host/tests/b310_blackout_avoidance_test.cpp(86): Entering test case "avoid_blackout_frequencies_on_blackout"
-host/tests/b310_blackout_avoidance_test.cpp(86): Leaving test case "avoid_blackout_frequencies_on_blackout"; testing time: 118us
+host/tests/b310_blackout_avoidance_test.cpp(86): Leaving test case "avoid_blackout_frequencies_on_blackout"; testing time: 195us
 host/tests/b310_blackout_avoidance_test.cpp(98): Entering test case "avoid_blackout_frequencies_finds_upward_result"
-host/tests/b310_blackout_avoidance_test.cpp(98): Leaving test case "avoid_blackout_frequencies_finds_upward_result"; testing time: 114us
+host/tests/b310_blackout_avoidance_test.cpp(98): Leaving test case "avoid_blackout_frequencies_finds_upward_result"; testing time: 187us
 host/tests/b310_blackout_avoidance_test.cpp(106): Entering test case "avoid_blackout_frequencies_562p5_MHz"
-host/tests/b310_blackout_avoidance_test.cpp(106): Leaving test case "avoid_blackout_frequencies_562p5_MHz"; testing time: 131us
+host/tests/b310_blackout_avoidance_test.cpp(106): Leaving test case "avoid_blackout_frequencies_562p5_MHz"; testing time: 226us
 host/tests/b310_blackout_avoidance_test.cpp(114): Entering test case "avoid_blackout_frequencies_122p88MHz_mcr"
-host/tests/b310_blackout_avoidance_test.cpp(114): Leaving test case "avoid_blackout_frequencies_122p88MHz_mcr"; testing time: 112us
-Leaving test module "Master Test Suite"; testing time: 952us
+host/tests/b310_blackout_avoidance_test.cpp(114): Leaving test case "avoid_blackout_frequencies_122p88MHz_mcr"; testing time: 188us
+Leaving test module "Master Test Suite"; testing time: 1508us
 
 Test module "Master Test Suite" has passed with:
   10 test cases out of 10 passed

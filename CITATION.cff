@@ -3,15 +3,15 @@ message: "If you use these notes, please cite them as below; cite a claim by not
 title: "USRP B310 — Research Notes"
 authors:
   - name: "Michael"
-date-released: 2026-08-28
-version: "2026-08-28 (UHD 874c196fe, v4.11.0.0-rc2)"
+date-released: 2026-09-05
+version: "2026-09-05 (UHD 323d066e6, v4.11.0.0-rc3)"
 url: "https://github.com/michaelnaw/usrp-b310-notes"
 repository-code: "https://github.com/michaelnaw/usrp-b310-notes"
 license: CC-BY-4.0
 abstract: >-
   Independent research notes on the unannounced NI/Ettus USRP B310 software-defined radio,
   reconstructed entirely from public sources — the EttusResearch/uhd source tree at commit
-  874c196fe (tag v4.11.0.0-rc2), the public FPGA image packages and public vendor data sheets —
+  323d066e6 (tag v4.11.0.0-rc3), the public FPGA image packages and public vendor data sheets —
   with every code claim cited path:line into a bundled snapshot of that commit and graded
   STATED, INFERRED or ESTIMATED. Not affiliated with Ettus Research, National Instruments,
   Emerson, Analog Devices or AMD; no hardware was used.

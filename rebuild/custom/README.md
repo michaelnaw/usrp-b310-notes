@@ -1,10 +1,11 @@
 # `rebuild/custom/` — five custom RFNoC images built and simulated on the 2026.1 port
 
 Evidence for note 04 §9.5. First built and simulated 2026-08-22/23 against
-`v4.11.0.0-rc1`; rebuilt and re-simulated 2026-08-27/28 on the re-pinned tree
-(`874c196fe`), and every report and figure below is from that second run. Everything here
-was produced on the port branch described in `../README.md` with Vivado 2026.1 BASIC; the
-tree's own `rfnoc_image_builder` was built from the sources. Nothing was run on hardware.
+`v4.11.0.0-rc1`; rebuilt and re-simulated 2026-08-27/28 on `v4.11.0.0-rc2` (`874c196fe`);
+rebuilt and re-simulated again 2026-09-05/06 on the pinned tree (`323d066e6`), and every
+report and figure below is from that third run. Everything here was produced on the port
+branch described in `../README.md` with Vivado 2026.1 BASIC; the tree's own
+`rfnoc_image_builder` was built from the sources. Nothing was run on hardware.
 
 | File | What it is |
 |---|---|
@@ -15,32 +16,35 @@ tree's own `rfnoc_image_builder` was built from the sources. Nothing was run on 
 | `tb/b310_image_core_tb.sv`, `tb/Makefile`, `tb/gen_expect.py` | The image-core testbench: instantiates the image builder's generated `rfnoc_image_core.sv` and drives it over the PCIe CHDR port as the UHD host would (management discovery, crossbar routes, stream-endpoint configuration, control packets to the core kernel and the blocks, host-style flush-and-reset, output-stream start, a radio RX acquisition). No equivalent exists in the UHD tree. |
 
 Results (tool time on a 16-thread / 16 GB machine, `-j 2`; the five builds ran back to
-back from 2026-08-27 23:02 to 2026-08-28 00:57, all `rc 0`, 0 errors):
+back from 2026-09-05 23:43 to 2026-09-06 01:37, all `rc 0`, 0 errors):
 
 | Image | Build | WNS / WHS (ns) | LUT | BRAM | DSP | Image-core simulation |
 |---|---|---|---|---|---|---|
-| `min` | 13.3 min | +0.203 / +0.044 | 33.17 % | 62.13 % | 16 | 9/9 tests, RX samples verified |
-| `dsp` | 22.5 min | +0.203 / +0.041 | 56.61 % | 79.89 % | 236 | not run (needs the fft/cordic IP in the harness Makefile) |
-| `dram` | 26.8 min | +0.203 / +0.013 | 63.49 % | 94.49 % | 192 | 9/9 |
-| `oot` | 18.9 min | +0.183 / +0.044 | 48.11 % | 70.22 % | 196 | 9/9 |
-| `stress` | 32.5 min | +0.115 / +0.046 | 70.76 % | 96.29 % | 252 | not run |
+| `min` | 12.9 min | +0.203 / +0.048 | 33.17 % | 62.13 % | 16 | 9/9 tests, RX samples verified |
+| `dsp` | 23.3 min | +0.118 / +0.011 | 56.58 % | 79.89 % | 236 | not run (needs the fft/cordic IP in the harness Makefile) |
+| `dram` | 27.1 min | +0.185 / +0.018 | 63.55 % | 94.49 % | 192 | 9/9 |
+| `oot` | 18.8 min | +0.159 / +0.046 | 48.11 % | 70.22 % | 196 | 9/9 |
+| `stress` | 32.0 min | +0.194 / +0.048 | 70.72 % | 96.29 % | 252 | not run |
 
-**`stress` met timing at `BUILD_SEED=0` this time**, so there is no seed-retry report in
-this directory. On the rc1 tree the same image failed seed 0 at WNS −0.859 ns — 480
-failing endpoints, all inside the encrypted host-interface netlist's PCIe PIPE clock —
-and needed `BUILD_SEED=1`, the retry CI itself relies on
-(`repeat_fpga_build.py --num 2`). The image is ≈2 points smaller here (72.9 % → 70.8 %
-LUT, the same tree-wide FIFO shrink the stock images show); at this utilization a one-shot
-build remains a coin toss rather than a guarantee.
+**`stress` met timing at `BUILD_SEED=0` again**, as it did on rc2, so this directory holds
+no seed-retry report and no seed-0 timing report: the failing one below belonged to the
+rc1 run and is not part of this evidence set. On the rc1 tree the same image failed seed 0
+at WNS −0.859 ns — 480 failing endpoints, all inside the encrypted host-interface
+netlist's PCIe PIPE clock — and needed `BUILD_SEED=1`, the retry CI itself relies on
+(`repeat_fpga_build.py --num 2`). The image has been ≈2 points of the device smaller since
+rc2 (72.88 % LUT on rc1, 70.76 % on rc2, 70.72 % here — the tree-wide FIFO shrink the
+stock images show), and its +0.194 ns is the widest setup slack of the three runs
+(rc1 at seed 1 +0.137, rc2 at seed 0 +0.115); at this utilization a one-shot build remains
+a coin toss rather than a guarantee.
 
-Block testbenches (`make xsim` per block, run 2026-08-27 23:37–23:52 alongside the
-builds): moving_avg 10/10, siggen 11/11, duc 2/2, ddc 2/2, replay 16/16, radio 129/129,
-gain16 5/5 — every run `PASSED`, `failed=0`, and identical counts to the rc1 run.
-`rfnoc_block_fft_all_tb` did not run: its first attempt was killed by the kernel's OOM
-handler while a Vivado implementation run held the machine, and re-run alone afterwards it
-hit the BASIC-tier instance cap instead (`xsim_basic_instance_cap.txt`). One of the
+Block testbenches (`make xsim` per block, run 2026-09-06 06:43–06:59 with no build
+running): moving_avg 10/10, siggen 11/11, duc 2/2, ddc 2/2, replay 16/16, radio 129/129,
+gain16 5/5 — every run `PASSED`, `failed=0`, and identical counts to the rc2 and rc1 runs.
+`rfnoc_block_fft_all_tb` again did not run: given the machine to itself it reached the
+licence check and was refused by the BASIC-tier instance cap, 306,667 instances against a
+maximum of 50,000 — the same figure as on rc2 (`xsim_basic_instance_cap.txt`). One of the
 testbenches that passed here, the radio block's, is among the seven entries upstream added
-to `fpga/usrp3/tools/utils/testbenches.excludes` at this pin — six of them under "exclude
+to `fpga/usrp3/tools/utils/testbenches.excludes` at rc2 — six of them under "exclude
 testbenches with Vivado Simulator kernel fatal errors" — and it nevertheless ran clean,
-129/129. The image-core testbench (tier 5) was run after the build queue, 2026-08-28
-01:01–01:07, and passes 9/9 on `min`, `oot` and `dram`.
+129/129. The image-core testbench (tier 5) ran last, 2026-09-06 06:58–07:04, and passes
+9/9 on `min` (35 s), `oot` (145 s) and `dram` (168 s).

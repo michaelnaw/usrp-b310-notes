@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date             : Thu Aug 27 23:01:03 2026
+| Date             : Sat Sep  5 23:41:58 2026
 | Host             : <HOST> running 64-bit Ubuntu 24.04.4 LTS
 | Command          : report_power -file <WS>/vivado-port/port/uhd-port/fpga/usrp3/top/b300/build-usrp_b310_fpga_fifo/post_route_power.rpt
 | Design           : b310
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 6.395        |
+| Total On-Chip Power (W)  | 6.387        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 6.140        |
+| Dynamic (W)              | 6.132        |
 | Device Static (W)        | 0.255        |
 | Effective TJA (C/W)      | 1.9          |
 | Max Ambient (C)          | 73.1         |
@@ -52,17 +52,17 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.802 |       64 |       --- |             --- |
-| Slice Logic              |     0.334 |   314926 |       --- |             --- |
-|   LUT as Logic           |     0.242 |    86851 |    203800 |           42.62 |
-|   Register               |     0.035 |   162363 |    407600 |           39.83 |
+| Clocks                   |     0.787 |       64 |       --- |             --- |
+| Slice Logic              |     0.334 |   315064 |       --- |             --- |
+|   LUT as Logic           |     0.243 |    86858 |    203800 |           42.62 |
+|   Register               |     0.035 |   162465 |    407600 |           39.86 |
 |   LUT as Distributed RAM |     0.025 |     8058 |     64000 |           12.59 |
 |   CARRY4                 |     0.025 |     5659 |     50950 |           11.11 |
 |   LUT as Shift Register  |     0.006 |     9155 |     64000 |           14.30 |
 |   F7/F8 Muxes            |    <0.001 |      980 |    203800 |            0.48 |
 |   BUFG                   |    <0.001 |        1 |        32 |            3.13 |
 |   Others                 |    <0.001 |     8827 |       --- |             --- |
-| Signals                  |     0.680 |   233649 |       --- |             --- |
+| Signals                  |     0.687 |   233872 |       --- |             --- |
 | Block RAM                |     0.735 |    392.5 |       445 |           88.20 |
 | MMCM                     |     0.290 |        3 |        10 |           30.00 |
 | PLL                      |     0.294 |        3 |        10 |           30.00 |
@@ -74,7 +74,7 @@ Table of Contents
 | Hard IPs                 |     0.058 |        1 |       --- |             --- |
 |   PCIE                   |     0.058 |        1 |         1 |          100.00 |
 | Static Power             |     0.255 |          |           |                 |
-| Total                    |     6.395 |          |           |                 |
+| Total                    |     6.387 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -84,7 +84,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     3.212 |       3.086 |      0.126 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     3.204 |       3.078 |      0.126 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.572 |       0.541 |      0.030 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.006 |       0.005 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -209,8 +209,8 @@ Table of Contents
 +--------------------------------------------------------+-----------+
 | Name                                                   | Power (W) |
 +--------------------------------------------------------+-----------+
-| b310                                                   |     6.140 |
-|   b310_core_i                                          |     1.956 |
+| b310                                                   |     6.132 |
+|   b310_core_i                                          |     1.949 |
 |     b3xx_pps_sync_i                                    |     0.005 |
 |       synchronizer_sync_delay                          |     0.001 |
 |     clocking_spi_engine                                |     0.001 |
@@ -219,8 +219,8 @@ Table of Contents
 |       jtag_master                                      |     0.001 |
 |     ctrlport_spi_adrv_i                                |     0.005 |
 |       axi_fifo_i                                       |     0.001 |
-|     gen_2_port_interconnect.axi_intercon_2x64_256_bd_i |     0.102 |
-|       m00_rs                                           |     0.006 |
+|     gen_2_port_interconnect.axi_intercon_2x64_256_bd_i |     0.101 |
+|       m00_rs                                           |     0.005 |
 |       s00_rs_0                                         |     0.005 |
 |       s00_rs_1                                         |     0.005 |
 |       s00_width_conv                                   |     0.039 |
@@ -231,47 +231,47 @@ Table of Contents
 |     gps_uart_ctrl                                      |     0.003 |
 |       simple_uart_i                                    |     0.003 |
 |     int_pps_gen                                        |     0.002 |
-|     nirio_chdr_adapter_i                               |     0.023 |
-|       xport_adapter_gen_i                              |     0.023 |
+|     nirio_chdr_adapter_i                               |     0.025 |
+|       xport_adapter_gen_i                              |     0.025 |
 |     pps_div_hs                                         |     0.003 |
 |       handshake_i                                      |     0.002 |
-|     radio_control_regs_i                               |     0.002 |
+|     radio_control_regs_i                               |     0.003 |
 |     radio_time_hs                                      |     0.002 |
 |       handshake_i                                      |     0.001 |
-|     rfnoc_image_core_i                                 |     1.795 |
-|       b_ddc0_1                                         |     0.260 |
-|       b_duc0_0                                         |     0.606 |
+|     rfnoc_image_core_i                                 |     1.786 |
+|       b_ddc0_1                                         |     0.257 |
+|       b_duc0_0                                         |     0.611 |
 |       b_fifo0_3                                        |     0.132 |
-|       b_radio0_2                                       |     0.120 |
-|       chdr_crossbar_nxn_i                              |     0.040 |
+|       b_radio0_2                                       |     0.115 |
+|       chdr_crossbar_nxn_i                              |     0.039 |
 |       core_kernel_i                                    |     0.003 |
-|       ctrl_xb_i                                        |     0.009 |
-|       ep0_i                                            |     0.292 |
-|       ep1_i                                            |     0.334 |
+|       ctrl_xb_i                                        |     0.008 |
+|       ep0_i                                            |     0.291 |
+|       ep1_i                                            |     0.329 |
 |     tb_i2c_ctrl                                        |     0.001 |
 |     timekeeper_i                                       |     0.003 |
 |       ctrlport_clk_cross_tb_i                          |     0.001 |
-|   b310_host_interface_i                                |     2.032 |
-|     b310_host_interfacex                               |     2.032 |
+|   b310_host_interface_i                                |     2.033 |
+|     b310_host_interfacex                               |     2.033 |
 |       CoreRegPortToCtrlPort                            |     0.003 |
 |       CpldIntRegPortClockCrossing                      |     0.002 |
-|       DmaFifoGen.B310DmaFifosx                         |     0.207 |
-|       DmaPortFixedDmaCommunicationInterfacex           |     0.002 |
+|       DmaFifoGen.B310DmaFifosx                         |     0.213 |
+|       DmaPortFixedDmaCommunicationInterfacex           |     0.001 |
 |       PcieUsrRegPortToCtrlPort                         |     0.003 |
-|       TargetHostInterfacex                             |     1.812 |
+|       TargetHostInterfacex                             |     1.809 |
 |   b310_jesd204b_i                                      |     0.582 |
 |     CtrlPortToRegPortx                                 |     0.001 |
 |     JesdInterfacesx                                    |     0.581 |
 |       AdcRxBlock.Jesd204bReceiverTopx                  |     0.010 |
-|       DacTxBlock.Jesd204bTransmitterx                  |     0.005 |
+|       DacTxBlock.Jesd204bTransmitterx                  |     0.004 |
 |       JesdConfigurationWrapperx                        |     0.002 |
 |       SysRefDistributionx                              |     0.006 |
 |       TransceiverPhyBlock.GTHGen.JesdTransceiversx     |     0.557 |
-|   b310_pcie_int_i                                      |     0.121 |
+|   b310_pcie_int_i                                      |     0.119 |
 |     basic_regs                                         |     0.002 |
 |     gen_rx_dma_path[0].rx_dma_chunker                  |     0.001 |
-|     gen_rx_dma_path[0].rx_dma_clock_crossing_fifo      |     0.006 |
-|       xpm_fifo_section.impl_xpm_i                      |     0.006 |
+|     gen_rx_dma_path[0].rx_dma_clock_crossing_fifo      |     0.007 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.007 |
 |     gen_rx_dma_path[1].rx_dma_chunker                  |     0.001 |
 |     gen_rx_dma_path[1].rx_dma_clock_crossing_fifo      |     0.007 |
 |       xpm_fifo_section.impl_xpm_i                      |     0.007 |
@@ -284,24 +284,24 @@ Table of Contents
 |     gen_rx_dma_path[4].rx_dma_chunker                  |     0.001 |
 |     gen_rx_dma_path[4].rx_dma_clock_crossing_fifo      |     0.006 |
 |       xpm_fifo_section.impl_xpm_i                      |     0.006 |
-|     gen_tx_dma_path[0].tx_dma_clock_crossing_fifo      |     0.009 |
-|       xpm_fifo_section.impl_xpm_i                      |     0.009 |
+|     gen_tx_dma_path[0].tx_dma_clock_crossing_fifo      |     0.008 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.008 |
 |     gen_tx_dma_path[0].vita_chdr_gate                  |     0.005 |
 |       ram_i                                            |     0.004 |
-|     gen_tx_dma_path[1].tx_dma_clock_crossing_fifo      |     0.010 |
-|       xpm_fifo_section.impl_xpm_i                      |     0.010 |
+|     gen_tx_dma_path[1].tx_dma_clock_crossing_fifo      |     0.008 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.008 |
 |     gen_tx_dma_path[1].vita_chdr_gate                  |     0.002 |
 |       ram_i                                            |     0.001 |
 |     gen_tx_dma_path[2].tx_dma_clock_crossing_fifo      |     0.010 |
-|       xpm_fifo_section.impl_xpm_i                      |     0.009 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.010 |
 |     gen_tx_dma_path[2].vita_chdr_gate                  |     0.003 |
 |       ram_i                                            |     0.002 |
 |     gen_tx_dma_path[3].tx_dma_clock_crossing_fifo      |     0.009 |
 |       xpm_fifo_section.impl_xpm_i                      |     0.009 |
 |     gen_tx_dma_path[3].vita_chdr_gate                  |     0.002 |
 |       ram_i                                            |     0.001 |
-|     gen_tx_dma_path[4].tx_dma_clock_crossing_fifo      |     0.010 |
-|       xpm_fifo_section.impl_xpm_i                      |     0.010 |
+|     gen_tx_dma_path[4].tx_dma_clock_crossing_fifo      |     0.009 |
+|       xpm_fifo_section.impl_xpm_i                      |     0.009 |
 |     gen_tx_dma_path[4].vita_chdr_gate                  |     0.004 |
 |       ram_i                                            |     0.003 |
 |     output_dma_mux                                     |     0.002 |
@@ -314,17 +314,16 @@ Table of Contents
 |     inst                                               |     0.086 |
 |   cpld_interface_i                                     |     0.002 |
 |     CpldInterface                                      |     0.002 |
-|       CpldRegistersx                                   |     0.001 |
 |   radio_clk_gen_i                                      |     0.103 |
 |     inst                                               |     0.103 |
 |   ref_clk_pll_inst                                     |     0.103 |
 |     inst                                               |     0.103 |
-|   u_ddr3_32bit                                         |     1.040 |
-|     u_ddr3_32bit_mig                                   |     1.039 |
+|   u_ddr3_32bit                                         |     1.039 |
+|     u_ddr3_32bit_mig                                   |     1.038 |
 |       u_ddr3_clk_ibuf                                  |     0.007 |
 |       u_ddr3_infrastructure                            |     0.189 |
 |       u_iodelay_ctrl                                   |     0.003 |
-|       u_memc_ui_top_axi                                |     0.840 |
+|       u_memc_ui_top_axi                                |     0.839 |
 |   xadc_wrapper_i                                       |     0.003 |
 +--------------------------------------------------------+-----------+
 

@@ -86,14 +86,14 @@ with antenna bias (`ANT_PWR_EN`) and a power-fault input ([`fpga/usrp3/top/b300/
 | NI part-number search (neighbours of 782981-01; official ER-USRP↔NI-USRP mapping AN-832; Wayback of ettus.com/all-products and NI's USRP model page)? | **No** | 782980-01 (one below B210) is the **B200**, not a B310; Ettus KB app note AN-832 (archived 2026-04-28, [wayback](https://web.archive.org/web/20260428163048/https://kb.ettus.com/Mapping_Between_ER-USRP_and_NI-USRP_Product_Numbers)) enumerates every Bus/Embedded/Network/X-series ER-USRP↔NI-USRP number with no B300/B310/B320 row; a 2026-07-03 crawl of [ettus.com/all-products](https://web.archive.org/web/20260703103706/https://www.ettus.com/all-products/) and a 2026-05-14 crawl of [NI's USRP model page](https://web.archive.org/web/20260514193311/https://www.ni.com/en/shop/wireless-design-test/what-is-a-usrp-software-defined-radio/which-usrp-is-right-for-you.html) list every current model but no B3xx beyond B200/B206mini-i/B210 |
 | FCC equipment authorization? | **No** | The one FCC hit (0268-EX-ST-2015) is an unrelated 2015 Carnegie Mellon experimental license |
 | Press release / roadmap statement? | **No** | NI-USRP 2024 Q4 driver notes extend support to N3xx and X440, never a B-series successor ([NI KB](https://knowledge.ni.com/KnowledgeArticleDetails?id=kA0VU0000004NPR0A2&l=en-US)) |
-| Any public trace at all? | **One CHANGELOG line + the image binaries** | [`CHANGELOG:6`](../uhd/CHANGELOG#L6): *"Add support for the new USRP B310, a PCIe/Thunderbolt-based device which supports 2x2 RF channels at up to 100 MHz bandwidth per channel."* under UHD `004.011.000.000` ([`CHANGELOG:3-7`](../uhd/CHANGELOG#L3-L7)); 4.11.0.0-rc1 tagged 2026-08-16, GitHub release notes (same text) published 2026-08-20 ([GitHub releases](https://github.com/EttusResearch/uhd/releases)); FPGA and firmware image packages `b3xx_b310_{fpga,fw}_default-gc20e60a.zip` publicly served from `files.ettus.com` since 2026-08-12, replaced at `v4.11.0.0-rc2` by `…-g05443d3.zip` ([`images/manifest.txt:64-65`](../uhd/images/manifest.txt#L64-L65)) (note 07 §7); and, from 2026-08-26, UHD's own B310 documentation page `host/docs/devices/usrp_b3xx.dox` with three NI part numbers and five product photographs — still no vendor page and no price |
+| Any public trace at all? | **One CHANGELOG line + the image binaries** | [`CHANGELOG:6`](../uhd/CHANGELOG#L6): *"Add support for the new USRP B310, a PCIe/Thunderbolt-based device which supports 2x2 RF channels at up to 100 MHz bandwidth per channel."* under UHD `004.011.000.000` ([`CHANGELOG:3-7`](../uhd/CHANGELOG#L3-L7)); 4.11.0.0-rc1 tagged 2026-08-16, GitHub release notes (same text) published 2026-08-20 ([GitHub releases](https://github.com/EttusResearch/uhd/releases)); FPGA and firmware image packages `b3xx_b310_{fpga,fw}_default-gc20e60a.zip` publicly served from `files.ettus.com` since 2026-08-12, replaced at `v4.11.0.0-rc2` by `…-g05443d3.zip` ([`874c196fe:images/manifest.txt:64-65`](../pre-pin/uhd-874c196fe/images/manifest.txt#L64-L65)) and the FPGA half again at `v4.11.0.0-rc3` by `…-g881f19d.zip`, the firmware package staying at `uhd-05443d3` ([`images/manifest.txt:64-65`](../uhd/images/manifest.txt#L64-L65)) (note 07 §7); and, from 2026-08-26, UHD's own B310 documentation page `host/docs/devices/usrp_b3xx.dox` with three NI part numbers and five product photographs — still no vendor page and no price |
 
 **INFERRED:** the B310 is an unannounced product whose enablement landed in the open-source tree
 ahead of any commercial launch — a pattern with precedent at Ettus. The B310 commits in the UHD
 history behind `v4.11.0.0-rc1` carry author dates from 2025-11-11 to 2026-08-16 and reached public `master` between 2026-07-17 and 2026-08-18 (note 07 §1), and the CHANGELOG line itself was added just over two weeks before
 this writing; the 4.11.0.0-rc1 tag carrying it is only days old as of 2026-08-21. That timeline is
 ordinary pre-launch silence, not evidence of a shelved product — a public product page, if one is
-coming, would plausibly follow a release tag rather than precede it. Ten days later `v4.11.0.0-rc2` did exactly that inside the source tree — a product page, three part numbers, five photographs, still no price (§3). Every price in §7 is therefore
+coming, would plausibly follow a release tag rather than precede it. Ten days later `v4.11.0.0-rc2` did exactly that inside the source tree — a product page, three part numbers, five photographs, still no price — and `v4.11.0.0-rc3`, eight days after that, extended the page with validated streaming rates and still no price (§3). Every price in §7 is therefore
 an **ESTIMATE with no vendor data behind it whatsoever**.
 
 **TODO B4 addendum (2026-08-23):** a widened sweep — distributors, NI/Ettus's own official part-number
@@ -108,7 +108,7 @@ are the **USRP B206mini-i** (789156-01, launched 2025-09-08) and the **USRP X420
 ever cut, a number in the 789xxx–79xxxx range (chronological issuance) is a more plausible watch point
 than the B210's own long-occupied neighbourhood.
 
-**The SKUs are named; the price is not.** UHD's B310 documentation page, added 2026-08-26 with `v4.11.0.0-rc2`, lists three orderable form factors with NI part numbers — `790817-01` "Full Height PCIe 2.0 x 4 for desktop and standard workstations", `790415-01` "OEM PCIe 2.0 x 4 for embedded and customer system integration" and `790414-01` "Enclosed Thunderbolt™ housed in a passively cooled enclosure with accommodations for attachment to an optional rackmount kit (accessory)" ([`host/docs/devices/usrp_b3xx.dox:26-28`](../uhd/host/docs/devices/usrp_b3xx.dox#L26-L28)) — **STATED**. Two consequences for this section. The watch point above was wrong in detail: the numbers actually issued are `790414-01`/`790415-01`/`790817-01`, i.e. `7904xx`/`7908xx`, not the `789xxx`-range extrapolation from the B206mini-i and X420. And **nothing about price changed**: the page carries no price, there is still no ettus.com or ni.com product page, and the three part numbers postdate every distributor, part-number, Wayback and FCC search recorded above, so they are unpriced here and have not themselves been searched. Every figure in §7 remains an ESTIMATE with no vendor data behind it. What the same page does settle is the variants question of §11 — one board in three mechanical forms — which removes the BOM-difference uncertainty without touching the pricing one.
+**The SKUs are named; the price is not.** UHD's B310 documentation page, added 2026-08-26 with `v4.11.0.0-rc2`, lists three orderable form factors with NI part numbers — `790817-01` "Full Height PCIe 2.0 x 4 for desktop and standard workstations", `790415-01` "OEM PCIe 2.0 x 4 for embedded and customer system integration" and `790414-01` "Enclosed Thunderbolt™ housed in a passively cooled enclosure with accommodations for attachment to an optional rackmount kit (accessory)" ([`host/docs/devices/usrp_b3xx.dox:26-28`](../uhd/host/docs/devices/usrp_b3xx.dox#L26-L28)) — **STATED**. Two consequences for this section. The watch point above was wrong in detail: the numbers actually issued are `790414-01`/`790415-01`/`790817-01`, i.e. `7904xx`/`7908xx`, not the `789xxx`-range extrapolation from the B206mini-i and X420. And **nothing about price changed**: the page carries no price, there is still no ettus.com or ni.com product page, and the three part numbers postdate every distributor, part-number, Wayback and FCC search recorded above, so they are unpriced here and have not themselves been searched. Every figure in §7 remains an ESTIMATE with no vendor data behind it. `v4.11.0.0-rc3` (2026-09-03) extended the same page with measured host-streaming rates and Vivado utilization tables ([`host/docs/devices/usrp_b3xx.dox:136-175,427-596`](../uhd/host/docs/devices/usrp_b3xx.dox#L136-L175)) and republished the FPGA image package as `uhd-881f19d` ([`images/manifest.txt:64`](../uhd/images/manifest.txt#L64), the firmware package unchanged at `:65`) — engineering detail, no commercial detail: still no price, no vendor page, no announcement, and nothing in this section moves. What the page does settle is the variants question of §11 — one board in three mechanical forms — which removes the BOM-difference uncertainty without touching the pricing one.
 
 ---
 
@@ -177,7 +177,7 @@ code-stated; only the package/density suffix is guessed.
 | TPS546D24ARVFR **(P)** | $12.26 / $9.624 / $8.239 | qty 1 / 10 / 100 | [Digi-Key](https://www.digikey.com/en/products/detail/texas-instruments/TPS546D24ARVFR/11502189) | Power tree unknown; 4 assumed |
 | CONSMA002 SMA **(P)** | $3.91–5.54 | qty 1 | [Digi-Key](https://www.digikey.com/en/products/detail/linx-technologies-inc/CONSMA002/1577204) | $4.35 used |
 
-**FPGA temperature grade — re-opened 2026-08-26.** UHD's B310 documentation page, new in `v4.11.0.0-rc2`, calls the part a "Kintex-7 Industrial-Grade FPGA (XC7K325T)" ([`host/docs/devices/usrp_b3xx.dox:18`](../uhd/host/docs/devices/usrp_b3xx.dox#L18)) — **STATED**; nothing at `v4.11.0.0-rc1` named a temperature grade at all. This note and note 05 both price the *commercial* `XC7K325T-1FBG676C`, a choice the tree neither supports nor contradicts: [`fpga/usrp3/top/b300/setupenv.sh:5,9,13`](../uhd/fpga/usrp3/top/b300/setupenv.sh#L5) gives only `xc7k325t`/`fbg676`/`-1`, and the shipped build reports of both image packages (`uhd-05443d3` at the pin, [`replay.rpt:8`](../shipped/b3xx_b310_fpga_default-g05443d3/usrp_b310_fpga_replay.rpt#L8); `uhd-c20e60a` before it, [`replay-rc1.rpt:8`](../shipped/b3xx_b310_fpga_default-gc20e60a/usrp_b310_fpga_replay.rpt#L8)) target `7k325tfbg676-1` with no temperature-grade suffix — Vivado's device string carries speed grade, not temperature grade. If the documentation is literal about the fitted part rather than loose about the die family, an I-grade orderable number is a different and generally dearer part, so the $1,723.15 / $1,506.25 anchors below are a **lower** bound on this line. No number in §5–§7 is changed here; the FPGA line keeps its ESTIMATE grade and the part choice moves to the open questions (§11).
+**FPGA temperature grade — re-opened 2026-08-26.** UHD's B310 documentation page, new in `v4.11.0.0-rc2`, calls the part a "Kintex-7 Industrial-Grade FPGA (XC7K325T)" ([`host/docs/devices/usrp_b3xx.dox:18`](../uhd/host/docs/devices/usrp_b3xx.dox#L18)) — **STATED**; nothing at `v4.11.0.0-rc1` named a temperature grade at all. This note and note 05 both price the *commercial* `XC7K325T-1FBG676C`, a choice the tree neither supports nor contradicts: [`fpga/usrp3/top/b300/setupenv.sh:5,9,13`](../uhd/fpga/usrp3/top/b300/setupenv.sh#L5) gives only `xc7k325t`/`fbg676`/`-1`, and the shipped build reports of all three image packages (`uhd-881f19d` at the pin, [`replay.rpt:8`](../shipped/b3xx_b310_fpga_default-g881f19d/usrp_b310_fpga_replay.rpt#L8); `uhd-05443d3` before it, [`replay-rc2.rpt:8`](../shipped/b3xx_b310_fpga_default-g05443d3/usrp_b310_fpga_replay.rpt#L8); `uhd-c20e60a` before that, [`replay-rc1.rpt:8`](../shipped/b3xx_b310_fpga_default-gc20e60a/usrp_b310_fpga_replay.rpt#L8)) target `7k325tfbg676-1` with no temperature-grade suffix — Vivado's device string carries speed grade, not temperature grade. If the documentation is literal about the fitted part rather than loose about the die family, an I-grade orderable number is a different and generally dearer part, so the $1,723.15 / $1,506.25 anchors below are a **lower** bound on this line. No number in §5–§7 is changed here; the FPGA line keeps its ESTIMATE grade and the part choice moves to the open questions (§11).
 
 **B210 silicon.**
 
@@ -246,7 +246,7 @@ Working @1k range, honouring the assumption bands: **$1,390 – $1,790**.
 - **DDR3 ×2** — 32-bit bus from two x16 devices ([`fpga/usrp3/top/b300/b310.sv:64`](../uhd/fpga/usrp3/top/b300/b310.sv#L64); MIG [`mig_xc7k325tfbg676-1.prj:58`](../uhd/fpga/usrp3/top/b300/ip/ddr3_32bit/mig_xc7k325tfbg676-1.prj#L58)).
 - **INA231 ×1** — code names exactly one I²C address, `I2C_PWR_MONITOR 0x40` ([`host/lib/usrp/b300/b300_regs.hpp:151`](../uhd/host/lib/usrp/b300/b300_regs.hpp#L151)). An earlier draft of this BOM used qty 2 without justification; corrected here (−$1.99 @1).
 - **VCXO ×2** — two master clock rates selected by a hardware pin `LMK32_VCXO_SEL_122M88` ([`b310.sv:937`](../uhd/fpga/usrp3/top/b300/b310.sv#L937)), which only makes sense with two oscillators.
-- **Coax ×7** — 4 RF ports (2 channels × {TX/RX0, RX1}, [`host/lib/usrp/b300/b300_radio_control.cpp:202-228`](../uhd/host/lib/usrp/b300/b300_radio_control.cpp#L202-L228)) + 1 `EXT_PPS_IN` ([`fpga/usrp3/top/b300/constraints/b310.xdc:181`](../uhd/fpga/usrp3/top/b300/constraints/b310.xdc#L181)) + 1 `EXT_REFCLK` ([`b310.xdc:21-22`](../uhd/fpga/usrp3/top/b300/constraints/b310.xdc#L21-L22)) + 1 GNSS antenna (bias implied by `ANT_PWR_EN`) = 7, matching the B210's own coax count in §5b. `PPS_OUT[3:0]` are **not** counted as SMAs: they are LVCMOS33 DRIVE-16 FPGA outputs ([`b310.xdc:563-574`](../uhd/fpga/usrp3/top/b300/constraints/b310.xdc#L563-L574)), much more likely a header or internal test point than four more full coax receptacles on a PCIe bracket — eleven SMAs would not physically fit a standard full-height bracket. An earlier draft used 8; net effect of this correction is −$4.35 @1 vs. that basis, and −$17.40 @1 vs. an earlier (over-)corrected draft of 11 that briefly appeared in this file.
+- **Coax ×7** — 4 RF ports (2 channels × {TX/RX0, RX1}, [`host/lib/usrp/b300/b300_radio_control.cpp:202-228`](../uhd/host/lib/usrp/b300/b300_radio_control.cpp#L202-L228)) + 1 `EXT_PPS_IN` ([`fpga/usrp3/top/b300/constraints/b310.xdc:181`](../uhd/fpga/usrp3/top/b300/constraints/b310.xdc#L181)) + 1 `EXT_REFCLK` ([`b310.xdc:21-22`](../uhd/fpga/usrp3/top/b300/constraints/b310.xdc#L21-L22)) + 1 GNSS antenna (bias implied by `ANT_PWR_EN`) = 7, matching the B210's own coax count in §5b. `PPS_OUT[3:0]` are **not** counted as SMAs: they are LVCMOS33 DRIVE-16 FPGA outputs ([`b310.xdc:563-574`](../uhd/fpga/usrp3/top/b300/constraints/b310.xdc#L563-L574)), and since 2026-08-26 the documentation says where they go — "4x External high-frequency reference output … and PPS output over mini HDMI", brought out on the back panel's single SYNC port and distributed by the multi-device sync cable ([`host/docs/devices/usrp_b3xx.dox:11,55`](../uhd/host/docs/devices/usrp_b3xx.dox#L11); note 01 §5). So the four share **one mini-HDMI receptacle**, already carried as a connector line rather than as coax; the earlier "header or internal test point" reading was wrong in detail and right in conclusion, and the count stays 7 (eleven SMAs would not physically fit a standard full-height bracket either). An earlier draft used 8; net effect of this correction is −$4.35 @1 vs. that basis, and −$17.40 @1 vs. an earlier (over-)corrected draft of 11 that briefly appeared in this file.
 - **ATSHA204A ×1** — the pinout carries exactly one `AUTH_SDA` net, driven by one open-drain IOBUF ([`fpga/usrp3/top/b300/b310.sv:195-196,331-343`](../uhd/fpga/usrp3/top/b300/b310.sv#L195-L196)). A single-wire bus can carry more than one device, so ×1 is the minimum the RTL supports rather than a proven count.
 - **POL ×4, RF-FE lot, passives lot** — pure ESTIMATE. No power tree, no RF part numbers, and no passive count exist in the repo.
 
@@ -295,33 +295,33 @@ connectors or passives moves the needle.
 
 ```mermaid
 flowchart LR
-  A["Electronics BOM<br/>B210 $446 · B310 $1,609"] --> B["+ PCB<br/>$28 · $130"]
+  A["Electronics BOM<br/>B210 $446 · B310 $1,609"] --> B["+ PCB<br/>$28 · $100"]
   B --> C["+ SMT assembly, AOI, X-ray<br/>$35 · $90"]
   C --> D["+ Functional test + RF cal<br/>$50 · $130"]
   D --> E["+ Enclosure &amp; thermal<br/>excluded (B210) · $90"]
   E --> F["+ Cable &amp; PSU<br/>excluded (B210) · $45"]
   F --> G["+ Packaging<br/>$8 · $12"]
-  G --> H["Factory cost<br/>$567 · $2,106"]
-  H --> I["+ Warranty/RMA ~4%<br/>$23 · $84"]
+  G --> H["Factory cost<br/>$567 · $2,076"]
+  H --> I["+ Warranty/RMA ~4%<br/>$23 · $83"]
   I --> J["+ NRE amortisation<br/>$15 · $85"]
-  J --> K["All-in landed<br/>B210 ~$605<br/>B310 ~$2,275"]
-  K -->|"x3.95 (B210 anchor)"| L["B310 list ~$8,978"]
-  K -->|"x6.03 (X310 anchor)"| M["B310 list ~$13,726"]
+  J --> K["All-in landed<br/>B210 ~$605<br/>B310 ~$2,244"]
+  K -->|"x3.95 (B210 anchor)"| L["B310 list ~$8,854"]
+  K -->|"x6.03 (X310 anchor)"| M["B310 list ~$13,537"]
 ```
 
 | Line, per unit @~1k | B210 | B310 | Reasoning |
 |---|---:|---:|---|
 | Electronics BOM | $446.16 | $1,608.87 | §5 |
-| PCB | $28 | $130 | below |
+| PCB | $28 | $100 | below — board outline measured from the product renders, 23–28 in² |
 | SMT assembly + AOI/X-ray | $35 (30–50) | $90 (60–120) | B310 has ~2× the placements; a 676-ball BGA, a 506-ball RFIC and two 96-ball DRAMs all require X-ray |
 | Functional test + RF calibration | $50 (30–80) | $130 (80–200) | B310 calibrates 2 channels over 350 MHz–7.225 GHz ([`host/lib/include/uhdlib/usrp/common/adrv9032_manager.hpp:48`](../uhd/host/lib/include/uhdlib/usrp/common/adrv9032_manager.hpp#L48)) and must margin a JESD204B link |
 | Enclosure + thermal | **excluded from B210 basis — see note** | $90 (60–120) | The B210's $2,387 SKU (P/N 782981-01) is **board-only**; the enclosure is a separate $191 accessory kit ([ettus.com/ub210-kit](https://www.ettus.com/all-products/ub210-kit/)), so it is excluded here to keep numerator and denominator on the same basis (see below). The B310 has a 100 °C XADC OT trip ([`fpga/usrp3/top/b300/b310.sv:1162-1168`](../uhd/fpga/usrp3/top/b300/b310.sv#L1162-L1168)) and **no fan-control pin anywhere in the pinout**, implying a substantial passive heatsink, and its price is unknown, so it stays in the B310 estimate |
 | Cable + PSU | **excluded from B210 basis** | $45 | The B210 SKU likewise ships without a bundled cable/PSU as standard; a certified Thunderbolt cable dominates the B310 line, whose bundling is unknown (kept in as a conservative inclusion). For reference, X310 sells its power cord separately at $29–30 |
 | Packaging / manual | $8 | $12 | |
-| **Factory cost** | **$567.16** | **$2,105.87** | |
-| Warranty / RMA (~4%) | $22.69 | $84.23 | |
+| **Factory cost** | **$567.16** | **$2,075.87** | |
+| Warranty / RMA (~4%) | $22.69 | $83.03 | |
 | NRE amortisation | $15 | $85 | below |
-| **All-in landed** | **≈$605** (basis: board-only, excl. enclosure/cable) | **≈$2,275** (1,910–2,490) | |
+| **All-in landed** | **≈$605** (basis: board-only, excl. enclosure/cable) | **≈$2,244** (1,880–2,460) | |
 
 **B210 landed-cost basis.** Earlier drafts of this file added $45 enclosure/thermal and $15
 cable/PSU to the B210's factory cost, then divided the $2,387 board-only list price by the result —
@@ -338,9 +338,12 @@ guidance of **$0.50–$5 per in²** with each added layer pair adding **30–40%
 $20–45, use **$28**. B310: JESD204B (4 GTX lanes (= 2 GTX channels) at PCIe Gen2 ×4's 5 GT/s-class signalling, not a
 high-loss regime) + a 32-bit DDR3 interface + an fbg676 escape ⇒ **10–12 layers, mid-loss
 (Megtron-4/IT-170-class) laminate**; back-drilling is optional at these lane rates and short
-JESD204B runs, not assumed by default. Assume ~120×180 mm ≈ 33.5 in² at $2–4.5/in² → $70–150, use
-**$130** (was $140 under the over-specified Megtron-6/back-drilled assumption). Board dimensions
-and layer count are **ESTIMATE** — inferred from the interface set, never measured.
+JESD204B runs, not assumed by default. Board outline **measured from the product renders** (2026-09-05): the OEM module's front plate is 1853 px tall against a 17.5–18.6 px/mm scale taken from the SMA jacks, and integrating the 1.0 mm card-edge contact pitch along the receding axis with the measured 0.81 near/far ratio gives ≈ **100–106 × 150–170 mm ≈ 23–28 in²**, ±15 % (`host/docs/res/b310_oem.png`, crops (470,1850)-(830,1930) and (40,0)-(130,1974)) — a full-height, roughly half-length card, and 20–30 % less area than the ~120×180 mm ≈ 33.5 in² this file previously assumed. At $2–4.5/in² → $50–115, use
+**$100** (was $130 on the assumed area, itself down from $140 under an over-specified
+Megtron-6/back-drilled assumption). The outline is now **ESTIMATED** from the renders to ±15 %;
+layer count, stack-up, laminate and thickness remain **ESTIMATE** inferred from the interface set,
+since no artwork, stack-up or board photograph states them. The knock-on effects are carried
+through the table above and §7b, and are itemised in §8 item 8.
 
 **NRE.** A 12–14-layer JESD204B/PCIe design with an ADI-licensed RFIC, Thunderbolt certification,
 and EMC/FCC/CE plausibly costs **$1.5–4 M**. Over five years at 8k–20k units that is **$75–500 per
@@ -372,7 +375,7 @@ $150–250 of qty-1 BOM for $853 less list, i.e. a **3.5–5× marginal multipli
 the B310's GPSDO is known to be standard (§2). The B210 BOM in §5b has no GNSS and no GPSDO row, so its
 $446.16 @1k and the $604.85 landed cost derived from it are on exactly the basis of the $2,387 board-only
 list; the B310 BOM in §5a already carries the GPSDO DPLL (row 5, $12.00 @1k) and the GNSS module (row 14,
-$180.00 @1k), so the $1,608.87 / $2,275.10 the multipliers are applied to are already GPSDO-inclusive.
+$180.00 @1k), so the $1,608.87 / $2,243.90 the multipliers are applied to are already GPSDO-inclusive.
 Nothing in §7b therefore moves. What that choice *does* mean is that the projection prices the B310's
 integrated GPSDO at the **board** multiplier rather than at NI's **option** multiplier: $192.00 @1k × 5.350 =
 **$1,027** of list, or $192.00 × 1.414 = $271.53 landed × 3.946 = **$1,071**, against the **$1,502** NI charges
@@ -383,12 +386,12 @@ this line alone — and by ~$1,385–$1,390 if the module turns out to be nav-gr
 
 | Method | Arithmetic | Result |
 |---|---|---:|
-| B210 landed multiplier | $2,275.10 × 3.946 | **$8,978** |
+| B210 landed multiplier | $2,243.90 × 3.946 | **$8,854** |
 | B210 BOM multiplier | $1,608.87 × 5.350 | **$8,607** |
-| X310 landed multiplier | $2,275.10 × 6.033 | **$13,726** |
+| X310 landed multiplier | $2,243.90 × 6.033 | **$13,537** |
 | X310 BOM multiplier | $1,608.87 × 8.397 | **$13,510** |
 
-(Both B310 figures — $2,275.10 landed, $1,608.87 @1k BOM — reflect the corrected ADRV9032 proxy
+(Both B310 figures — $2,243.90 landed, $1,608.87 @1k BOM — reflect the measured PCB area of §6, the corrected ADRV9032 proxy
 scaling and coax count from §5a/§6; the B210 landed anchor reflects the board-only cost basis from
 §6.) The B210 anchor here is deliberately the **board-only** $2,387 configuration, which matches the board-only B210 BOM (§5b) and landed cost; substituting the GPSDO-equipped $3,889 without also adding the GPSDO module's own cost to the B210's landed side would repeat exactly the basis error §6 corrected. See the basis check in §7a, and §7c for the comparison that *does* use $3,889.
 
@@ -399,7 +402,7 @@ scaling and coax count from §5a/§6; the B210 landed anchor reflects the board-
 The low end moves down from an earlier $8,000 estimate to **$8,500** once the ADRV9032 proxy is
 correctly scaled for a 2T2R part rather than priced off the unscaled 4T4R ADRV9026BBCZ (§4b/§5a) and
 the coax count is corrected from 11 to 7 (§5a): the B-series projections in §7b now bracket
-$8,600–$9,000 rather than $8,760–$9,450.
+$8,600–$8,900 rather than $8,760–$9,450.
 
 Reasoning for landing near the B-series multiplier rather than the X-series one: the B310's *packaging
 and channel* are bus-series (one board, host-powered, no daughterboard slots, no 10 GbE), which is
@@ -434,11 +437,12 @@ BOM-multiplier predictions. Note the ADRV9032 band was widened *downward* from t
 device), which is the main driver of the recomputed low end in §7c.
 
 **What would collapse the error bars:** an actual ADRV9032 price (currently unobtainable anywhere),
-a B310 product page, or an FCC filing revealing board photographs and dimensions. None exist.
+a B310 product page, or an FCC filing with internal photographs. None exist — the five product
+renders settle the outline (§6) but carry no part marking, no stack-up and no price.
 
 ### 7e. The build-it-yourself number
 
-Anyone reconstructing a B310-class board in-house should budget the **~$2,275 landed cost**, not
+Anyone reconstructing a B310-class board in-house should budget the **~$2,244 landed cost**, not
 ~$10,000. For scale, Nuand's bladeRF 2.0 micro xA9 (Artix-7 200T + AD9361, USB 3.0) lists at
 **$720** ([nuand.com](https://www.nuand.com/product/bladerf-xa9/)) — the ~5.35× USRP multiplier
 buys factory calibration, NI support and channel, not silicon.
@@ -476,8 +480,16 @@ The BOM figures in this file were recomputed line-by-line and differ from the ea
    distributor page for any ATSHA204A order code could be fetched (§4b). The totals become
    $3,437.53 / $1,608.87 (timing-grade GNSS) and $3,221.74 / $1,437.87 (nav-grade); the @1k
    B210→B310 ratio moves from 3.60× to 3.61× (§5c, a 2-decimal step, not a real change), the
-   all-in landed cost from ≈$2,274 to ≈$2,275 (§6), and the four projections of §7b by $3–$5
+   all-in landed cost from ≈$2,274 to ≈$2,275 (§6; since revised to ≈$2,244 by item 8), and the four projections of §7b by $3–$5
    each. The @1k working range in §5a, quoted to the nearest $10, does not move.
+
+8. **PCB area, measured (2026-09-05).** The bare-board line was **$130** on an assumed ~120×180 mm
+   ≈ 33.5 in². The product renders of `v4.11.0.0-rc2` give ≈ 100–106 × 150–170 mm ≈ **23–28 in²**
+   (§6), 20–30 % less area, so the line becomes **$100**, factory cost $2,105.87 → **$2,075.87**,
+   warranty $84.23 → $83.03 and all-in landed ≈$2,275 → **≈$2,244** (−1.4 %); the two landed-multiplier
+   projections of §7b move to **$8,854** and **$13,537**. The conclusion does not move: the shift is an
+   order of magnitude inside both the ±30 % band of §7c and the ±15.4 % BOM RSS of §7d, and §7c's
+   headline ~$10,000 / $8,500–$13,700 stands unchanged.
 
 Net effect: the B310 BOM above is **$465.58 lower @1** and **$151.47 lower @1k** than the earlier draft's $3,903.11 / $1,760.34 (item 1; the 2026-08-27 ATSHA204A row adds $1.00 / $0.60 to the corrected totals), and the
 inferred list price is unchanged at the stated precision.
@@ -547,7 +559,8 @@ inferred band.
 3. **B310 CPLD density, config flash, Thunderbolt controller, PD controller, GNSS model, RF
    switches, baluns, filters, regulators, connectors** — the repo names functions, I²C/SPI
    addresses and pin names, never MPNs.
-4. **B310 board dimensions and layer count** — inferred from the interface set.
+4. **B310 layer count, stack-up and laminate** — inferred from the interface set. The board
+   *outline* is no longer assumed: it is measured from the product renders to ±15 % (§6).
 5. **Ettus's actual purchase prices** — an NI-scale buyer negotiates below any published break.
    Every "@1k" figure here is either a distributor break or a labelled assumption.
 6. **B210 year-by-year list price history** — only two data points (~2015 and today) were recoverable.
@@ -585,7 +598,7 @@ inferred band.
 
 ## Sources
 
-**Repository** (all paths relative to the bundled [`uhd/`](../uhd/) snapshot, at commit `874c196fe`, tag `v4.11.0.0-rc2`, 2026-08-26)
+**Repository** (all paths relative to the bundled [`uhd/`](../uhd/) snapshot, at commit `323d066e6`, tag `v4.11.0.0-rc3`, tagged 2026-09-03)
 
 - [`CHANGELOG:3-7`](../uhd/CHANGELOG#L3-L7) — the sole public B310 announcement text
 - [`fpga/usrp3/top/b300/setupenv.sh:5,9,13`](../uhd/fpga/usrp3/top/b300/setupenv.sh#L5) — B310 FPGA part `xc7k325t/fbg676/-1`
@@ -606,8 +619,9 @@ inferred band.
 - [`host/lib/usrp/b200/b200_impl.cpp:435`](../uhd/host/lib/usrp/b200/b200_impl.cpp#L435) — B2xx GPSDO capability gate
 - [`host/lib/usrp/b200/b200_iface.cpp:490-503`](../uhd/host/lib/usrp/b200/b200_iface.cpp#L490-L503) — B210 bitstream uploaded over USB each boot
 - [`host/docs/devices/usrp_b200.dox:340-455`](../uhd/host/docs/devices/usrp_b200.dox#L340-L455) — B210 connector inventory
-- [`host/docs/devices/usrp_b3xx.dox:18,26-28,40-41`](../uhd/host/docs/devices/usrp_b3xx.dox#L18) — UHD's B310 documentation page, new in `v4.11.0.0-rc2` (2026-08-26): the "Industrial-Grade" FPGA wording, the three NI part numbers, and the one-board-three-forms statement
-- [`replay.rpt:8`](../shipped/b3xx_b310_fpga_default-g05443d3/usrp_b310_fpga_replay.rpt#L8), [`replay-rc1.rpt:8`](../shipped/b3xx_b310_fpga_default-gc20e60a/usrp_b310_fpga_replay.rpt#L8) — the device string of the shipped FPGA build, in the `uhd-05443d3` package at the pin and in the `uhd-c20e60a` package that preceded it (§4b)
+- [`host/docs/devices/usrp_b3xx.dox:18,26-28,40-41`](../uhd/host/docs/devices/usrp_b3xx.dox#L18) — UHD's B310 documentation page, new in `v4.11.0.0-rc2` (2026-08-26): the "Industrial-Grade" FPGA wording, the three NI part numbers, and the one-board-three-forms statement; `:11,55` — the four `PPS_OUT` copies and the reference output leave on the back-panel SYNC mini-HDMI (§5a)
+- [`replay.rpt:8`](../shipped/b3xx_b310_fpga_default-g881f19d/usrp_b310_fpga_replay.rpt#L8), [`replay-rc2.rpt:8`](../shipped/b3xx_b310_fpga_default-g05443d3/usrp_b310_fpga_replay.rpt#L8), [`replay-rc1.rpt:8`](../shipped/b3xx_b310_fpga_default-gc20e60a/usrp_b310_fpga_replay.rpt#L8) — the device string of the shipped FPGA build, in the `uhd-881f19d` package at the pin and in the `uhd-05443d3` and `uhd-c20e60a` packages that preceded it (§4b)
+- `host/docs/res/b310_{oem,pcie}.png` — the product renders the board outline of §6 is measured from
 
 **Vendor / product pages**
 
