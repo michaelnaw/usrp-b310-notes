@@ -1,14 +1,14 @@
 # `rebuild/` — the B310 images rebuilt with Vivado 2026.1 (free BASIC tier)
 
 This directory is the bundle's own evidence that the two stock B310 FPGA images can be
-built from the pinned UHD tree (`323d066e6`) with **AMD Vivado 2026.1 under the free
+built 2026-09-05/06 from `323d066e6` (v4.11.0.0-rc3) with **AMD Vivado 2026.1 under the free
 BASIC licence** — the first Vivado release whose free tier covers the XC7K325T
 (UG973 2026.1, "Device Availability by Subscription Tier": Kintex-7 *All*) — instead of
 the pinned, paid-licence `2021.1_AR76780`. First done 2026-08-22 against
 `v4.11.0.0-rc1` (`1c0dfa23d`); redone in full 2026-08-27/28 when the bundle was re-pinned
 to `v4.11.0.0-rc2` (`874c196fe`); redone again 2026-09-05/06 on the second re-pin, to
-`v4.11.0.0-rc3`, and everything in this directory is from that third run. The port branch
-rebased onto `323d066e6` with no conflict and no new edit — rc3 touches none of its nine
+`v4.11.0.0-rc3`, whose FPGA tree is byte-identical to the released `0d7ed3b1a` (v4.11.0.0, tagged 2026-09-08): none of the final's nine commits touches `fpga/` (`pre-pin/commits-323d066e6-to-0d7ed3b1a.txt`), so everything under `fpga/` in this directory is still that third run's; the host half (`host/`, below) was rerun again on `0d7ed3b1a` on 2026-09-09. The port branch
+rebased onto `323d066e6` on the second re-pin and onto `0d7ed3b1a` on 2026-09-09, both times with no conflict and no new edit — neither rc3 nor the final touches any of its nine
 files — so the patch is the same nine files, the same 29 insertions and 10 deletions, and
 byte-identical to the rc2 one down to its `index` blob hashes. All three runs used the
 same 16-thread / 16 GB Ubuntu 24.04 machine. No hardware was involved: the success
@@ -23,7 +23,7 @@ in the bundle produced by running a tool rather than reading a file; the notes c
 | `generated/{replay,fifo}/rfnoc_image_core.sv`, `.vh`, `Makefile.inc`; `generated/synth_params.txt` | The image cores exactly as `rfnoc_image_builder` generated them for the two builds above (the sources synthesised into the bitstreams whose reports are in this directory), plus the `synth_design` command line and parameter bindings extracted from the build logs. Note 04 §8.2 reads the block graph and every instantiation parameter from them. The command line carries `GIT_HASH=32'h0fd2bd2d` (`generated/synth_params.txt:6`): `git-hash.sh` stamps the 7-char HEAD of the *build checkout* — the port branch tip — not the upstream pin, with a leading `0` nibble for a clean tree. |
 | `reports/{replay,fifo}/` | The six further reports the stock flow writes on every build, one set per image: `post_imp_drc.rpt` (132 checks, 0 Critical and 0 Error in both), `methodology.rpt` (1,451 checks in `replay`, 1,425 in `fifo`, 5 Critical Warnings each — `TIMING-6`×2 and `TIMING-7`×2 on `ext_ref_clk` against `radio_clk`/`radio_clk_shifted`, `TIMING-14`×1 inside the encrypted host-interface netlist), `post_route_power.rpt` (6.589 W / 6.387 W total on-chip, Confidence Level Low), `clock_util.rpt`, `high_fanout_nets.rpt` and full-depth `post_route_util_hier.rpt`. Note 04 §9.6 mines them. |
 | `netlists/` | What Vivado exposes of the three encrypted netlists after `read_edif` + `link_design`: instance→module maps, per-hierarchy and flat utilization reports, the unique module-name list, and a hierarchical utilization report of the whole routed `replay` image (the netlists' in-context cost, regenerated from this rebuild's checkpoint). Module names and resource counts only — no RTL, ports or connectivity; the `.edf` payloads stay excluded. Notes 01 §4/§9, 03 and 04 §5 cite it. See `netlists/README.md`. |
-| `host/` | Host-side evidence, re-run 2026-09-05: **two** builds of the B310 host library on stock Ubuntu 24.04 with no NI or Ettus package — build A without the `nib310rio` header (188 objects, no B310 code at all) and build B with the header rc2 deleted, restored from `pre-pin/` (263 objects, the full stack, `libuhd.so.4.11.0` 12,036,576 bytes) — in `build-summary.txt`; the `b310_blackout_avoidance_test` run (`ctest-b310-verbose.txt`), the computed ioctl request codes of the absent `nib310rio` driver and the Windows `CTL_CODE`s (`ioctl_linux.txt`, `ioctl_windows.txt`, `dmaheap.txt`, with the `.c` generators), and a blackout-frequency density sweep (`blackout_coverage.txt`, `blackout_check.py`). Everything but `build-summary.txt` and the test log is byte-identical to the rc2 run: none of the sources those files mirror changed. Notes 02 and 03 cite it. |
+| `host/` | Host-side evidence, rerun 2026-09-09 on the released `0d7ed3b1a` (v4.11.0.0), which the build reports as UHD `4.11.0.0-0-g0d7ed3b1`: **two** builds of the B310 host library on stock Ubuntu 24.04 with no NI or Ettus package — build A without the `nib310rio` header (188 objects, no B310 code at all) and build B with the header rc2 deleted, restored from `pre-pin/` (263 objects, the full stack, `libuhd.so.4.11.0` 12,036,576 bytes) — in `build-summary.txt`; the `b310_blackout_avoidance_test` run (`ctest-b310-verbose.txt`), the computed ioctl request codes of the absent `nib310rio` driver and the Windows `CTL_CODE`s (`ioctl_linux.txt`, `ioctl_windows.txt`, `dmaheap.txt`, with the `.c` generators), and a blackout-frequency density sweep (`blackout_coverage.txt`, `blackout_check.py`). Seven of the nine files are byte-identical to the rc3 run of 2026-09-05, and to the rc2 run before it: none of the sources they mirror changed. Only `build-summary.txt` (new header, new closing section on the rc3->final host delta, everything from its old line 12 on shifted by one) and the test log (per-test microsecond timings) differ, and no measured figure moved with them. Notes 02 and 03 cite it. |
 
 ## Result
 
@@ -113,7 +113,7 @@ the branch, so neither has a failing first build of its own.
    installed); free BASIC node-locked licence from the AMD portal. If the licence file
    also contains an Alveo package, delete those `INCREMENT` stanzas — Vivado picks one
    tier per session and an ALVEO session lists no Kintex-7 parts at all.
-2. Apply `port-vivado-2026.1.patch` to a checkout of `323d066e6`. Make
+2. Apply `port-vivado-2026.1.patch` to a checkout of `0d7ed3b1a` (or of `323d066e6`: the nine files are identical at both). Make
    `$VIVADO_BASE_PATH/2026.1` resolve (2026.1 installs to `<root>/2026.1/Vivado`, the
    stock `setupenv_base.sh` expects `<root>/Vivado/2026.1`; a symlink suffices).
 3. Build the tree's own `rfnoc_image_builder` (`cmake … -DENABLE_LIBUHD=OFF
@@ -122,14 +122,14 @@ the branch, so neither has a failing first build of its own.
    `XILINX_LOCAL_USER_DATA=no` avoids a 2026.1 start-up race on
    `~/.Xilinx/Vivado/tclapp` between parallel IP builds; `-j 2` keeps four concurrent IP
    synthesis runs from exhausting 16 GB.
-   The host half carries the prerequisite rc2 introduced and rc3 leaves untouched: the
-   tree no longer ships `nib310rio.h` and configures B300 support only if it finds
-   `nib310rio/nib310rio.h`, so a build with `-DENABLE_B300=ON` fails outright without the
-   `nib310rio-dev` package — the copy in `pre-pin/` satisfies the check byte for byte
-   (`host/build-summary.txt:106-161`, recipe in `notes/00-reproduce.md` §8). Only two of
-   the files rc3 changed compile into this library, `b300_pcie_link.cpp` (`02f11f970`, an
-   RX-flush fix) and `adrv9032_ctrl.cpp` (`e866ff81f`, tracking-cals defaults); both build
-   clean and move nothing but the size of `libuhd.so`.
+   The host half carries the prerequisite rc2 introduced and neither rc3 nor the release
+   touches: the tree no longer ships `nib310rio.h` and configures B300 support only if it
+   finds `nib310rio/nib310rio.h`, so a build with `-DENABLE_B300=ON` fails outright without
+   the `nib310rio-dev` package — the copy in `pre-pin/` satisfies the check byte for byte
+   (`host/build-summary.txt:107-162`, recipe in `notes/00-reproduce.md` §8). None of the
+   three host files the release changed reaches this library: `property_tree_python.cpp` and
+   `mpmd_image_loader.cpp` are gated off by the recipe's flags and `UHDVersion.cmake` only
+   names the version, so the 2026-09-09 rerun reproduced the rc3 run figure for figure.
 4. For the complete, step-by-step reproduction of everything in this bundle that was produced by
    running a tool — this build, its comparison with the shipped reports, the custom images, the
    simulations, the host-library build and the profile decode — see `notes/00-reproduce.md`

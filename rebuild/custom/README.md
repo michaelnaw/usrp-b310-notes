@@ -2,8 +2,8 @@
 
 Evidence for note 04 §9.5. First built and simulated 2026-08-22/23 against
 `v4.11.0.0-rc1`; rebuilt and re-simulated 2026-08-27/28 on `v4.11.0.0-rc2` (`874c196fe`);
-rebuilt and re-simulated again 2026-09-05/06 on the pinned tree (`323d066e6`), and every
-report and figure below is from that third run. Everything here was produced on the port
+rebuilt and re-simulated again 2026-09-05/06 on `323d066e6` (v4.11.0.0-rc3), and every
+report and figure below is from that third run; the final release `0d7ed3b1a` (v4.11.0.0, tagged 2026-09-08) changes nothing under `fpga/` — none of its nine commits touches it (`pre-pin/commits-323d066e6-to-0d7ed3b1a.txt`) — so this rc3 run remains the evidence, unregenerated. Everything here was produced on the port
 branch described in `../README.md` with Vivado 2026.1 BASIC; the tree's own
 `rfnoc_image_builder` was built from the sources. Nothing was run on hardware.
 

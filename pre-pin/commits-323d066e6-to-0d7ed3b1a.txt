@@ -1,0 +1,33 @@
+# git -C uhd log --format='%h %ad %cd %an %s' --date=short 323d066e6..0d7ed3b1a   (9 commits, generated 2026-09-09)
+# columns: shorthash  author-date  commit-date  author  subject
+0d7ed3b1a 2026-09-07 2026-09-08 Marian Koop images: Update to final 4.11.0.0 release candidate
+6fbadafde 2026-09-08 2026-09-08 Marian Koop cmake: Update stable branch property
+c57e8cb30 2026-09-07 2026-09-08 Marian Koop doc: Extend x4xx loading the fpga image section.
+72d896bd2 2026-09-04 2026-09-08 Martin Anderseck CHANGELOG: Correct and update UHD 4.11 features
+d687c4ebb 2026-09-07 2026-09-08 Jörg Hofrichter host: mpmd based uhd_image_loader: prefer .bin files
+6cb889675 2026-08-25 2026-09-08 Michael Dickens python: add range property tree access
+9e8b5b955 2026-09-07 2026-09-07 Lars Amsel examples: Fix l-band capture setup
+4caf56aa0 2026-09-03 2026-09-07 Grant Meyerhoff docs: b300: add more complete multi-device sync docs
+94fd6241b 2026-09-02 2026-09-07 Virendra Kakade examples: Fix replay capture at coerced sample rates
+
+# --- files per commit ---
+### 0d7ed3b1a Koop images: Update to final 4.11.0.0 release candidate
+    images/manifest.txt
+### 6fbadafde Koop cmake: Update stable branch property
+    host/cmake/Modules/UHDVersion.cmake
+### c57e8cb30 Koop doc: Extend x4xx loading the fpga image section.
+    host/docs/devices/usrp_x4xx.dox
+### 72d896bd2 Anderseck CHANGELOG: Correct and update UHD 4.11 features
+    CHANGELOG
+    host/cmake/debian/changelog
+### d687c4ebb Hofrichter host: mpmd based uhd_image_loader: prefer .bin files
+    host/lib/usrp/mpmd/mpmd_image_loader.cpp
+### 6cb889675 Dickens python: add range property tree access
+    host/lib/property_tree_python.cpp
+### 9e8b5b955 Amsel examples: Fix l-band capture setup
+    host/examples/python/x440_L_band_capture.py
+### 4caf56aa0 Meyerhoff docs: b300: add more complete multi-device sync docs
+    host/docs/devices/usrp_b3xx.dox
+    host/docs/res/b310_multi_dev_sync.png
+### 94fd6241b Kakade examples: Fix replay capture at coerced sample rates
+    host/examples/python/rfnoc_rx_replay_samples_to_file.py
